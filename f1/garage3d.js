@@ -93,6 +93,7 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
   const base = new URL(".", new URL(manifestUrl, location.href)).href;
   const small = quality ? quality === "mobile" : (Math.min(innerWidth, innerHeight) < 700 || (navigator.deviceMemory || 8) <= 4);
   const variant = small ? "mobile" : "desktop";
+  const film = quality === "film";      // the video reels: full models and textures, no AO pass (rendered without a GPU)
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));   // adapted at runtime (adaptResolution)
@@ -113,7 +114,7 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
   // screen-space ambient occlusion (desktop): contact darkening in undercuts, wheel wells and panel joints,
   // computed per frame so it stays correct while parts separate
   let composer = null, gtao = null;
-  if (!small) {
+  if (!small && !film) {
     const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
