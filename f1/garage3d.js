@@ -168,6 +168,7 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
 
   // ------------------------------------------------------------------------------ assets
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  let gone = false;                 // disposed: nothing new goes to the GPU
   const cache = new Map();          // slug -> Promise<Car>
   const lru = [];
   const motion = {};
@@ -194,12 +195,16 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
 
   // before a car is first drawn: compile its shaders without blocking (parallel compile) and upload its textures one
   // per frame. Done in the first draw instead, all of it landed in one task: a freeze of a second or more mid-scroll.
+  const compiling = new Set();      // shader compiles in flight: the renderer is not torn down under them (see dispose)
   async function warm(car) {
+    if (gone) return car;
+    let job;
     const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
-    try { await renderer.compileAsync(car.root, camera, scene); } catch { /* older drivers: compiled on first draw */ }
+    try { job = renderer.compileAsync(car.root, camera, scene); compiling.add(job); await job; } catch { /* older drivers: compiled on first draw */ }
+    compiling.delete(job);
     const maps = new Set();
     car.root.traverse((o) => [].concat(o.material || []).forEach((m) => Object.values(m).forEach((v) => v?.isTexture && maps.add(v))));
-    for (const t of maps) { renderer.initTexture(t); await frame(); }
+    for (const t of maps) { if (gone) break; renderer.initTexture(t); await frame(); }
     return car;
   }
 
@@ -568,7 +573,6 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
   document.addEventListener("visibilitychange", onVis);
   const ro = new ResizeObserver(resize); ro.observe(host); resize();
 
-  let gone = false;
   function dispose() {
     if (gone) return; gone = true;
     running = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
@@ -576,8 +580,12 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
     removeEventListener("pointermove", move); removeEventListener("pointerup", upH);
     for (const p of cache.values()) p.then(disposeCar).catch(() => {});
     cache.clear();
-    scene.traverse((o) => { if (o.isMesh || o.isLine) { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); } });
-    envRT.dispose(); composer?.dispose(); gtao?.dispose(); renderer.dispose(); renderer.forceContextLoss?.();
+    // three.js polls a compile until it is done, reading records that disposing clears: torn down under it, the poll
+    // throws and the car's load never finishes, so the car is never freed either
+    Promise.allSettled([...compiling]).then(() => {
+      scene.traverse((o) => { if (o.isMesh || o.isLine) { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); } });
+      envRT.dispose(); composer?.dispose(); gtao?.dispose(); renderer.dispose(); renderer.forceContextLoss?.();
+    });
   }
 
   await begin(curIdx);
