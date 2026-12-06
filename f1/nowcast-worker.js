@@ -1,6 +1,6 @@
 // Runs the radar nowcast maths (nowcast.js) off the page's main thread, so scrolling never waits for it.
 // Message in: { id, op, args }; out: { id, ok, v } or { id, ok: false, e }.
-import * as nowcast from "./nowcast.js?v=2333009f4b";
+import * as nowcast from "./nowcast.js?v=d37fd55ff6";
 
 onmessage = ({ data: { id, op, args } }) => {
   try { postMessage({ id, ok: true, v: nowcast[op](...args) }); }

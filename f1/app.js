@@ -511,9 +511,9 @@ function heroCarEl(fav) {
   const S = state.data.standings?.drivers || [], ds = S.filter((d) => d.Team === fav.Team).slice(0, 2);
   const drivers = ds.map((d) => ({ code: d.Driver, name: name(d.Driver), number: person(d.Driver).number ?? "" }));
   const el = h("div", { class: "c3 hero-car", "aria-hidden": "true" });
-  const start = () => import("./garage3d.js?v=2333009f4b").then((mod) => mod.mount(el, {
+  const start = () => import("./garage3d.js?v=d37fd55ff6").then((mod) => mod.mount(el, {
     teams: [{ team: fav.Team, label: SHORT[fav.Team] || fav.Team, color: teamColor(fav.Team), drivers, driver: Math.max(0, drivers.findIndex((d) => d.code === fav.Driver)) }],
-    manifestUrl: "assets/cars/manifest.json?v=2333009f4b", start: 0, auto: false, quality: "mobile", view: { az: 0.74, tilt: 0.17, zoom: 0.93, sway: 0.14 } }))
+    manifestUrl: "assets/cars/manifest.json?v=d37fd55ff6", start: 0, auto: false, quality: "mobile", view: { az: 0.74, tilt: 0.17, zoom: 0.93, sway: 0.14 } }))
     .then((c) => { if (!el.isConnected) { c.dispose(); return; } state.heroCar = c; el.classList.add("live"); })
     .catch((err) => { el.remove(); console.info("hero car unavailable:", err.message); });
   (window.requestIdleCallback || ((f) => setTimeout(f, 600)))(start);      // after the first paint
@@ -626,7 +626,7 @@ function circuit3dEl(nx, fav) {
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    import("./circuit3d.js?v=2333009f4b").then((mod) => mod.mount(el, t, {
+    import("./circuit3d.js?v=d37fd55ff6").then((mod) => mod.mount(el, t, {
       accent: teamColor(fav.Team),
       onSpeed: (v, k) => { speedV.textContent = v; speedBar.style.transform = `scaleX(${Math.max(0.04, k)})`; const [r, g, b] = mod.speedColor(k); speedBar.style.background = `rgb(${r * 255 | 0},${g * 255 | 0},${b * 255 | 0})`; },
     })).then((dispose) => { el.classList.add("live"); state.c3dispose = dispose; })
@@ -1055,15 +1055,18 @@ function scoreEl(L, R, F, { top = 10, made = "after qualifying", grid = "startin
   const top3 = R.slice(0, 3).map((d) => d.Driver), hitPod = top3.filter((d) => byPod.includes(d)).length;
   const byExp = Object.values(F).sort((a, b) => a.exp_pos - b.exp_pos).slice(0, top).map((d) => d.Driver), top10 = R.slice(0, top).map((d) => d.Driver);
   const hitPts = top10.filter((d) => byExp.includes(d)).length;
-  const mae = act.reduce((s, d) => s + Math.abs(F[d.Driver].exp_pos - d.finish), 0) / act.length, gmae = act.reduce((s, d) => s + Math.abs(d.grid - d.finish), 0) / act.length;
+  // like with like: the predicted ORDER against the starting order (an average predicted finish is pulled toward mid-field, so it is not an order)
+  const ord = Object.fromEntries(Object.values(F).sort((a, b) => a.exp_pos - b.exp_pos).map((d, i) => [d.Driver, i + 1]));
+  const mae = act.reduce((s, d) => s + Math.abs(ord[d.Driver] - d.finish), 0) / act.length, gmae = act.reduce((s, d) => s + Math.abs(d.grid - d.finish), 0) / act.length;
   const fav = Object.values(F).sort((a, b) => b.win - a.win)[0], win = R[0];
   return panel("How the forecast did", `the forecast made ${made}, against the result`,
     h("div", { class: "grid g-2" },
       stat(fav.Driver === win.Driver ? "Yes" : "No", "Winner called", `${name(win.Driver)} was given ${pct(F[win.Driver]?.win ?? 0)} to win`, fav.Driver === win.Driver ? "cyan" : "accent"),
       stat(`${hitPod}<small>/3</small>`, "Podium called", `forecast top three: ${byPod.join(", ")}`, hitPod === 3 ? "cyan" : ""),
       stat(`${hitPts}<small>/${top}</small>`, "Points finishers called", `from the ${top === 8 ? "eight" : "ten"} best average finishes in the forecast`, ""),
-      stat(fx(mae, 1), "Places off, on average", `the ${grid} alone was ${fx(gmae, 1)} off`, mae <= gmae ? "cyan" : "accent")),
-    h("p", { class: "explain" }, mae <= gmae ? "Across the whole field the forecast was closer to the result than the starting order." : "Across the whole field the starting order was closer to the result than the forecast.",
+      stat(fx(mae, 1), "Predicted order, places off", `the ${grid} alone was ${fx(gmae, 1)} off`, mae < gmae - 0.05 ? "cyan" : mae > gmae + 0.05 ? "accent" : "")),
+    h("p", { class: "explain" }, Math.abs(mae - gmae) < 0.05 ? "Across the whole field the predicted order and the starting order were about as close to the result as each other."
+      : mae < gmae ? "Across the whole field the predicted order was closer to the result than the starting order." : "Across the whole field the starting order was closer to the result than the predicted order.",
       L.wet ? " Rain is not modelled, so a wet race moves the order more than the simulation expects." : ""));
 }
 /* ------------------------------------------------------------------ STRATEGY */
@@ -1172,7 +1175,7 @@ function weatherEl(nx) {
   const el = h("div", { class: "mt" }, panel("Live weather at the circuit", "rain radar: last two hours, now and a one-hour forecast, minute by minute · drag to move, pinch or ctrl + scroll to zoom",
     h("div", { class: "wx" }, map, stats),
     h("p", { class: "sub" }, "Radar: RainViewer · Map: © OpenStreetMap contributors · Conditions and forecast: Open-Meteo · Circuit outline: OpenStreetMap or f1-circuits (MIT). The timeline runs minute by minute: radar scans arrive every 10 minutes, the minutes between them are filled by moving the rain along its tracked motion, and the amber part is a one-hour forecast (block-correlation motion field, semi-Lagrangian advection, blurred as the lead time grows). It cannot predict showers growing or dying. Small showers can sit between radar pixels (about 1 km).")));
-  import("./weather.js?v=2333009f4b").then((mod) => {
+  import("./weather.js?v=d37fd55ff6").then((mod) => {
     let tz = null, timer = null;
     // live clocks: the circuit's local time and this device's time
     const clock = h("div", { class: "wx-clock" }), tick = () => {
@@ -1297,7 +1300,7 @@ function weatherStrategyEl(nx, fpView) {
   const body = h("div", {}, h("p", { class: "sub" }, "Checking live weather…"));
   const el = panel("Weather and strategy", "live conditions at the circuit · what rain has changed in past races", body);
   if (state.wxStop) { state.wxStop(); state.wxStop = null; }
-  import("./weather.js?v=2333009f4b").then((mod) => { state.wxStop = mod.watchWeather(G, (w) => {
+  import("./weather.js?v=d37fd55ff6").then((mod) => { state.wxStop = mod.watchWeather(G, (w) => {
     if (!w.ok) { body.replaceChildren(h("p", { class: "sub" }, "Live weather unavailable right now. The plans below assume a dry race.")); return; }
     const ref = c.base_lap * 0.985;         // a good dry race lap here (the model's base lap is the field median)
     const toS = R.to_slicks, toI = R.to_inters;
@@ -1610,9 +1613,9 @@ function garageEl(T) {
     if (!e.isIntersecting) return;
     io.disconnect();
     el.classList.add("loading");
-    import("./garage3d.js?v=2333009f4b").then((mod) => mod.mount(el, {
+    import("./garage3d.js?v=d37fd55ff6").then((mod) => mod.mount(el, {
       teams: teams.map((x) => ({ team: x.team, label: x.label, color: x.color, drivers: x.drivers, driver: x.driver })),
-      manifestUrl: "assets/cars/manifest.json?v=2333009f4b", start: i, auto: playing, onChange: update,
+      manifestUrl: "assets/cars/manifest.json?v=d37fd55ff6", start: i, auto: playing, onChange: update,
       onState: (st) => { el.classList.toggle("loading", !!st.loading); status.textContent = st.error ? "Could not load that car" : st.loading ? "Loading car…" : ""; if (st.error) setTimeout(() => { if (status.textContent.startsWith("Could")) status.textContent = ""; }, 4000); },
     }))
       .then((c) => { ctrl = c; state.car3 = c; el.classList.remove("loading"); el.classList.add("live"); update(c.index); if (want != null && want !== c.index) c.go(want); showCredits(c.credits); })   // a car picked while loading is kept
@@ -2093,7 +2096,7 @@ function circuit3dLayout(nx, fav) {
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    import("./circuit3d.js?v=2333009f4b").then((mod) => mod.mount(el, t, { accent: teamColor(fav.Team) }))
+    import("./circuit3d.js?v=d37fd55ff6").then((mod) => mod.mount(el, t, { accent: teamColor(fav.Team) }))
       .then((dispose) => { el.classList.add("live"); state.c3dispose = dispose; })
       .catch((err) => { el.classList.add("flat"); console.info("3D circuit unavailable, showing the flat map:", err.message); });
   }, { rootMargin: "400px 0px" });
