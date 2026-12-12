@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://manasjha.online/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Barlow+Condensed:wght@600;800&family=DM+Mono:wght@500&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;600;800&family=Noto+Sans:wght@400;600&family=Open+Sans:wght@300;400;600&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Barlow+Condensed:wght@600;800&family=DM+Mono:wght@500&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;600;800family=Manrope:wght@400;600;800&family=Montserrat:wght@300&family=Noto+Sans:wght@400;600&family=Open+Sans:wght@300;400;600&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
 <script src="/theme-init.js"></script>
 <style>
@@ -304,7 +304,21 @@
   .xp[data-brand] summary:hover .xp-role, .xp[data-brand].is-hot .xp-role { color: var(--b-hover, var(--accent)); }
   .xp-logo.on-brand { background: transparent; border-color: transparent; padding-left: 0; padding-right: 0; }
   .xp-logo.on-black { background: #000000; border-color: transparent; padding: 3px; }
-  .xp[data-brand="stealth"] { --b-bg: var(--surface); }
+  /* Stealth startup: the Arachnid banner. Near-black, a thin wide-tracked wordmark face, light grey type, a short
+     crimson rule, and the web with its crimson strand on the right. Crimson is decoration only (3.3:1 on black). */
+  /* Phones show only the web's corner, top right, so the strand never crosses the text; wide screens show all of it. */
+  .xp[data-brand="stealth"] { --b-bg: url("/logos/arachnid-web.svg") no-repeat right -96px top -96px / 200px auto, #0a090e; }
+  @media (min-width: 860px) { .xp[data-brand="stealth"] { --b-bg: url("/logos/arachnid-web.svg") no-repeat right -36px center / 250px auto, #0a090e; } }
+  .xp[data-brand="stealth"] { --b-display: "Montserrat", sans-serif; --b-body: "Inter Tight", sans-serif; --b-mono: "Montserrat", sans-serif; --ink: #f0f0f0; --muted: #a6a6ae; --accent: #c31b3a; --b-hover: #ffffff; --line: rgba(240, 240, 240, 0.14); --line-strong: #c31b3a; }
+  .xp[data-brand="stealth"] .xp-role { font-weight: 300; text-transform: uppercase; letter-spacing: 0.16em; font-size: 1.3rem; }
+  .xp[data-brand="stealth"] .xp-org { margin-top: 4px; text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+  .xp[data-brand="stealth"] .xp-org::after { content: ""; display: block; width: 44px; height: 2px; margin-top: 10px; background: #c31b3a; transition: width 0.35s var(--ease); }
+  .xp[data-brand="stealth"] summary:hover .xp-org::after { width: 88px; }
+  .xp[data-brand="stealth"] .xp-when { font-weight: 400; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.18em; }
+  .xp[data-brand="stealth"] .xp-logo-none { border: 1px solid rgba(240, 240, 240, 0.22); color: #f0f0f0; font: 300 0.7rem "Montserrat", sans-serif; text-transform: uppercase; letter-spacing: 0.28em; }
+  .xp[data-brand="stealth"] .live { color: #ffffff; background: #c31b3a; letter-spacing: 0; }
+  .xp[data-brand="stealth"] .xp-badge b { color: #ffffff; }
+  .xp[data-brand="stealth"] .bullets li::before { width: 12px; height: 1px; top: 0.75em; }
 
   /* DevHawk: Manrope and DM Mono, the plum surfaces, the lime gradient highlight, the outline chip and the pulsing
      signal dot from devhawk.ai. */
@@ -903,6 +917,6 @@
   </div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-
+
 </body>
 </html>
