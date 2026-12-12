@@ -649,8 +649,63 @@
     watch.observe($("#tests"));
   });
 
+  // ----- Ship: role cards open and close with motion instead of a jump -----
+  // Every way of opening a card (its summary, "Expand all", a strip bar) goes through setRoleOpen, so they all move
+  // the same way. A closing card stays open, marked is-closing, until its height has eased down; a click mid-way
+  // reverses from wherever the card is. Reduced motion, or a failure here, leaves the plain instant toggle.
+  feature("role-motion", () => {
+    const DURATION = 420;
+    const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const running = new WeakMap();
+    const isOpen = (el) => el.open && !el.classList.contains("is-closing");
+    // The card's height with only its summary showing: summary plus the card's own padding and border.
+    const closedHeight = (el) => {
+      const style = getComputedStyle(el);
+      const extra = ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth"].reduce((sum, key) => sum + parseFloat(style[key]), 0);
+      return $("summary", el).offsetHeight + extra;
+    };
+    api.setRoleOpen = (el, open) => {
+      if (open === isOpen(el)) return;
+      if (reduce) { el.open = open; return; }
+      // Read the current height before cancelling, so an interrupted card reverses from where it is.
+      const from = el.getBoundingClientRect().height;
+      running.get(el)?.forEach((animation) => animation.cancel());
+      el.classList.toggle("is-closing", !open);
+      el.open = true;
+      const to = open ? el.offsetHeight : closedHeight(el);
+      el.style.overflow = "hidden";
+      const card = el.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: DURATION, easing: EASE });
+      const animations = [card];
+      const body = $(".bullets", el);
+      if (body && open) {
+        animations.push(body.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: DURATION, easing: EASE }));
+        $$("li", body).forEach((li, i) => animations.push(li.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 80 + i * 70, easing: EASE, fill: "backwards" })));
+      } else if (body) {
+        animations.push(body.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px)" }], { duration: DURATION * 0.6, easing: EASE, fill: "forwards" }));
+      }
+      running.set(el, animations);
+      card.onfinish = () => {
+        el.style.overflow = "";
+        if (open) return;
+        el.classList.remove("is-closing");
+        el.open = false;
+        animations.forEach((animation) => animation.cancel());
+        running.delete(el);
+      };
+    };
+    $$("details.xp > summary").forEach((summary) => {
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+        const el = summary.parentElement;
+        api.setRoleOpen(el, !isOpen(el));
+      });
+    });
+  });
+
   // ----- Ship: a strip that shows which roles overlapped -----
   feature("timeline", () => {
+    // Falls back to the plain toggle if the role-motion feature didn't start.
+    const setOpen = (el, open) => (api.setRoleOpen ? api.setRoleOpen(el, open) : (el.open = open));
     const strip = $("#strip .lane-wrap");
     const label = $("#strip-label");
     const month = (text) => { const [y, m] = text.split("-").map(Number); return y * 12 + (m - 1); };
@@ -689,7 +744,7 @@
       bar.addEventListener("pointerleave", () => hot(false));
       bar.addEventListener("focus", () => hot(true));
       bar.addEventListener("blur", () => hot(false));
-      bar.addEventListener("click", () => { role.el.open = true; role.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); });
+      bar.addEventListener("click", () => { setOpen(role.el, true); role.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); });
       role.el.addEventListener("pointerenter", () => bar.classList.add("is-hot"));
       role.el.addEventListener("pointerleave", () => bar.classList.remove("is-hot"));
       strip.append(bar);
@@ -709,7 +764,7 @@
       all.setAttribute("aria-pressed", String(open));
       all.textContent = open ? "Collapse all" : "Expand all";
     };
-    all.addEventListener("click", () => { const open = !details.every((d) => d.open); details.forEach((d) => (d.open = open)); });
+    all.addEventListener("click", () => { const open = !details.every((d) => d.open && !d.classList.contains("is-closing")); details.forEach((d) => setOpen(d, open)); });
     details.forEach((d) => d.addEventListener("toggle", sync));
     sync();
   });
