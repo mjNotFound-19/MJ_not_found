@@ -17,6 +17,7 @@
 <meta property="og:url" content="https://manasjha.online/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Barlow+Condensed:wght@600;800&family=DM+Mono:wght@500&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;600;800&family=Noto+Sans:wght@400;600&family=Open+Sans:wght@300;400;600&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
 <script src="/theme-init.js"></script>
 <style>
@@ -287,6 +288,92 @@
   #strip-label { min-height: 1.5em; color: var(--muted); }
   .xp-list { border-top: 1px solid var(--line); }
   .xp { border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+  /* Each role is drawn in its company's own design language: brand colours, the company's typeface (or the closest
+     free match where theirs is licensed), its logo and one motion idea from its own site. Overriding the page's
+     colour variables inside the entry lets text, bullet markers, hover colour and the "Current" pill follow the
+     brand. Brand cards keep their colours in light and dark mode; every text colour is at least 4.5:1 on its
+     background, measured at the lightest point of any gradient. */
+  .xp-list:has(.xp[data-brand]) { border-top: 0; display: grid; gap: 14px; }
+  .xp[data-brand] { position: relative; overflow: hidden; padding: 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--b-bg); color: var(--ink); }
+  @supports (corner-shape: squircle) { .xp[data-brand] { corner-shape: squircle; border-radius: 16px; } }
+  .xp[data-brand]::before, .xp[data-brand]::after { pointer-events: none; }
+  .xp[data-brand] summary:focus-visible { outline-offset: -3px; }
+  .xp[data-brand] .xp-role { font-family: var(--b-display, inherit); }
+  .xp[data-brand] .xp-org, .xp[data-brand] .xp-badge, .xp[data-brand] .bullets { font-family: var(--b-body, inherit); }
+  .xp[data-brand] .xp-when { font-family: var(--b-mono, var(--mono)); }
+  .xp[data-brand] summary:hover .xp-role, .xp[data-brand].is-hot .xp-role { color: var(--b-hover, var(--accent)); }
+  .xp-logo.on-brand { background: transparent; border-color: transparent; padding-left: 0; padding-right: 0; }
+  .xp-logo.on-black { background: #000000; border-color: transparent; padding: 3px; }
+  .xp[data-brand="stealth"] { --b-bg: var(--surface); }
+
+  /* DevHawk: Manrope and DM Mono, the plum surfaces, the lime gradient highlight, the outline chip and the pulsing
+     signal dot from devhawk.ai. */
+  .xp[data-brand="devhawk"] { --b-bg: linear-gradient(135deg, #221244 0%, #2c1b54 55%, #3d2b72 100%); --b-display: "Manrope", sans-serif; --b-body: "Manrope", sans-serif; --b-mono: "DM Mono", monospace; --ink: #f7f7fa; --muted: #aaa5b1; --accent: #c8f000; --ok: #c8f000; --line: rgba(247, 247, 250, 0.16); --line-strong: #c8f000; }
+  .xp[data-brand="devhawk"] .xp-role { font-weight: 800; letter-spacing: -0.03em; }
+  .xp[data-brand="devhawk"] .xp-org { font-weight: 400; letter-spacing: 0; }
+  .xp[data-brand="devhawk"] .xp-badge { justify-self: start; padding: 7px 11px; border: 1px solid rgba(247, 247, 250, 0.7); border-radius: 4px; font: 500 12px/1.3 "DM Mono", monospace; letter-spacing: -0.018em; }
+  .xp[data-brand="devhawk"] .xp-badge b { color: #c8f000; background: linear-gradient(104deg, #92bd16 0%, #c8f000 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .xp[data-brand="devhawk"] .bullets b { color: #c8f000; font-weight: 600; }
+  .xp[data-brand="devhawk"] .bullets li::before { width: 5px; height: 5px; border-radius: 50%; top: 0.6em; }
+  .xp[data-brand="devhawk"] .live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #c8f000; vertical-align: 1px; }
+
+  /* Handshake: a condensed all-caps display face standing in for SansPlomb, Space Grotesk for Noi Grotesk, Geist
+     Mono, and the green gradient and neon lime of its app icon. */
+  .xp[data-brand="handshake"] { --b-bg: radial-gradient(120% 140% at 85% 0%, #0b5a4a 0%, #073d42 35%, #052218 75%); --b-display: "Anton", Impact, sans-serif; --b-body: "Space Grotesk", sans-serif; --b-mono: "Geist Mono", monospace; --ink: #f5ffd6; --muted: #b8c7a6; --accent: #d3fb52; --line: rgba(245, 255, 214, 0.16); --line-strong: #d3fb52; }
+  .xp[data-brand="handshake"] .xp-role { font-weight: 400; text-transform: uppercase; font-size: clamp(1.45rem, 2.3vw, 1.95rem); line-height: 0.92; letter-spacing: -0.01em; }
+  .xp[data-brand="handshake"] .xp-org { margin-top: 6px; text-transform: none; font-size: 0.95rem; line-height: 1.4; letter-spacing: 0; }
+  .xp[data-brand="handshake"] .xp-badge b { color: #d3fb52; }
+  .xp[data-brand="handshake"] .bullets li::before { width: 9px; height: 3px; top: 0.65em; }
+
+  /* Purdue: a heavy condensed face standing in for United Sans, Archivo for Acumin, black and Boilermaker gold,
+     and the gold arrow button from purdue.edu. */
+  .xp[data-brand="purdue"] { --b-bg: #000000; --b-display: "Barlow Condensed", "Arial Narrow", sans-serif; --b-body: "Archivo", "Franklin Gothic Medium", sans-serif; --b-mono: "Barlow Condensed", "Arial Narrow", sans-serif; --ink: #ffffff; --muted: #9d9795; --accent: #cfb991; --line: rgba(207, 185, 145, 0.35); --line-strong: #cfb991; box-shadow: inset 0 4px 0 #cfb991; }
+  .xp[data-brand="purdue"] .xp-role { font-weight: 800; text-transform: uppercase; font-size: 1.45rem; line-height: 1.05; letter-spacing: 0.02em; }
+  .xp[data-brand="purdue"] .xp-org { text-transform: none; font-size: 0.95rem; letter-spacing: 0; }
+  .xp[data-brand="purdue"] .xp-when { color: #cfb991; font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.12em; }
+  .xp[data-brand="purdue"] .xp-badge { justify-self: start; display: inline-block; padding: 9px 14px; border-radius: 4px; background: #cfb991; color: #000000; font: 800 0.95rem/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+  .xp[data-brand="purdue"] .xp-badge b { color: #000000; }
+  .xp[data-brand="purdue"] .xp-badge::after { content: "\2192"; display: inline-block; margin-left: 10px; transition: transform 0.25s ease; }
+  .xp[data-brand="purdue"] summary:hover .xp-badge::after { transform: translateX(4px); }
+
+  /* Caterpillar: Roboto Condensed and Noto Sans (the fonts caterpillar.com uses), Cat yellow and black, and the
+     yellow-and-black stripe band, which runs while the card is hovered or open. */
+  .xp[data-brand="caterpillar"] { --b-bg: #ffc400; --b-display: "Roboto Condensed", "Arial Narrow", sans-serif; --b-body: "Noto Sans", sans-serif; --b-mono: "Roboto Condensed", "Arial Narrow", sans-serif; --ink: #000000; --muted: #3b3000; --accent: #000000; --b-hover: #3b3000; --line: rgba(0, 0, 0, 0.28); --line-strong: #000000; padding-top: 10px; }
+  .xp[data-brand="caterpillar"]::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: repeating-linear-gradient(-45deg, #000000 0 12px, #ffc400 12px 24px); }
+  .xp[data-brand="caterpillar"] .xp-role { font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; }
+  .xp[data-brand="caterpillar"] .xp-org { text-transform: none; font-weight: 400; letter-spacing: 0; }
+  .xp[data-brand="caterpillar"] .xp-when { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .xp[data-brand="caterpillar"] .xp-badge b { padding: 1px 6px; background: #000000; color: #ffc400; }
+  .xp[data-brand="caterpillar"] .bullets li::before { width: 7px; height: 7px; top: 0.55em; }
+
+  /* BASF: Helvetica Neue (BASF's own typeface, from the system), light headings, BASF blue, the white square of its
+     logo as the bullet marker, and its palette as a bar that grows across when the card opens. */
+  .xp[data-brand="basf"] { --b-bg: #004a96; --b-display: "Helvetica Neue", Helvetica, Arial, sans-serif; --b-body: "Helvetica Neue", Helvetica, Arial, sans-serif; --b-mono: "Helvetica Neue", Helvetica, Arial, sans-serif; --ink: #ffffff; --muted: #cfe0f2; --accent: #21a0d2; --b-hover: #7fcdf0; --line: rgba(255, 255, 255, 0.2); --line-strong: #ffffff; padding-bottom: 6px; }
+  .xp[data-brand="basf"]::after { content: ""; position: absolute; inset: auto 0 0 0; height: 6px; background: linear-gradient(90deg, #21a0d2 0 33.4%, #65ac1e 33.4% 66.7%, #00793a 66.7%); transform: scaleX(0.25); transform-origin: left; transition: transform 0.7s var(--ease); }
+  .xp[data-brand="basf"][open]::after { transform: scaleX(1); }
+  .xp[data-brand="basf"] .xp-role { font-weight: 300; font-size: 1.4rem; letter-spacing: -0.01em; }
+  .xp[data-brand="basf"] .xp-org { font-weight: 400; font-size: 0.95rem; letter-spacing: 0; }
+  .xp[data-brand="basf"] .bullets li::before { width: 7px; height: 7px; top: 0.5em; }
+
+  /* Avolta, Inc. (avoltacanada.com): Open Sans Light, the night-drive slate and sky blue, its gold crest, the
+     letter-spaced caps of "Safe. Smart. Seamless." and a headlight sweep across the card on hover. */
+  .xp[data-brand="avolta"] { --b-bg: linear-gradient(160deg, #17252a 0%, #0b1418 60%, #000506 100%); --b-display: "Open Sans", sans-serif; --b-body: "Open Sans", sans-serif; --b-mono: "Open Sans", sans-serif; --ink: #ffffff; --muted: #b9d3dc; --accent: #03a9f4; --line: rgba(224, 242, 254, 0.16); --line-strong: #03a9f4; }
+  .xp[data-brand="avolta"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(3, 169, 244, 0.14) 46%, rgba(255, 255, 255, 0.2) 50%, rgba(3, 169, 244, 0.14) 54%, transparent 70%); transform: translateX(-100%); }
+  .xp[data-brand="avolta"] .xp-role { font-weight: 300; font-size: 1.45rem; letter-spacing: 0.01em; }
+  .xp[data-brand="avolta"] .xp-org { font-weight: 400; font-size: 0.95rem; }
+  .xp[data-brand="avolta"] .xp-when { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.2em; }
+  .xp[data-brand="avolta"] .xp-badge b { color: #03a9f4; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .xp[data-brand="devhawk"] .live::before { animation: dh-pulse 2.4s ease-out infinite; }
+    .xp[data-brand="caterpillar"]:hover::before, .xp[data-brand="caterpillar"][open]::before { animation: cat-stripes 1.4s linear infinite; }
+    .xp[data-brand="avolta"]:hover::after { animation: av-sweep 1.3s ease-out; }
+  }
+  @media (prefers-reduced-motion: reduce) { .xp[data-brand="basf"]::after { transition: none; } }
+  @keyframes dh-pulse { 0%, 22% { box-shadow: 0 0 0 0 rgba(200, 240, 0, 0.5); } 72%, 100% { box-shadow: 0 0 0 8px rgba(200, 240, 0, 0); } }
+  /* One stripe period along the x axis at -45 degrees is 24px / cos(45deg), so the loop is seamless. */
+  @keyframes cat-stripes { to { background-position: 33.94px 0; } }
+  @keyframes av-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
   .xp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; padding: 18px 0; align-items: center; }
   /* Company logos keep their own colours, so the tile stays light in both themes. */
   .xp-logo { grid-row: 2; display: flex; align-items: center; justify-content: center; width: 92px; height: 44px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; }
@@ -369,6 +456,8 @@
   }
   @media print {
     :root, :root[data-theme="dark"], .stage, .run, .f1 { --bg: #fff; --surface: #fff; --surface-2: #f1f1f1; --ink: #000; --muted: #333; --line: #ccc; --line-strong: #999; --accent: #000; --ok: #000; --run: #000; background: #fff !important; color: #000 !important; }
+    .xp[data-brand] { --b-bg: #fff; --ink: #000; --muted: #333; --line: #ccc; --line-strong: #999; --accent: #000; --ok: #000; box-shadow: none; }
+    .xp[data-brand]::before, .xp[data-brand]::after { display: none; }
     .top, #rain, .term, .term-chips, #term-out, .portrait figcaption, .filter, #toast, dialog, .xp-plus, #strip, .lights, .run-bar button, .pill-btn { display: none !important; }
     .stage::after { display: none; }
     .stage-in { min-height: 0; }
@@ -669,44 +758,44 @@
       </div>
 
       <div class="xp-list" data-reveal>
-        <details class="xp" open id="xp-devhawk" data-from="2026-10" data-to="">
-          <summary><span class="xp-when mono">Oct 2026 - Present</span><span class="xp-logo"><img src="/logos/devhawk.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">AI Engineer <span class="live">Current</span><span class="xp-org">DevHawk AI</span></span><span class="xp-badge"><b>AI agents</b> for software delivery</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+        <details class="xp" open id="xp-devhawk" data-brand="devhawk" data-from="2026-10" data-to="">
+          <summary><span class="xp-when mono">Oct 2026 - Present</span><span class="xp-logo on-brand"><img src="/logos/devhawk-white.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">AI Engineer <span class="live">Current</span><span class="xp-org">DevHawk AI</span></span><span class="xp-badge"><b>AI agents</b> for software delivery</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
-            <li>Forward-deployed engineering: work hands-on with client teams to understand how their work gets done, then build the workflows and software that automate it, from first conversation to production.</li>
-            <li>Harness engineering: improve DevHawk's software factory, the agent harness, checks and tooling that let AI agents turn tickets into reviewed, tested code.</li>
-            <li>Solution architecture: design solutions around each client's existing infrastructure, so what we build fits the systems, data and constraints they already have.</li>
+            <li><b>Forward-deployed engineering:</b> work hands-on with client teams to understand how their work gets done, then build the workflows and software that automate it, from first conversation to production.</li>
+            <li><b>Harness engineering:</b> improve DevHawk's software factory, the agent harness, checks and tooling that let AI agents turn tickets into reviewed, tested code.</li>
+            <li><b>Solution architecture:</b> design solutions around each client's existing infrastructure, so what we build fits the systems, data and constraints they already have.</li>
           </ul>
         </details>
-        <details class="xp" open id="xp-stealth" data-from="2026-08" data-to="">
+        <details class="xp" open id="xp-stealth" data-brand="stealth" data-from="2026-08" data-to="">
           <summary><span class="xp-when mono">Aug 2026 - Present</span><span class="xp-logo xp-logo-none mono">stealth</span><span class="xp-role">Founder <span class="live">Current</span><span class="xp-org">Stealth startup · United States</span></span><span class="xp-badge"><b>Agent OS</b> local-first, cloud GPU burst</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Building a local-first operating system for AI agents that runs agent workloads on-device by default and bursts to rented cloud GPU compute when local resources are constrained.</li>
             <li>Own the system architecture and implementation.</li>
           </ul>
         </details>
-        <details class="xp" id="xp-handshake" data-from="2026-05" data-to="2026-10">
-          <summary><span class="xp-when mono">May 2026 - Oct 2026</span><span class="xp-logo"><img src="/logos/handshake.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">AI &amp; Machine Learning Researcher (Contract)<span class="xp-org">Handshake · Remote</span></span><span class="xp-badge"><b>Frontier</b> model coding benchmarks</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+        <details class="xp" id="xp-handshake" data-brand="handshake" data-from="2026-05" data-to="2026-10">
+          <summary><span class="xp-when mono">May 2026 - Oct 2026</span><span class="xp-logo on-brand"><img src="/logos/handshake.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">AI &amp; Machine Learning Researcher (Contract)<span class="xp-org">Handshake · Remote</span></span><span class="xp-badge"><b>Frontier</b> model coding benchmarks</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Authored advanced software-engineering benchmark problems, reference solutions and automated judge test cases used to measure the coding capability of frontier models for leading AI labs.</li>
             <li>Evaluated frontier LLM and multimodal model outputs against structured rubrics covering correctness, instruction-following, factuality and safety, and wrote evaluations used in downstream model assessment.</li>
           </ul>
         </details>
-        <details class="xp" id="xp-purdue" data-from="2026-05" data-to="2026-08">
-          <summary><span class="xp-when mono">May 2026 - Aug 2026</span><span class="xp-logo"><img src="/logos/purdue.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">AI Researcher<span class="xp-org">Purdue University CS Dept. · West Lafayette, IN</span></span><span class="xp-badge"><b>&lt;10 of 100+</b> selected for the research team</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+        <details class="xp" id="xp-purdue" data-brand="purdue" data-from="2026-05" data-to="2026-08">
+          <summary><span class="xp-when mono">May 2026 - Aug 2026</span><span class="xp-logo on-brand"><img src="/logos/purdue-reverse.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">AI Researcher<span class="xp-org">Purdue University CS Dept. · West Lafayette, IN</span></span><span class="xp-badge"><b>&lt;10 of 100+</b> selected for the research team</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Selected as one of fewer than 10 students from 100+ applicants for an interdisciplinary research team advised by Dr. Qinglan Ding and Dr. Tianyi Zhang.</li>
             <li>Designed and implemented the LLM orchestration layer of a personalized health chatbot for adults managing cardiovascular and metabolic risk: component interfaces, control flow and multi-step conversational workflows.</li>
             <li>Architected a RAG pipeline with persona-aware context assembly that produces grounded, citation-traceable responses, and defined metrics for retrieval accuracy, grounding and unsupported-claim rate.</li>
           </ul>
         </details>
-        <details class="xp" id="xp-cat-supply" data-from="2025-08" data-to="2026-05">
+        <details class="xp" id="xp-cat-supply" data-brand="caterpillar" data-from="2025-08" data-to="2026-05">
           <summary><span class="xp-when mono">Aug 2025 - May 2026</span><span class="xp-logo"><img src="/logos/caterpillar.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">Data Science Researcher, Supply Chain Forecasting<span class="xp-org">Caterpillar Inc. (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>13.4% WAPE</b> across 1,500+ suppliers</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Developed and fine-tuned Temporal Fusion Transformer and TimesFM models forecasting demand across 1,500+ suppliers, reaching 13.4% WAPE on held-out data.</li>
             <li>Owned the end-to-end pipeline (ingestion, feature construction, training, held-out validation, error analysis), integrating procurement and shipment data under production schema and data-quality constraints.</li>
           </ul>
         </details>
-        <details class="xp" id="xp-cat-network" data-from="2025-01" data-to="2025-05">
+        <details class="xp" id="xp-cat-network" data-brand="caterpillar" data-from="2025-01" data-to="2025-05">
           <summary><span class="xp-when mono">Jan 2025 - May 2025</span><span class="xp-logo"><img src="/logos/caterpillar.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">Data Science Researcher, Network Security Analytics<span class="xp-org">Caterpillar Inc. (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>15M+/min</b> network flows monitored</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Engineered a high-throughput network traffic analysis platform on Google Cloud Datastore with ML-based flow classification, supporting WAN capacity planning and anomaly detection.</li>
@@ -714,15 +803,15 @@
             <li>Implemented LDAP-based authentication for secure, role-aware access to internal network analytics and WAN planning tools.</li>
           </ul>
         </details>
-        <details class="xp" id="xp-basf" data-from="2024-08" data-to="2024-12">
-          <summary><span class="xp-when mono">Aug 2024 - Dec 2024</span><span class="xp-logo"><img src="/logos/basf.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">Data Science Researcher, Agricultural Forecasting<span class="xp-org">BASF (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>3 states</b> corn + soybean forecasts</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+        <details class="xp" id="xp-basf" data-brand="basf" data-from="2024-08" data-to="2024-12">
+          <summary><span class="xp-when mono">Aug 2024 - Dec 2024</span><span class="xp-logo on-brand"><img src="/logos/basf-reverse.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">Data Science Researcher, Agricultural Forecasting<span class="xp-org">BASF (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>3 states</b> corn + soybean forecasts</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Built geospatial ML models to predict corn and soybean production across Indiana, Iowa and Illinois.</li>
             <li>Built scalable ETL pipelines integrating multi-source agricultural and remote-sensing data.</li>
           </ul>
         </details>
-        <details class="xp" id="xp-avolta" data-from="2023-12" data-to="2024-06">
-          <summary><span class="xp-when mono">Dec 2023 - Jun 2024</span><span class="xp-logo xp-logo-none mono">avolta</span><span class="xp-role">Machine Learning Intern<span class="xp-org">Avolta, Inc. · Remote</span></span><span class="xp-badge"><b>IDS + SIEM</b> automotive intrusion detection</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+        <details class="xp" id="xp-avolta" data-brand="avolta" data-from="2023-12" data-to="2024-06">
+          <summary><span class="xp-when mono">Dec 2023 - Jun 2024</span><span class="xp-logo on-black"><img src="/logos/avolta.webp" alt="" loading="lazy" decoding="async"></span><span class="xp-role">Machine Learning Intern<span class="xp-org">Avolta, Inc. · Remote</span></span><span class="xp-badge"><b>IDS + SIEM</b> automotive intrusion detection</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets"><li>Built Python software, ML models and intrusion detection systems (IDS) with SIEM tooling on Raspberry Pi / Raspbian hardware for automotive security.</li></ul>
         </details>
       </div>
@@ -814,7 +903,6 @@
   </div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-
-
+
 </body>
 </html>
