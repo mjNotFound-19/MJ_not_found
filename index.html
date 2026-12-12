@@ -287,7 +287,12 @@
   #strip-label { min-height: 1.5em; color: var(--muted); }
   .xp-list { border-top: 1px solid var(--line); }
   .xp { border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
-  .xp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 18px 0; align-items: center; }
+  .xp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; padding: 18px 0; align-items: center; }
+  /* Company logos keep their own colours, so the tile stays light in both themes. */
+  .xp-logo { grid-row: 2; display: flex; align-items: center; justify-content: center; width: 92px; height: 44px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; }
+  @supports (corner-shape: squircle) { .xp-logo { corner-shape: squircle; border-radius: 14px; } }
+  .xp-logo img { display: block; width: 100%; height: 100%; -o-object-fit: contain; object-fit: contain; }
+  .xp-logo-none { background: transparent; border-style: dashed; border-color: var(--line-strong); color: var(--muted); font-size: 0.72rem; letter-spacing: 0.04em; }
   .xp summary::-webkit-details-marker { display: none; }
   .xp summary:hover .xp-role, .xp.is-hot .xp-role { color: var(--accent); }
   .xp-when { grid-column: 1 / -1; color: var(--muted); }
@@ -295,15 +300,16 @@
   .xp-org { display: block; color: var(--muted); font-size: 0.95rem; font-weight: 400; }
   .xp-badge { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; }
   .xp-badge b { color: var(--ink); font-weight: 600; }
-  .xp-plus { grid-row: 2; grid-column: 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); font: 500 1rem/1 var(--mono); transition: transform 0.3s var(--ease); }
+  .xp-plus { grid-row: 2; grid-column: 3; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); font: 500 1rem/1 var(--mono); transition: transform 0.3s var(--ease); }
   .xp[open] .xp-plus { transform: rotate(45deg); }
   .xp .bullets { padding: 0 0 22px; max-width: 72ch; }
   .live { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font: 500 0.68rem var(--mono); vertical-align: middle; color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
   .pill-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.88rem; }
   .pill-btn:hover { color: var(--ink); border-color: var(--line-strong); }
   @media (min-width: 860px) {
-    .xp summary { grid-template-columns: 170px minmax(0, 1.3fr) minmax(0, 1fr) 32px; gap: 24px; }
+    .xp summary { grid-template-columns: 170px 120px minmax(0, 1.3fr) minmax(0, 1fr) 32px; gap: 24px; }
     .xp-when, .xp-badge { grid-column: auto; }
+    .xp-logo { grid-row: auto; width: 120px; height: 52px; padding: 9px 14px; }
     .xp-plus { grid-row: auto; grid-column: auto; }
     .xp .bullets { padding-left: 194px; }
   }
@@ -664,7 +670,7 @@
 
       <div class="xp-list" data-reveal>
         <details class="xp" open id="xp-devhawk" data-from="2026-10" data-to="">
-          <summary><span class="xp-when mono">Oct 2026 - Present</span><span class="xp-role">AI Engineer <span class="live">Current</span><span class="xp-org">DevHawk AI</span></span><span class="xp-badge"><b>AI agents</b> for software delivery</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+          <summary><span class="xp-when mono">Oct 2026 - Present</span><span class="xp-logo"><img src="/logos/devhawk.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">AI Engineer <span class="live">Current</span><span class="xp-org">DevHawk AI</span></span><span class="xp-badge"><b>AI agents</b> for software delivery</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Forward-deployed engineering: work hands-on with client teams to understand how their work gets done, then build the workflows and software that automate it, from first conversation to production.</li>
             <li>Harness engineering: improve DevHawk's software factory, the agent harness, checks and tooling that let AI agents turn tickets into reviewed, tested code.</li>
@@ -672,21 +678,21 @@
           </ul>
         </details>
         <details class="xp" open id="xp-stealth" data-from="2026-08" data-to="">
-          <summary><span class="xp-when mono">Aug 2026 - Present</span><span class="xp-role">Founder <span class="live">Current</span><span class="xp-org">Stealth startup · United States</span></span><span class="xp-badge"><b>Agent OS</b> local-first, cloud GPU burst</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+          <summary><span class="xp-when mono">Aug 2026 - Present</span><span class="xp-logo xp-logo-none mono">stealth</span><span class="xp-role">Founder <span class="live">Current</span><span class="xp-org">Stealth startup · United States</span></span><span class="xp-badge"><b>Agent OS</b> local-first, cloud GPU burst</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Building a local-first operating system for AI agents that runs agent workloads on-device by default and bursts to rented cloud GPU compute when local resources are constrained.</li>
             <li>Own the system architecture and implementation.</li>
           </ul>
         </details>
         <details class="xp" id="xp-handshake" data-from="2026-05" data-to="2026-10">
-          <summary><span class="xp-when mono">May 2026 - Oct 2026</span><span class="xp-role">AI &amp; Machine Learning Researcher (Contract)<span class="xp-org">Handshake · Remote</span></span><span class="xp-badge"><b>Frontier</b> model coding benchmarks</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+          <summary><span class="xp-when mono">May 2026 - Oct 2026</span><span class="xp-logo"><img src="/logos/handshake.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">AI &amp; Machine Learning Researcher (Contract)<span class="xp-org">Handshake · Remote</span></span><span class="xp-badge"><b>Frontier</b> model coding benchmarks</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Authored advanced software-engineering benchmark problems, reference solutions and automated judge test cases used to measure the coding capability of frontier models for leading AI labs.</li>
             <li>Evaluated frontier LLM and multimodal model outputs against structured rubrics covering correctness, instruction-following, factuality and safety, and wrote evaluations used in downstream model assessment.</li>
           </ul>
         </details>
         <details class="xp" id="xp-purdue" data-from="2026-05" data-to="2026-08">
-          <summary><span class="xp-when mono">May 2026 - Aug 2026</span><span class="xp-role">AI Researcher<span class="xp-org">Purdue University CS Dept. · West Lafayette, IN</span></span><span class="xp-badge"><b>&lt;10 of 100+</b> selected for the research team</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+          <summary><span class="xp-when mono">May 2026 - Aug 2026</span><span class="xp-logo"><img src="/logos/purdue.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">AI Researcher<span class="xp-org">Purdue University CS Dept. · West Lafayette, IN</span></span><span class="xp-badge"><b>&lt;10 of 100+</b> selected for the research team</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Selected as one of fewer than 10 students from 100+ applicants for an interdisciplinary research team advised by Dr. Qinglan Ding and Dr. Tianyi Zhang.</li>
             <li>Designed and implemented the LLM orchestration layer of a personalized health chatbot for adults managing cardiovascular and metabolic risk: component interfaces, control flow and multi-step conversational workflows.</li>
@@ -694,14 +700,14 @@
           </ul>
         </details>
         <details class="xp" id="xp-cat-supply" data-from="2025-08" data-to="2026-05">
-          <summary><span class="xp-when mono">Aug 2025 - May 2026</span><span class="xp-role">Data Science Researcher, Supply Chain Forecasting<span class="xp-org">Caterpillar Inc. (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>13.4% WAPE</b> across 1,500+ suppliers</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+          <summary><span class="xp-when mono">Aug 2025 - May 2026</span><span class="xp-logo"><img src="/logos/caterpillar.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">Data Science Researcher, Supply Chain Forecasting<span class="xp-org">Caterpillar Inc. (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>13.4% WAPE</b> across 1,500+ suppliers</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Developed and fine-tuned Temporal Fusion Transformer and TimesFM models forecasting demand across 1,500+ suppliers, reaching 13.4% WAPE on held-out data.</li>
             <li>Owned the end-to-end pipeline (ingestion, feature construction, training, held-out validation, error analysis), integrating procurement and shipment data under production schema and data-quality constraints.</li>
           </ul>
         </details>
         <details class="xp" id="xp-cat-network" data-from="2025-01" data-to="2025-05">
-          <summary><span class="xp-when mono">Jan 2025 - May 2025</span><span class="xp-role">Data Science Researcher, Network Security Analytics<span class="xp-org">Caterpillar Inc. (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>15M+/min</b> network flows monitored</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+          <summary><span class="xp-when mono">Jan 2025 - May 2025</span><span class="xp-logo"><img src="/logos/caterpillar.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">Data Science Researcher, Network Security Analytics<span class="xp-org">Caterpillar Inc. (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>15M+/min</b> network flows monitored</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Engineered a high-throughput network traffic analysis platform on Google Cloud Datastore with ML-based flow classification, supporting WAN capacity planning and anomaly detection.</li>
             <li>Designed and deployed Grafana dashboards monitoring 15M+ network flow records per minute in real time, improving incident response.</li>
@@ -709,14 +715,14 @@
           </ul>
         </details>
         <details class="xp" id="xp-basf" data-from="2024-08" data-to="2024-12">
-          <summary><span class="xp-when mono">Aug 2024 - Dec 2024</span><span class="xp-role">Data Science Researcher, Agricultural Forecasting<span class="xp-org">BASF (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>3 states</b> corn + soybean forecasts</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+          <summary><span class="xp-when mono">Aug 2024 - Dec 2024</span><span class="xp-logo"><img src="/logos/basf.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">Data Science Researcher, Agricultural Forecasting<span class="xp-org">BASF (The Data Mine) · West Lafayette, IN</span></span><span class="xp-badge"><b>3 states</b> corn + soybean forecasts</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets">
             <li>Built geospatial ML models to predict corn and soybean production across Indiana, Iowa and Illinois.</li>
             <li>Built scalable ETL pipelines integrating multi-source agricultural and remote-sensing data.</li>
           </ul>
         </details>
         <details class="xp" id="xp-avolta" data-from="2023-12" data-to="2024-06">
-          <summary><span class="xp-when mono">Dec 2023 - Jun 2024</span><span class="xp-role">Machine Learning Intern<span class="xp-org">Avolta, Inc. · Remote</span></span><span class="xp-badge"><b>IDS + SIEM</b> automotive intrusion detection</span><span class="xp-plus" aria-hidden="true">+</span></summary>
+          <summary><span class="xp-when mono">Dec 2023 - Jun 2024</span><span class="xp-logo"><img src="/logos/avolta.svg" alt="" loading="lazy" decoding="async"></span><span class="xp-role">Machine Learning Intern<span class="xp-org">Avolta, Inc. · Remote</span></span><span class="xp-badge"><b>IDS + SIEM</b> automotive intrusion detection</span><span class="xp-plus" aria-hidden="true">+</span></summary>
           <ul class="bullets"><li>Built Python software, ML models and intrusion detection systems (IDS) with SIEM tooling on Raspberry Pi / Raspbian hardware for automotive security.</li></ul>
         </details>
       </div>
