@@ -140,7 +140,7 @@ export const ABOUT_FEATURES = [
 
 export const EXPERIENCE = [
   {
-    role: "Technology Consultant (Freelance)",
+    role: "CTO",
     highlight: { value: "Brand site + shop", label: "for a Himalayan nettle-tea brand" },
     org: "Veda Sip & Bite - Pune, India (Remote)",
     period: "Nov 2026 - Present",
