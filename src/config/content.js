@@ -140,6 +140,18 @@ export const ABOUT_FEATURES = [
 
 export const EXPERIENCE = [
   {
+    role: "Technology Consultant (Freelance)",
+    highlight: { value: "Brand site + shop", label: "for a Himalayan nettle-tea brand" },
+    org: "Veda Sip & Bite - Pune, India (Remote)",
+    period: "Nov 2026 - Present",
+    bullets: [
+      "Researched the brand, its market and its existing store, ran knowledge-transfer sessions with the founders, and turned the findings into a phased plan.",
+      "Rebuilt the brand website as fast static pages with structured data and a sitemap, plus Instagram reels and Google reviews.",
+      "Set up AWS infrastructure in Terraform across dev, staging, prod and live, with magic-link sign-in and role-based access for the team.",
+      "Building the online shop on S3 and CloudFront with Razorpay payments for UPI and cards, delivered through an AI agent harness of specs, builds and independent checks.",
+    ],
+  },
+  {
     role: "AI Engineer",
     highlight: { value: "AI agents", label: "for software delivery" },
     org: "DevHawk AI",

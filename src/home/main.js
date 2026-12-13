@@ -839,7 +839,7 @@
       break: () => go("break", "→ BREAK: benchmarks, leakage tests, security."),
       measure: () => go("measure", "→ MEASURE: running the test suite."),
       numbers: () => COMMANDS.measure(),
-      experience: () => go("ship", "→ SHIP: eight roles on one timeline."),
+      experience: () => go("ship", "→ SHIP: nine roles on one timeline."),
       ship: () => COMMANDS.experience(),
       skills: (arg) => {
         api.goTo("tools");
