@@ -141,7 +141,6 @@ export const ABOUT_FEATURES = [
 export const EXPERIENCE = [
   {
     role: "CTO",
-    highlight: { value: "Lighthouse 29 -> 100", label: "phone performance" },
     org: "Veda Sip & Bite - Pune, India (Remote)",
     period: "Nov 2026 - Present",
     bullets: [
@@ -157,7 +156,9 @@ export const EXPERIENCE = [
     org: "DevHawk AI",
     period: "Oct 2026 - Present",
     bullets: [
-      "Build AI agents and LLM-powered tooling that take software work from idea to shipped code.",
+      "Forward-deployed engineering: Turn client teams' manual work into automated workflows that run in production by working hands-on with each team to map how the work gets done, then building the workflows and software that automate it, from first conversation to production.",
+      "Harness engineering: Help AI agents turn tickets into reviewed, tested code by improving DevHawk's software factory: the agent harness, its checks and its tooling.",
+      "Solution architecture: Make every solution fit the client's existing systems, data and constraints by designing around their infrastructure rather than replacing it.",
     ],
   },
   {
@@ -166,7 +167,7 @@ export const EXPERIENCE = [
     org: "Stealth Startup - United States",
     period: "Aug 2026 - Present",
     bullets: [
-      "Building a local-first operating system for AI agents that runs agent workloads on-device by default and seamlessly bursts to rented cloud GPU compute when local resources are constrained.",
+      "Building a local-first operating system that runs AI agents on the user's own machine by default and bursts to rented cloud GPU compute only when local resources are constrained.",
       "Own the system architecture and implementation.",
     ],
   },
@@ -176,8 +177,8 @@ export const EXPERIENCE = [
     org: "Handshake - Remote",
     period: "May 2026 - Oct 2026",
     bullets: [
-      "Authored advanced software-engineering benchmark problems, reference solutions and automated judge test cases used to measure the coding capability of frontier models for leading AI labs.",
-      "Evaluated frontier LLM and multimodal model outputs against structured rubrics covering correctness, instruction-following, factuality and safety, and wrote evaluations used in downstream model assessment.",
+      "Enabled leading AI labs to measure frontier models' coding ability repeatably by authoring advanced software-engineering benchmark problems, reference solutions and automated judge test cases.",
+      "Assessed frontier LLM and multimodal output across correctness, instruction-following, factuality and safety by applying structured rubrics and writing evaluations used in downstream model assessment.",
     ],
   },
   {
@@ -186,9 +187,9 @@ export const EXPERIENCE = [
     org: "Purdue University CS Dept. - West Lafayette, IN",
     period: "May 2026 - Aug 2026",
     bullets: [
-      "Selected as one of fewer than 10 students from 100+ applicants for an interdisciplinary research team advised by Dr. Qinglan Ding and Dr. Tianyi Zhang.",
-      "Designed and implemented the LLM orchestration layer of a personalized health chatbot for adults managing cardiovascular and metabolic risk: component interfaces, control flow and multi-step conversational workflows.",
-      "Architected a RAG pipeline with persona-aware context assembly that produces grounded, citation-traceable responses, and defined metrics for retrieval accuracy, grounding and unsupported-claim rate.",
+      "Earned one of fewer than 10 places from 100+ applicants on an interdisciplinary research team advised by Dr. Qinglan Ding and Dr. Tianyi Zhang.",
+      "Enabled multi-step health conversations for adults managing cardiovascular and metabolic risk by designing and implementing the chatbot's LLM orchestration layer: component interfaces, control flow and conversational workflows.",
+      "Made the chatbot's answers grounded and citation-traceable, measured by retrieval-accuracy, grounding and unsupported-claim-rate metrics I defined, by architecting a RAG pipeline with persona-aware context assembly.",
     ],
   },
   {
@@ -197,8 +198,8 @@ export const EXPERIENCE = [
     org: "Caterpillar Inc. (The Data Mine) - West Lafayette, IN",
     period: "Aug 2025 - May 2026",
     bullets: [
-      "Developed and fine-tuned Temporal Fusion Transformer and TimesFM models forecasting demand across 1,500+ suppliers, reaching 13.4% WAPE on held-out data.",
-      "Owned the end-to-end pipeline (ingestion, feature construction, training, held-out validation, error analysis), integrating procurement and shipment data under production schema and data-quality constraints.",
+      "Achieved 13.4% WAPE on held-out demand forecasts across 1,500+ suppliers by developing and fine-tuning Temporal Fusion Transformer and TimesFM models.",
+      "Kept forecasts reliable under production schema and data-quality constraints by owning the end-to-end pipeline: procurement and shipment data ingestion, feature construction, training, held-out validation and error analysis.",
     ],
   },
   {
@@ -207,9 +208,9 @@ export const EXPERIENCE = [
     org: "Caterpillar Inc. (The Data Mine) - West Lafayette, IN",
     period: "Jan 2025 - May 2025",
     bullets: [
-      "Engineered a high-throughput network traffic analysis platform on Google Cloud Datastore with ML-based flow classification, supporting WAN capacity planning and anomaly detection.",
-      "Designed and deployed Grafana dashboards monitoring 15M+ network flow records per minute in real time, improving incident response.",
-      "Implemented LDAP-based authentication for secure, role-aware access to internal network analytics and WAN planning tools.",
+      "Enabled real-time monitoring of 15M+ network flow records per minute for incident response by designing and deploying Grafana dashboards.",
+      "Supported WAN capacity planning and anomaly detection by engineering a high-throughput traffic analysis platform on Google Cloud Datastore with ML-based flow classification.",
+      "Secured access to internal network analytics and WAN planning tools by implementing role-aware LDAP authentication.",
     ],
   },
   {
@@ -218,8 +219,8 @@ export const EXPERIENCE = [
     org: "BASF (The Data Mine) - West Lafayette, IN",
     period: "Aug 2024 - Dec 2024",
     bullets: [
-      "Built geospatial ML models to predict corn and soybean production across Indiana, Iowa and Illinois.",
-      "Built scalable ETL pipelines integrating multi-source agricultural and remote-sensing data.",
+      "Forecast corn and soybean production across 3 states (Indiana, Iowa and Illinois) by building geospatial ML models.",
+      "Gave the models consistent multi-source inputs by building scalable ETL pipelines that integrate agricultural and remote-sensing data.",
     ],
   },
   {
@@ -228,7 +229,7 @@ export const EXPERIENCE = [
     org: "Avolta, Inc. - Remote",
     period: "Dec 2023 - Jun 2024",
     bullets: [
-      "Built Python software, ML models and intrusion detection systems (IDS) with SIEM tooling on Raspberry Pi / Raspbian hardware for automotive security.",
+      "Supported automotive security with on-device intrusion detection by building Python ML models and intrusion detection systems (IDS) with SIEM tooling on Raspberry Pi / Raspbian hardware.",
     ],
   },
 ];
