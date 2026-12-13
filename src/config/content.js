@@ -141,14 +141,14 @@ export const ABOUT_FEATURES = [
 export const EXPERIENCE = [
   {
     role: "CTO",
-    highlight: { value: "Brand site + shop", label: "for a Himalayan nettle-tea brand" },
+    highlight: { value: "Lighthouse 29 -> 100", label: "phone performance" },
     org: "Veda Sip & Bite - Pune, India (Remote)",
     period: "Nov 2026 - Present",
     bullets: [
-      "Researched the brand, its market and its existing store, ran knowledge-transfer sessions with the founders, and turned the findings into a phased plan.",
-      "Rebuilt the brand website as fast static pages with structured data and a sitemap, plus Instagram reels and Google reviews.",
-      "Set up AWS infrastructure in Terraform across dev, staging, prod and live, with magic-link sign-in and role-based access for the team.",
-      "Building the online shop on S3 and CloudFront with Razorpay payments for UPI and cards, delivered through an AI agent harness of specs, builds and independent checks.",
+      "Laid down how Veda builds products, run by a 13-role AI agent team and a shared knowledge base of 44 sourced notes, by designing a harness where every card moves spec, build, verify, done, specs freeze before any code, builds stop after 3 failed tries, and independent gates check the work without seeing the builder's reasoning.",
+      "Cut phone load time from about 13 s to about 2 s and page weight from 9-10 MB to a few hundred KB (Lighthouse performance 28-29 to 97-100) by rebuilding the Wix site as static, search-readable pages with structured data, a sitemap, Instagram reels and Google reviews.",
+      "Shipped 6 reviewed pull requests through one tested path, guarded by 79 automated unit, API and end-to-end tests, by setting up dev, staging, prod and live environments on AWS in Terraform, with CI, magic-link sign-in, role-based access and secrets kept out of the code.",
+      "Turned the founders' knowledge transfer into a phased roadmap, brand site first and online shop second, by researching the brand, its market and its competitors, then standing up the shop's staging and production stacks on S3 and CloudFront with Razorpay payments.",
     ],
   },
   {
