@@ -25,6 +25,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600&family=Silkscreen&display=swap">
+<!-- The site's shared frame (served by manasjha.online at /frame/): the floating dock and the start-lights transition
+     between pages, the same on every page. The desk itself keeps its 1-bit look. -->
+<link rel="stylesheet" href="/frame/frame.css">
+<script src="/frame/frame.js" defer></script>
 <style>
 :root {
   --black: #000;
@@ -42,6 +46,9 @@
   --display: "Silkscreen", "Pixelify Sans", Tahoma, sans-serif;
   --mono: "Pixelify Sans", Consolas, "Courier New", monospace;
   --ease: cubic-bezier(.22, 1, .36, 1); /* the same curve as manasjha.online */
+  /* Room at the top for the site's floating dock (10px gap + 56px dock + 10px gap). Everything the desk pins to the
+     top sits below it; main.js reads it too, for window layout and drag limits. */
+  --mj-band: 76px;
   color-scheme: light;
 }
 /* Pixelify Sans joins "fi" and "fl" into one glyph, which makes words like "workflow" read wrongly.
@@ -68,7 +75,7 @@ a { color: inherit; }
 
 /* Menu bar */
 .menubar {
-  position: fixed; inset: 0 0 auto 0; height: 24px; z-index: 1000;
+  position: fixed; inset: var(--mj-band) 0 auto 0; height: 24px; z-index: 1000;
   display: flex; align-items: center; gap: 16px; padding: 0 12px;
   background: var(--white); border-bottom: 1px solid var(--black);
 }
@@ -85,7 +92,7 @@ a { color: inherit; }
 .menubar .menu:hover, .menubar .menu:focus-visible { background: var(--black); color: var(--white); outline: none; }
 
 /* Desktop icons */
-.icons { position: fixed; top: 40px; right: 16px; display: grid; gap: 12px; z-index: 1; }
+.icons { position: fixed; top: calc(var(--mj-band) + 40px); right: 16px; display: grid; gap: 12px; z-index: 1; }
 .icon {
   width: 76px; display: grid; justify-items: center; gap: 4px; padding: 4px 0;
   background: none; border: 0; color: var(--white); cursor: default; text-align: center;
@@ -102,7 +109,7 @@ a { color: inherit; }
 .icon.open .glyph { background: var(--dither-25), var(--white); }
 
 /* Windows: white panes with a hard black edge and a hard offset shadow, the 1-bit way. */
-.desk { position: fixed; inset: 24px 0 0 0; overflow: auto; z-index: 2; pointer-events: none; }
+.desk { position: fixed; inset: calc(var(--mj-band) + 24px) 0 0 0; overflow: auto; z-index: 2; pointer-events: none; }
 .desk .win { pointer-events: auto; }
 .win {
   position: absolute; top: 0; left: 0; display: flex; flex-direction: column; min-width: 280px;
@@ -295,7 +302,7 @@ body.booted .win:nth-of-type(5) { animation-delay: 280ms; }
 @media (max-width: 900px) {
   body { overflow: auto; }
   .icons { display: none; }
-  .desk { position: static; padding: 40px 16px 24px; display: flex; flex-direction: column; gap: 16px; pointer-events: auto; overflow: visible; }
+  .desk { position: static; padding: calc(var(--mj-band) + 40px) 16px 24px; display: flex; flex-direction: column; gap: 16px; pointer-events: auto; overflow: visible; }
   .win { position: static !important; transform: none !important; min-width: 0; width: auto !important; height: auto !important; }
   #win-about { order: -2; }
   #win-pipeline { order: -1; }
@@ -328,10 +335,11 @@ body.booted .win:nth-of-type(5) { animation-delay: 280ms; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
-  <script type="module" crossorigin src="/assets/dume-DspQ_IAx.js"></script>
+  <script type="module" crossorigin src="/assets/dume-Dl9KkQUr.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
 </head>
 <body>
+<header data-mj-dock data-title="dum-e desk / frozen run"></header>
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="menubar">
   <span class="brand"><span class="mark" aria-hidden="true"></span>DUM-E</span>
@@ -342,7 +350,7 @@ body.booted .win:nth-of-type(5) { animation-delay: 280ms; }
   <span class="spacer"></span>
   <span class="item hide-sm" title="On the real desk this lamp shows the live feed from the harness files. This page is a frozen copy."><span class="lamp ok"></span><span id="txt-snap">Snapshot</span></span>
   <span class="item num" id="clock"></span>
-  <a class="menu" href="/">manasjha.online</a>
+  <a class="menu" href="/" data-mj-go>manasjha.online</a>
 </header>
 
 <nav class="icons" aria-label="Windows">
@@ -414,12 +422,12 @@ body.booted .win:nth-of-type(5) { animation-delay: 280ms; }
       <p>This is the desk I watch it on. Press Replay to watch card SH-2 fail verification twice, get a new plan, then pass.</p>
       <div class="row">
         <button class="btn go" id="about-replay">Replay SH-2</button>
-        <a href="/">Back to manasjha.online</a>
+        <a href="/" data-mj-go>Back to manasjha.online</a>
       </div>
       <p class="note">A frozen copy of the desk from 15 Nov 2026. It shows what the harness does, not how it's built.<span class="desk-only"> Drag windows by their title bars; double-click an icon to reopen one.</span></p>
       <p class="note">© 2026 Manas Jha. All rights reserved. DUM-E, this page and its code may not be copied, reused, adapted or reverse engineered without my written, signed permission.</p>
     </div>
   </section>
-</main>
+</main>
 </body>
 </html>
