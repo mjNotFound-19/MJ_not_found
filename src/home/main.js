@@ -5,6 +5,7 @@ import "lenis/dist/lenis.css";
 import { setLenis, scrollToId, registerScrollTarget, expoOut } from "../lib/scroll.js";
 import { clamp, range, stickyProgress, growInset, drumTilt, finalePhase } from "./scenes.js";
 import { parseProves, proofFor } from "./proof.js";
+import { f1Card } from "./f1.js";
 
 (() => {
   "use strict";
@@ -757,26 +758,30 @@ import { parseProves, proofFor } from "./proof.js";
       try {
         const response = await fetch(F1_DATA, { signal: AbortSignal.timeout(12000) });
         if (!response.ok) throw new Error("HTTP " + response.status);
-        const data = await response.json();
-        const meta = data.next.meta;
-        const top = [...data.next.drivers].sort((a, b) => b.win - a.win).slice(0, 5);
-        const best = top[0].win;
-        label.textContent = `Live from f1.h · Round ${meta.round}, ${meta.event} · ${meta.n_sims.toLocaleString("en-US")} races simulated`;
-        list.replaceChildren(...top.map((driver) => {
+        const view = f1Card(await response.json());
+        label.textContent = view.text;
+        if (view.link) {
+          const link = document.createElement("a");
+          link.className = "link";
+          link.href = F1_URL;
+          link.textContent = view.link;
+          label.append(" ", link);
+        }
+        list.replaceChildren(...view.rows.map((row) => {
           const li = document.createElement("li");
           const code = document.createElement("span");
-          code.textContent = driver.Driver;
+          code.textContent = row.driver;
           const bar = document.createElement("span");
           bar.className = "bar";
           const fill = document.createElement("span");
-          fill.style.background = data.team_colors?.[driver.Team] ?? "#9aa3b0";
-          fill.style.setProperty("--w", (driver.win / best).toFixed(3));
+          fill.style.background = row.color;
+          fill.style.setProperty("--w", row.width);
           bar.append(fill);
           const pct = document.createElement("span");
-          pct.textContent = (driver.win * 100).toFixed(1) + "%";
+          pct.textContent = row.pct;
           pct.style.textAlign = "right";
           li.append(code, bar, pct);
-          li.title = `${driver.Driver} (${driver.Team}): ${(driver.win * 100).toFixed(1)}% chance to win`;
+          li.title = row.title;
           return li;
         }));
         requestAnimationFrame(() => requestAnimationFrame(() => list.classList.add("is-in")));
