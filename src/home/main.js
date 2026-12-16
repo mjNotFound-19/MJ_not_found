@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { setLenis, scrollToId, registerScrollTarget, expoOut } from "../lib/scroll.js";
 import { clamp, range, stickyProgress, growInset, drumTilt, finalePhase } from "./scenes.js";
+import { parseProves, proofFor } from "./proof.js";
 
 (() => {
   "use strict";
@@ -631,22 +632,6 @@ import { clamp, range, stickyProgress, growInset, drumTilt, finalePhase } from "
       shipWord.style.setProperty("--s", (1 - p * 0.08).toFixed(4));
     });
 
-    // Tools: the skill cards drift at slightly different speeds by column. Columns are worked out on resize, not
-    // per frame, from where each card starts.
-    const skillGrid = $(".skill-groups");
-    const skillCards = $$(".skill-group", skillGrid);
-    const DRIFT = [0, 48, 24];
-    let columnOf = [];
-    const measureColumns = () => {
-      const lefts = [...new Set(skillCards.map((card) => card.offsetLeft))].sort((a, b) => a - b);
-      columnOf = skillCards.map((card) => lefts.indexOf(card.offsetLeft));
-    };
-    measureColumns();
-    add(skillGrid, (box, vh) => {
-      const q = clamp((vh - box.top) / (vh + box.height));
-      skillCards.forEach((card, i) => card.style.setProperty("--py", px((0.5 - q) * 2 * (DRIFT[columnOf[i]] || 0))));
-    });
-
     // Contact: LET'S [lights] SHIP. Lamps come on, the box grows to the full screen, lights out, then the details.
     // Only as a scene where the details fit on one held screen; phones get the plain stacked layout.
     const finale = $("#contact");
@@ -697,7 +682,7 @@ import { clamp, range, stickyProgress, growInset, drumTilt, finalePhase } from "
     // Lenis reports every frame of its own smoothing; without it, native scroll events drive the scenes.
     if (smooth) smooth.on("scroll", run);
     else addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", () => { measureColumns(); schedule(); });
+    addEventListener("resize", schedule);
     // Opening a role card or a font arriving changes heights under the scenes.
     new ResizeObserver(schedule).observe(document.body);
     run();
@@ -1022,28 +1007,33 @@ import { clamp, range, stickyProgress, growInset, drumTilt, finalePhase } from "
   });
 
   // ----- Tools: filter, and show which project proves a skill -----
+  // A skill gets a proof dot only when a project card lists it in data-proves (see proof.js). Tapping it
+  // highlights those projects, and the link jumps to the first of them.
   feature("skills", () => {
     const input = $("#skill-filter");
     const status = $("#skill-status");
     const groups = $$(".skill-group").map((group) => ({ group, chips: $$(".chips li", group) }));
-    const projects = $$(".proj").map((card) => ({ card, name: card.dataset.name, stack: $$("[data-stack] li", card).map((li) => li.textContent.toLowerCase()) }));
-    const proofFor = (skill) => {
-      const text = skill.toLowerCase();
-      return projects.filter((p) => p.stack.some((item) => item === text || (item.length > 3 && text.includes(item)) || (text.length > 3 && item.includes(text))));
-    };
+    const projects = $$(".proj").map((card) => ({ card, name: card.dataset.name, proves: parseProves(card.dataset.proves) }));
+    // The status line normally sits under the whole list; a proof answer moves it into the tapped chip's group,
+    // where the person is looking, and the filter's messages move it back.
+    const statusHome = status.parentElement;
+    let proofTimer = 0;
     const clearProof = () => projects.forEach((p) => p.card.classList.remove("is-proof"));
     const showProof = (chip, found) => {
       clearProof();
+      // One timer for the latest tap, so an earlier tap can't clear a newer highlight early.
+      clearTimeout(proofTimer);
       found.forEach((p) => p.card.classList.add("is-proof"));
+      chip.closest(".skill-group").append(status);
       status.replaceChildren(`${chip.textContent}: used in ${found.map((p) => p.name).join(", ")}. `);
       const jump = document.createElement("a");
-      jump.href = "#build";
+      jump.href = "#" + found[0].card.id;
       jump.textContent = "See it highlighted";
       status.append(jump);
-      setTimeout(clearProof, 8000);
+      proofTimer = setTimeout(clearProof, 8000);
     };
     groups.forEach(({ chips }) => chips.forEach((chip) => {
-      const found = proofFor(chip.textContent);
+      const found = proofFor(chip.textContent, projects);
       if (!found.length) return;
       chip.classList.add("has-proof");
       chip.tabIndex = 0;
@@ -1053,6 +1043,7 @@ import { clamp, range, stickyProgress, growInset, drumTilt, finalePhase } from "
     }));
     api.filterSkills = (value) => {
       input.value = value;
+      if (status.parentElement !== statusHome) statusHome.append(status);
       const query = value.trim().toLowerCase();
       let hits = 0;
       groups.forEach(({ group, chips }) => {

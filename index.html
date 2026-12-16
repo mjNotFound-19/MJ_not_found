@@ -391,7 +391,8 @@
   }
 
   /* ---------- Ship: a giant word held in place while the roles slide up over it, blurring it out ---------- */
-  #ship { position: relative; padding-bottom: clamp(70px, 9vw, 130px); }
+  /* clip, not hidden: it keeps the word's sticky behaviour but stops the held word showing below the section. */
+  #ship { position: relative; overflow: clip; padding-bottom: clamp(70px, 9vw, 130px); }
   .ship-word { display: grid; place-items: center; overflow: hidden; padding: clamp(20px, 4vw, 40px) 0 0; pointer-events: none; }
   .ship-word span { display: block; font: 900 clamp(5rem, 24vw, 25rem)/0.8 var(--display); text-transform: uppercase; color: var(--ink); white-space: nowrap; transform: scale(var(--s, 1)); filter: blur(calc(var(--b, 0) * 1px)); opacity: var(--o, 1); will-change: filter, opacity; }
   .ship-body { position: relative; z-index: 1; padding-top: clamp(30px, 5vw, 60px); }
@@ -561,8 +562,9 @@
   .filter { position: relative; width: min(100%, 340px); }
   .filter input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--line-strong); background: var(--surface); }
   .filter input::placeholder { color: var(--muted); }
-  .skill-groups { display: grid; gap: 16px; align-items: start; }
-  .skill-group { display: grid; gap: 14px; padding: clamp(20px, 2.4vw, 26px); background: var(--surface); border: 1px solid var(--line); transition: opacity 0.25s ease; transform: translateY(var(--py, 0px)); }
+  /* One full-width row per group, title on the left and chips on the right, so every row lines up. */
+  .skill-groups { display: grid; gap: 12px; }
+  .skill-group { display: grid; gap: 14px; padding: clamp(20px, 2.4vw, 28px); background: var(--surface); border: 1px solid var(--line); transition: opacity 0.25s ease; }
   .skill-group header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .skill-group h3 { font: 900 1.9rem/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
   .skill-group .n { color: var(--muted); white-space: nowrap; }
@@ -574,8 +576,12 @@
   .chips li.is-hit.has-proof::after { color: var(--accent-ink); }
   #skill-status { min-height: 1.5em; margin-top: 18px; color: var(--muted); }
   #skill-status a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  @media (min-width: 760px) { .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .skill-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* Inside a group (after a proof tap) the answer runs the full width under its chips. */
+  .skill-group #skill-status { grid-column: 1 / -1; margin-top: 0; }
+  @media (min-width: 900px) {
+    .skill-group { grid-template-columns: 280px minmax(0, 1fr); gap: 36px; align-items: start; }
+    .skill-group header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
 
   /* ---------- Contact: LET'S [start lights] SHIP. The box fills the screen, lights out, then the details ---------- */
   .finale-sticky { position: relative; display: grid; gap: 32px; padding: clamp(70px, 9vw, 120px) 0; }
@@ -756,7 +762,8 @@
         </div>
 
         <div class="work">
-          <article class="proj f1" id="f1" data-name="Flat Out F1">
+          <!-- data-proves: the skills (exact names from the skills list below) that this project's own text shows. -->
+          <article class="proj f1" id="f1" data-name="Flat Out F1" data-proves="Python; NumPy; LightGBM; Monte Carlo simulation; Probabilistic forecasting &amp; calibration; RPS, log loss, Brier score; Walk-forward backtesting; API data pipelines (FastF1, Open-Meteo, RainViewer, OpenStreetMap); GSAP (ScrollTrigger); Playwright browser automation">
             <span class="proj-n mono" aria-hidden="true">01 / 06</span>
             <div class="f1-col">
               <p class="proj-tag mono"><i aria-hidden="true"></i>Race intelligence · personal project</p>
@@ -771,7 +778,7 @@
                 <p class="mono" id="f1-event" style="color:var(--muted);margin-bottom:10px">Latest forecast loads when this card is on screen.</p>
                 <ol id="f1-odds" aria-label="Chance to win, top five"></ol>
               </div>
-              <ul class="chips" data-stack aria-label="Built with"><li>Python</li><li>NumPy</li><li>LightGBM</li><li>FastF1</li><li>GSAP</li><li>Playwright</li></ul>
+              <ul class="chips" aria-label="Built with"><li>Python</li><li>NumPy</li><li>LightGBM</li><li>FastF1</li><li>GSAP</li><li>Playwright</li></ul>
               <details class="more">
                 <summary>Open case file</summary>
                 <div class="proj-full">
@@ -795,7 +802,7 @@
             </div>
           </article>
 
-          <article class="proj dume" id="dume" data-name="DUM-E">
+          <article class="proj dume" id="dume" data-name="DUM-E" data-proves="AI coding agents; LLM orchestration; Multi-agent design with Claude; Human-in-the-loop approval gates; Agent guardrails (test gates, run locking); Spec, build, review agent pipelines; Headless coding agents (Claude Code); Agent skills &amp; lifecycle hooks; JavaScript / TypeScript; Node.js; Canvas 2D">
             <span class="proj-n mono" aria-hidden="true">02 / 06</span>
             <div class="proj-col">
               <p class="proj-tag mono"><i aria-hidden="true"></i>Agent harness · personal project</p>
@@ -807,7 +814,7 @@
                 <div><dd>2</dd><dt>replans, then a person</dt></div>
               </dl>
               <a class="btn btn-desk" href="/dum-e/">Open the desk</a>
-              <ul class="chips" data-stack aria-label="Built with"><li>Claude Code</li><li>Multi-agent</li><li>Agent pipelines</li><li>Lifecycle hooks</li><li>Node.js</li><li>Canvas 2D</li></ul>
+              <ul class="chips" aria-label="Built with"><li>Claude Code</li><li>Multi-agent</li><li>Agent pipelines</li><li>Lifecycle hooks</li><li>Node.js</li><li>Canvas 2D</li></ul>
               <details class="more">
                 <summary>Open case file</summary>
                 <div class="proj-full">
@@ -832,7 +839,7 @@
               <p class="proj-tag mono"><i aria-hidden="true"></i>Founder · in stealth</p>
               <h3>A local-first OS for AI agents</h3>
               <p>An operating system for AI agents that puts your own machine first. Agent workloads run on-device by default, and when local resources run short it bursts to rented cloud GPU compute.</p>
-              <ul class="chips" data-stack aria-label="Built with"><li>AI agents</li><li>Local-first</li><li>On-device compute</li><li>Cloud GPU bursting</li></ul>
+              <ul class="chips" aria-label="Built with"><li>AI agents</li><li>Local-first</li><li>On-device compute</li><li>Cloud GPU bursting</li></ul>
               <details class="more">
                 <summary>Open case file</summary>
                 <div class="proj-full">
@@ -848,7 +855,7 @@
             <div class="proj-media" aria-hidden="true"><b>Local-first</b><span class="mono">cloud GPU burst</span></div>
           </article>
 
-          <article class="proj" style="--c:#34d399" data-name="Supply chain forecasting">
+          <article class="proj" style="--c:#34d399" id="supply-chain" data-name="Supply chain forecasting" data-proves="Python; PyTorch; pandas; ETL pipelines; Leakage testing">
             <span class="proj-n mono" aria-hidden="true">04 / 06</span>
             <div class="proj-col">
               <p class="proj-tag mono"><i aria-hidden="true"></i>Production forecasting · Caterpillar</p>
@@ -858,7 +865,7 @@
                 <div><dd>13.4%</dd><dt>WAPE on held-out data</dt></div>
                 <div><dd>1,500+</dd><dt>suppliers</dt></div>
               </dl>
-              <ul class="chips" data-stack aria-label="Built with"><li>PyTorch Forecasting</li><li>Temporal Fusion Transformer</li><li>TimesFM</li><li>Python</li><li>pandas</li></ul>
+              <ul class="chips" aria-label="Built with"><li>PyTorch Forecasting</li><li>Temporal Fusion Transformer</li><li>TimesFM</li><li>Python</li><li>pandas</li></ul>
               <details class="more">
                 <summary>Open case file</summary>
                 <div class="proj-full">
@@ -874,14 +881,14 @@
             <div class="proj-media" aria-hidden="true"><b>13.4%</b><span class="mono">WAPE on held-out data</span></div>
           </article>
 
-          <article class="proj" style="--c:#a78bfa" data-name="Network security analytics">
+          <article class="proj" style="--c:#a78bfa" id="network-analytics" data-name="Network security analytics" data-proves="Python; Google Cloud Platform; Cloud Datastore; LDAP; Grafana; Monitoring &amp; observability; Network traffic analysis">
             <span class="proj-n mono" aria-hidden="true">05 / 06</span>
             <div class="proj-col">
               <p class="proj-tag mono"><i aria-hidden="true"></i>Network analytics · Caterpillar</p>
               <h3>Network security analytics</h3>
               <p>A high-throughput network traffic analysis platform with ML-based flow classification, supporting WAN capacity planning and anomaly detection for Caterpillar's IT org.</p>
               <dl class="metrics"><div><dd>15M+</dd><dt>flow records per minute</dt></div></dl>
-              <ul class="chips" data-stack aria-label="Built with"><li>Cloud Datastore</li><li>Python</li><li>Grafana</li><li>LDAP</li></ul>
+              <ul class="chips" aria-label="Built with"><li>Cloud Datastore</li><li>Python</li><li>Grafana</li><li>LDAP</li></ul>
               <details class="more">
                 <summary>Open case file</summary>
                 <div class="proj-full">
@@ -897,13 +904,13 @@
             <div class="proj-media" aria-hidden="true"><b>15M+</b><span class="mono">flow records per minute</span></div>
           </article>
 
-          <article class="proj" style="--c:#f43f5e" data-name="Automotive intrusion detection">
+          <article class="proj" style="--c:#f43f5e" id="auto-ids" data-name="Automotive intrusion detection" data-proves="Python; Linux; IDS; SIEM">
             <span class="proj-n mono" aria-hidden="true">06 / 06</span>
             <div class="proj-col">
               <p class="proj-tag mono"><i aria-hidden="true"></i>Security + embedded ML · Avolta</p>
               <h3>Automotive intrusion detection</h3>
               <p>Python software, ML models and intrusion detection systems running on Raspberry Pi hardware for automotive security.</p>
-              <ul class="chips" data-stack aria-label="Built with"><li>Python</li><li>IDS</li><li>SIEM</li><li>Raspberry Pi</li><li>Linux</li></ul>
+              <ul class="chips" aria-label="Built with"><li>Python</li><li>IDS</li><li>SIEM</li><li>Raspberry Pi</li><li>Linux</li></ul>
               <details class="more">
                 <summary>Open case file</summary>
                 <div class="proj-full">
