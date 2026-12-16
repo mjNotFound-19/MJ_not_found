@@ -1,6 +1,4 @@
 import { useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
-import RollText from "../../components/motion/RollText";
 import { DREAMS } from "../data";
 import { FOOTAGE_CREDITS } from "../footage";
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "../lib/gsap";
@@ -42,29 +40,23 @@ export default function Outro() {
     { scope: root }
   );
 
+  // The page's own ending: the marquee, the tally and the footage credits. The site footer (links, the giant name,
+  // the copyright line) follows it, from the shared frame.
   return (
-    <footer ref={root} className="relative pt-24 md:pt-32 pb-10 overflow-hidden">
+    <section ref={root} className="relative pt-24 md:pt-32 pb-4 overflow-hidden">
       <div ref={track} className="flex w-max" aria-hidden="true">
         {row}
         {row}
       </div>
       <h2 className="sr-only">{PHRASE}</h2>
 
-      <div className="b-shell mt-16 grid gap-8 md:grid-cols-[1fr_auto] md:items-end b-rule pt-6">
+      <div className="b-shell mt-16 b-rule pt-6">
         <p className="text-[clamp(1.3rem,2.6vw,2rem)] leading-tight tracking-[-0.02em] max-w-[30ch]">
           {done} of {DREAMS.length} crossed off so far.{" "}
           <span className="b-serif italic">This page updates as they happen.</span>
         </p>
-        <a href="/" data-transition="portfolio" className="b-pill justify-self-start">
-          <RollText>Back to the portfolio</RollText>
-          <ArrowUpRight size={14} aria-hidden />
-        </a>
       </div>
-      <div className="b-shell mt-10 flex justify-between b-mono text-[var(--ink-3)]">
-        <span>© {new Date().getFullYear()} Manas Jha</span>
-        <span>manasjha.online/bucket-list</span>
-      </div>
-      <p className="b-shell mt-4 b-mono text-[var(--ink-3)]">
+      <p className="b-shell mt-8 b-mono text-[var(--ink-3)]">
         footage via Pexels:{" "}
         {FOOTAGE_CREDITS.map((c, i) => (
           <span key={c.url}>
@@ -75,6 +67,6 @@ export default function Outro() {
           </span>
         ))}
       </p>
-    </footer>
+    </section>
   );
 }

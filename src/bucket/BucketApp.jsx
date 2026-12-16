@@ -1,9 +1,7 @@
-import { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import useSmoothScroll from "../hooks/useSmoothScroll";
 import useMediaQuery from "../hooks/useMediaQuery";
 import EffectBoundary from "../components/EffectBoundary";
-import TopBar from "./components/TopBar";
 import Hero from "./components/Hero";
 import Overview from "./components/Overview";
 import Summits from "./components/Summits";
@@ -13,26 +11,21 @@ import Album from "./components/Album";
 import Outro from "./components/Outro";
 import ChapterRail from "./components/ChapterRail";
 import { useLenisScrollTrigger } from "./lib/gsap";
-import { ArriveFromPortfolio, LeaveToPortfolio } from "./components/PageTransitions";
-import { readArrival, useTransitionLinks } from "../lib/pageTransition";
 
-// How long the hero waits when arriving via the transition, so its entrance
-// plays as the cover lifts rather than hidden underneath it.
+// The dock, the footer and the start-lights transition between pages come from the site's shared frame
+// (public/frame/, loaded in bucket-list/index.html). Arriving through the lights, the frame marks
+// html[data-mj-arrived] and lifts its cover; the hero waits so its entrance plays as the cover lifts.
 const ARRIVAL_HERO_DELAY = 0.7;
 
 export default function BucketApp() {
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   useSmoothScroll(!reduceMotion);
   useLenisScrollTrigger(!reduceMotion);
-  useTransitionLinks();
-  const [arrived] = useState(() => readArrival("bucket"));
+  const arrived = document.documentElement.dataset.mjArrived === "1";
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="b-grain" aria-hidden="true" />
-      <ArriveFromPortfolio active={arrived} />
-      <LeaveToPortfolio />
-      <TopBar />
       <main>
         <Hero introDelay={arrived ? ARRIVAL_HERO_DELAY : 0} />
         <Overview />
