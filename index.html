@@ -8,55 +8,65 @@
 <meta property="og:title" content="Manas Jha - AI Engineer">
 <meta property="og:description" content="Build it. Break it. Measure it. Ship it.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#eceae4">
 <link rel="icon" type="image/svg+xml" href="/icons/mj.svg">
 <link rel="apple-touch-icon" href="/icons/mj-180.png">
 <meta property="og:url" content="https://manasjha.online/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Barlow+Condensed:wght@600;800&family=DM+Mono:wght@500&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;600;800&family=Montserrat:wght@300&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;600&family=Noto+Sans:wght@400;600&family=Open+Sans:wght@300;400;600&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
 <script src="/theme-init.js"></script>
 <style>
   /* ---------- Tokens ---------- */
+  /* Paper sections follow the theme; "night" sections (the reveal, the work, the finale) stay dark in both. */
   :root {
-    --bg: #f5f4f0; --surface: #ffffff; --surface-2: #ecebe5; --ink: #14151a; --muted: #595c67;
-    --line: rgba(20, 21, 26, 0.12); --line-strong: rgba(20, 21, 26, 0.3);
+    --page: #eceae4; --bg: var(--page); --surface: #f6f5f1; --surface-2: #e1dfd8; --ink: #0e0f12; --muted: #575a62;
+    --line: rgba(14, 15, 18, 0.12); --line-strong: rgba(14, 15, 18, 0.3);
     --accent: #0b5fd4; --accent-ink: #ffffff; --ok: #0f7a57; --bad: #c0362c; --run: #a56a00;
-    --shadow: 0 1px 2px rgba(20, 21, 26, 0.04), 0 16px 36px -20px rgba(20, 21, 26, 0.25);
-    --radius: 18px; --shell: min(1140px, 100% - 40px);
+    --shadow: 0 1px 2px rgba(14, 15, 18, 0.05), 0 18px 40px -22px rgba(14, 15, 18, 0.3);
+    --shell: min(1240px, 100% - 40px); --top-h: 72px;
     --sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --display: "Big Shoulders Display", "Barlow Condensed", "Arial Narrow", sans-serif;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     color-scheme: light;
   }
-  :root[data-theme="dark"], .stage {
-    --bg: #05070c; --surface: #0e1118; --surface-2: #171b25; --ink: #eaf1f7; --muted: #98a3b3;
-    --line: rgba(234, 241, 247, 0.12); --line-strong: rgba(234, 241, 247, 0.32);
+  :root[data-theme="dark"] {
+    --page: #0d0e11; --surface: #15171c; --surface-2: #1e2128; --ink: #eceef2; --muted: #9aa1ad;
+    --line: rgba(236, 238, 242, 0.12); --line-strong: rgba(236, 238, 242, 0.32);
     --accent: #3cc4ff; --accent-ink: #04121b; --ok: #48d7a4; --bad: #ff6b5e; --run: #ffc457;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 20px 46px -22px rgba(0, 0, 0, 0.9);
+    color-scheme: dark;
   }
-  :root[data-theme="dark"] { color-scheme: dark; }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
-      --bg: #05070c; --surface: #0e1118; --surface-2: #171b25; --ink: #eaf1f7; --muted: #98a3b3;
-      --line: rgba(234, 241, 247, 0.12); --line-strong: rgba(234, 241, 247, 0.32);
+      --page: #0d0e11; --surface: #15171c; --surface-2: #1e2128; --ink: #eceef2; --muted: #9aa1ad;
+      --line: rgba(236, 238, 242, 0.12); --line-strong: rgba(236, 238, 242, 0.32);
       --accent: #3cc4ff; --accent-ink: #04121b; --ok: #48d7a4; --bad: #ff6b5e; --run: #ffc457;
       color-scheme: dark;
     }
   }
+  .night {
+    --bg: #0a0b0e; --surface: #131419; --surface-2: #1c1e25; --ink: #eceef2; --muted: #9aa1ad;
+    --line: rgba(236, 238, 242, 0.12); --line-strong: rgba(236, 238, 242, 0.3);
+    --accent: #3cc4ff; --accent-ink: #04121b; --ok: #48d7a4; --bad: #ff6b5e; --run: #ffc457;
+    background: var(--bg); color: var(--ink); color-scheme: dark;
+  }
 
   /* ---------- Base ---------- */
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
+  /* Native smooth jumps only when Lenis isn't running the scroll (no JS); Lenis needs the browser's own to be off. */
+  html:not(.motion) { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
   h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
   ul, ol { padding: 0; list-style: none; }
   a { color: inherit; text-decoration: none; }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; background: none; border: 0; padding: 0; }
-  img, canvas { display: block; max-width: 100%; }
+  img, canvas, video { display: block; max-width: 100%; }
   p { text-wrap: pretty; }
   ::selection { background: var(--accent); color: var(--accent-ink); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
@@ -69,82 +79,120 @@
   .js .js-flex { display: flex !important; }
   .js .js-grid { display: grid !important; }
   .js .js-block { display: block !important; }
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; border-radius: 10px; background: var(--ink); color: var(--bg); }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 300; padding: 10px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); }
   .skip:focus { top: 12px; }
   em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 
-  /* ---------- Header: the page as a pipeline ---------- */
-  .top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-  .top-in { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 60px; }
+  /* Squircle corners on every box that holds text (8px plain corners where the browser can't draw them). */
+  .sq, .btn, .chips li, .term, .term button, .term-chips button, .pill-btn, .filter input, .icon-btn, .tools-nav a.bucket-btn,
+  .card, .proj, .proj-media, .lights, .gantry, #lights-btn, .facts li, #toast, .live, .stage-tag b, .xp[data-brand], .xp-logo,
+  .portrait, .sheet-panel, .skill-group, details.more summary, .portrait figcaption button, .run-bar button, .top-in, .ki { border-radius: 8px; }
+  @supports (corner-shape: squircle) {
+    .sq, .btn, .chips li, .term, .term button, .term-chips button, .pill-btn, .filter input, .icon-btn, .tools-nav a.bucket-btn,
+    .card, .proj, .proj-media, .lights, .gantry, #lights-btn, .facts li, #toast, .live, .stage-tag b, .xp[data-brand], .xp-logo,
+    .portrait, .sheet-panel, .skill-group, details.more summary, .portrait figcaption button, .run-bar button, .top-in, .ki { corner-shape: squircle; border-radius: 16px; }
+    .proj, .portrait, .sheet-panel { border-radius: 28px; }
+  }
+
+  /* ---------- Intro: five start lights, then lights out and the page lifts in ---------- */
+  /* The overlay's class must differ from html.boot's: a bare .boot rule would match <html> and hide the page. */
+  .boot-screen { display: none; }
+  html.boot .boot-screen { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; align-content: center; gap: 26px; background: #08090b; color: #eceef2; clip-path: inset(0 0 0 0); transition: clip-path 0.9s var(--ease); animation: boot-failsafe 0.01s 6s forwards; }
+  html.boot .boot-screen.is-out { clip-path: inset(0 0 100% 0); }
+  .boot-gantry { display: flex; gap: clamp(8px, 1.6vw, 14px); padding: clamp(10px, 1.8vw, 16px); background: #121318; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  .boot-col { display: grid; gap: clamp(6px, 1vw, 9px); padding: clamp(6px, 1vw, 9px); border-radius: 6px; background: #050506; }
+  .boot-col i { width: clamp(22px, 4.4vw, 42px); aspect-ratio: 1; border-radius: 50%; background: #1d0707; box-shadow: inset 0 0 0 2px #2a2d35; transition: background-color 0.06s linear, box-shadow 0.06s linear; }
+  .boot-col.is-on i { background: #ff2a1f; box-shadow: 0 0 26px 4px rgba(255, 42, 31, 0.55), inset 0 0 0 2px #ff6a5f; }
+  .boot-hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); font: 500 0.7rem var(--mono); letter-spacing: 0.24em; text-transform: uppercase; color: #6f7480; white-space: nowrap; }
+  @keyframes boot-failsafe { to { visibility: hidden; pointer-events: none; } }
+
+  /* ---------- Header: an open bar at the top, a floating pipeline dock once you scroll ---------- */
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 60; pointer-events: none; }
+  .top-in { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: var(--shell); height: var(--top-h); margin: 0 auto; padding: 0; border: 1px solid transparent; color: var(--ink);
+    transition: width 0.55s var(--ease), height 0.55s var(--ease), margin 0.55s var(--ease), padding 0.55s var(--ease), background-color 0.4s ease, border-color 0.4s ease, color 0.3s ease; }
   .brand { font-weight: 700; letter-spacing: -0.02em; min-height: 44px; display: inline-flex; align-items: center; gap: 9px; }
   .brand i { width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
-  .pipe { display: flex; align-items: center; gap: 6px; }
-  .pipe a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 8px; border-radius: 999px; color: var(--muted); font: 500 0.78rem var(--mono); transition: color 0.2s ease; }
+  .pipe { display: none; align-items: center; gap: 4px; }
+  .pipe a { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 7px; color: var(--muted); font: 500 0.76rem var(--mono); transition: color 0.2s ease; }
   .pipe a:hover { color: var(--ink); }
-  .pipe a i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-strong); transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+  .pipe a i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--line-strong); transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
   .pipe a[data-state="running"] { color: var(--ink); }
   .pipe a[data-state="running"] i { border-color: var(--run); background: var(--run); box-shadow: 0 0 0 4px color-mix(in srgb, var(--run) 25%, transparent); animation: pulse 1.4s ease-in-out infinite; }
   .pipe a[data-state="passed"] i { border-color: var(--ok); background: var(--ok); }
-  .pipe .wire { width: 18px; height: 1.5px; background: var(--line-strong); }
+  .pipe .wire { width: 12px; height: 1.5px; background: var(--line-strong); }
   .pipe .lbl { display: none; }
   .pipe a[data-state="running"] .lbl { display: inline; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 7px transparent; } }
-  .tools-nav { display: flex; align-items: center; gap: 4px; }
-  .tools-nav a { display: none; padding: 8px 10px; border-radius: 999px; color: var(--muted); font-size: 0.9rem; }
-  .tools-nav a:hover { color: var(--ink); }
-  .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); }
+  .tools-nav { display: flex; align-items: center; gap: 2px; }
+  .tools-nav .nav-link { display: none; padding: 8px 11px; color: var(--muted); font-size: 0.92rem; }
+  .tools-nav .nav-link:hover { color: var(--ink); }
+  .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
   .icon-btn:hover { color: var(--ink); border-color: var(--line-strong); }
   .icon-btn svg { width: 18px; height: 18px; }
   .icon-btn .moon, [data-theme="dark"] .icon-btn .sun { display: none; }
   [data-theme="dark"] .icon-btn .moon { display: block; }
   /* The bucket list button stays in the top bar at every width: the site's bucket icon on phones, icon and label wider up. */
-  .tools-nav a.bucket-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; min-width: 40px; margin-right: 4px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 0.9rem; }
-  @supports (corner-shape: squircle) { .tools-nav a.bucket-btn { corner-shape: squircle; border-radius: 14px; } }
+  .tools-nav a.bucket-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; min-width: 40px; margin: 0 4px; padding: 0 11px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.9rem; }
   .tools-nav a.bucket-btn:hover { color: var(--ink); border-color: var(--line-strong); }
   .bucket-btn svg { width: 18px; height: 18px; flex: none; }
   .bucket-btn span { display: none; }
+  /* Docked: a dark capsule floating at the top, carrying the pipeline (build, break, measure, ship). */
+  .top.is-docked .top-in { width: min(780px, 100% - 20px); height: 56px; margin-top: 10px; padding: 0 8px 0 16px; background: rgba(10, 11, 14, 0.84); border-color: rgba(236, 238, 242, 0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    --ink: #eceef2; --muted: #9aa1ad; --line: rgba(236, 238, 242, 0.14); --line-strong: rgba(236, 238, 242, 0.34); --surface: #17191f; --ok: #48d7a4; --run: #ffc457; --accent: #3cc4ff; color: var(--ink); }
+  .top.is-docked .pipe { display: flex; }
+  .top.is-docked .nav-link, .top.is-docked .bucket-btn { display: none; }
   @media (min-width: 800px) {
-    .pipe .lbl { display: inline; }
-    .pipe .wire { width: 26px; }
-    .tools-nav a { display: inline-block; }
+    .tools-nav .nav-link { display: inline-block; }
     .tools-nav a.bucket-btn { padding: 0 14px 0 12px; }
     .bucket-btn span { display: inline; }
+    .pipe .lbl { display: inline; }
+    .pipe .wire { width: 20px; }
+    .top.is-docked .nav-link[href="#contact"] { display: inline-block; }
+    .top.is-docked .bucket-btn { display: inline-flex; padding: 0 11px; }
+    .top.is-docked .bucket-btn span { display: none; }
   }
 
-  /* ---------- Stage: the always-dark hero ---------- */
-  .stage { position: relative; background: var(--bg); color: var(--ink); overflow: hidden; isolation: isolate; }
-  #rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-  /* Keeps the words readable over the rain: dark where the text sits. */
-  .stage::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(90% 80% at 22% 45%, rgba(5, 7, 12, 0.94), rgba(5, 7, 12, 0.55) 60%, rgba(5, 7, 12, 0.15)), linear-gradient(180deg, transparent 70%, var(--bg)); }
-  /* minmax(0, 1fr): the column may shrink below its content's natural width,
-     so long lines wrap instead of pushing past a phone's edge. */
-  .stage-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; min-height: calc(100svh - 60px); padding: clamp(36px, 6vw, 72px) 0; }
+  /* ---------- Hero: paper, a command line, a portrait made of code in a tilted frame, and the name ---------- */
+  .hero { position: relative; overflow: clip; padding: calc(var(--top-h) + clamp(20px, 4vw, 52px)) 0 clamp(36px, 5vw, 64px); isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.6;
+    background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 64px 64px;
+    -webkit-mask-image: radial-gradient(75% 65% at 72% 38%, #000 20%, transparent 75%); mask-image: radial-gradient(75% 65% at 72% 38%, #000 20%, transparent 75%); }
+  .hero-in { width: var(--shell); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero-name { font: 900 clamp(4.2rem, 21vw, 21rem)/0.8 var(--display); text-transform: uppercase; letter-spacing: -0.005em; white-space: nowrap; text-align: center; pointer-events: none; }
+  .hero-name span { display: inline-block; transform: translateX(var(--nx, 0)); }
   .status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--muted); }
   .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); }
   .status b { color: var(--ink); font-weight: 500; }
-  h1 { margin-top: 18px; font-weight: 800; font-size: clamp(3.4rem, 12vw, 9rem); line-height: 0.88; letter-spacing: -0.06em; }
-  .pitch { margin-top: 22px; max-width: 30ch; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.18; letter-spacing: -0.025em; text-wrap: balance; }
+  .pitch { margin-top: 18px; max-width: 22ch; font-weight: 600; font-size: clamp(1.6rem, 3.1vw, 2.7rem); line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
   .pitch em { color: var(--accent); }
-  .sub { margin-top: 16px; max-width: 52ch; color: var(--muted); }
+  .sub { margin-top: 16px; max-width: 50ch; color: var(--muted); }
 
-  /* The command line: the old typing effect, but you do the typing. */
-  .term { margin-top: 28px; display: flex; align-items: center; gap: 10px; max-width: 560px; padding: 6px 6px 6px 16px; border: 1px solid var(--line-strong); border-radius: 14px; background: rgba(14, 17, 24, 0.82); backdrop-filter: blur(6px); }
-  .term:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
-  .term .prompt { color: var(--accent); white-space: nowrap; }
-  .term input { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: 0; background: none; font: 500 0.92rem var(--mono); }
-  .term input::placeholder { color: var(--muted); }
-  .term button { min-height: 40px; padding: 0 14px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font: 700 0.8rem var(--mono); }
+  /* The command line: a dark terminal on the paper. */
+  .term { margin-top: 26px; display: flex; align-items: center; gap: 10px; max-width: 560px; padding: 6px 6px 6px 16px; border: 1px solid #23262e; background: #0e0f12; color: #eceef2; box-shadow: var(--shadow); }
+  .term:focus-within { border-color: #3cc4ff; box-shadow: 0 0 0 4px rgba(60, 196, 255, 0.2); }
+  .term .prompt { color: #3cc4ff; white-space: nowrap; }
+  .term input { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: 0; background: none; font: 500 0.92rem var(--mono); color: #eceef2; }
+  .term input::placeholder { color: #7d8490; }
+  .term button { min-height: 40px; padding: 0 14px; background: #3cc4ff; color: #04121b; font: 700 0.8rem var(--mono); }
   .term-chips { margin-top: 12px; flex-wrap: wrap; gap: 8px; max-width: 560px; }
-  .term-chips button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 500 0.76rem var(--mono); transition: color 0.2s ease, border-color 0.2s ease; }
-  .term-chips button:hover { color: var(--ink); border-color: var(--line-strong); }
+  .term-chips button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line-strong); color: var(--muted); font: 500 0.76rem var(--mono); transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
+  .term-chips button:hover { color: var(--ink); border-color: var(--ink); background: var(--surface); }
   #term-out { margin-top: 12px; max-width: 560px; min-height: 3.2em; color: var(--muted); white-space: pre-wrap; }
   #term-out b { color: var(--ink); font-weight: 500; }
   .nojs-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
   .js .nojs-links { display: none; }
 
-  /* The portrait: code that resolves into the person under the pointer. */
-  .portrait { position: relative; width: min(100%, 420px); aspect-ratio: 4 / 5; justify-self: center; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #070a10; }
+  /* The portrait frame: tilted like a print pinned to the wall, with crop marks; it straightens as you scroll. */
+  .hero-frame { position: relative; justify-self: center; width: min(100%, 400px); padding: 22px; }
+  .frame-tilt { position: relative; transform: rotate(var(--tilt, -5deg)); }
+  .frame-tilt .mk { position: absolute; width: 18px; height: 18px; border: 0 solid var(--ink); pointer-events: none; }
+  .mk-tl { top: -12px; left: -12px; border-top-width: 1.5px !important; border-left-width: 1.5px !important; }
+  .mk-tr { top: -12px; right: -12px; border-top-width: 1.5px !important; border-right-width: 1.5px !important; }
+  .mk-bl { bottom: -12px; left: -12px; border-bottom-width: 1.5px !important; border-left-width: 1.5px !important; }
+  .mk-br { bottom: -12px; right: -12px; border-bottom-width: 1.5px !important; border-right-width: 1.5px !important; }
+  .frame-index { position: absolute; top: 22px; right: -8px; writing-mode: vertical-rl; color: var(--muted); letter-spacing: 0.2em; }
+  .scroll-cue { display: none; }
+  .portrait { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #070a10; box-shadow: 0 30px 60px -30px rgba(14, 15, 18, 0.55); }
   .portrait img, .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* Same framing as the canvas version: whole cut-out, headroom above, feet on the bottom edge. */
   .portrait img { object-fit: contain; object-position: 50% 100%; padding: 10% 5% 0; }
@@ -152,137 +200,206 @@
   .portrait.is-ready canvas { opacity: 1; }
   .portrait.is-ready img { visibility: hidden; }
   .portrait figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: rgba(234, 241, 247, 0.75); pointer-events: none; }
-  .portrait figcaption button { pointer-events: auto; min-height: 34px; padding: 0 10px; border: 1px solid rgba(234, 241, 247, 0.3); border-radius: 999px; background: rgba(5, 7, 12, 0.6); font: 500 0.72rem var(--mono); color: #eaf1f7; }
-  @media (min-width: 900px) {
-    .stage-in { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr); gap: 56px; }
-    .portrait { justify-self: end; }
+  .portrait figcaption button { pointer-events: auto; min-height: 34px; padding: 0 10px; border: 1px solid rgba(234, 241, 247, 0.3); background: rgba(5, 7, 12, 0.6); font: 500 0.72rem var(--mono); color: #eaf1f7; }
+  @media (min-width: 960px) {
+    .hero-in { grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr); grid-template-areas: "copy frame" "name name"; column-gap: 48px; row-gap: 0; align-items: center; }
+    .hero-copy { grid-area: copy; }
+    .hero-frame { grid-area: frame; justify-self: end; margin-right: 18px; }
+    /* Tilted up to the right: the left end clears the copy, the right end rises over the foot of the frame. */
+    .hero-name { grid-area: name; position: relative; z-index: 2; margin: 0.6vw 0 0; font-size: clamp(4.2rem, 19vw, 19rem); transform: rotate(-4deg); text-align: left; }
   }
+  @media (min-width: 1280px) {
+    .scroll-cue { display: block; position: absolute; left: -132px; top: 46%; width: 104px; font: 700 0.72rem/1.25 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .scroll-cue::after { content: "\2193"; display: block; margin-top: 8px; font-size: 1rem; animation: nudge 1.8s var(--ease) infinite; }
+  }
+  @keyframes nudge { 50% { transform: translateY(6px); } }
+  /* Entrance: the hero lifts in once the lights go out (or straight away on a repeat visit). */
+  .motion [data-in] { opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease, transform 1.1s var(--ease); transition-delay: calc(var(--d, 0) * 1s); animation: in-failsafe 0.01s 5s forwards; }
+  .motion.is-in [data-in] { opacity: 1; transform: none; animation: none; }
+  .motion .hero-name[data-in] { transform: rotate(-4deg) translateY(12vw); }
+  .motion.is-in .hero-name[data-in] { transform: rotate(-4deg); }
+  @media (max-width: 959px) { .motion .hero-name[data-in] { transform: translateY(40px); } .motion.is-in .hero-name[data-in] { transform: none; } }
+  @keyframes in-failsafe { to { opacity: 1; transform: none; } }
+
+  /* ---------- Reveal: a capsule that grows to fill the screen, with the one-line version inside ---------- */
+  .reveal { position: relative; }
+  .reveal-sticky { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+  .pill { position: absolute; inset: 0; display: grid; place-items: center; background: #05070c; color: #eaf1f7; clip-path: inset(var(--iy, 0px) var(--ix, 0px) round var(--ir, 0px)); }
+  #rain { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pill::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 60% at 50% 50%, rgba(5, 7, 12, 0.92), rgba(5, 7, 12, 0.5) 65%, rgba(5, 7, 12, 0.15)); }
+  .pill-in { position: relative; z-index: 1; width: var(--shell); display: grid; gap: 22px; padding: 12vh 0; }
+  .pill-tag { color: #7d8794; }
+  #statement { font-weight: 700; font-size: clamp(2.1rem, 6vw, 5.4rem); line-height: 1.02; letter-spacing: -0.045em; max-width: 17ch; text-wrap: balance; }
+  .scenes .reveal { height: 270vh; }
+  .scenes .reveal-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
+  /* Each word fills in as the scene runs: --p (0..1) is set from the scroll, --i is the word's place, --n the count. */
+  .scenes #statement span { opacity: clamp(0.13, calc((var(--p, 0) * (var(--n, 12) + 3) - var(--i, 0)) / 3), 1); }
 
   /* ---------- Sections ---------- */
-  section { padding: clamp(60px, 8vw, 108px) 0; scroll-margin-top: 60px; }
-  .sec-head { display: grid; gap: 12px; margin-bottom: clamp(26px, 4vw, 44px); }
-  .stage-tag { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
-  .stage-tag b { padding: 3px 9px; border-radius: 6px; background: var(--ink); color: var(--bg); font-weight: 700; letter-spacing: 0.06em; }
-  h2 { font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 3.3rem); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; max-width: 20ch; }
+  section { scroll-margin-top: 88px; }
+  .sec-head { display: grid; gap: 14px; margin-bottom: clamp(30px, 4vw, 52px); }
+  .stage-tag { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); }
+  .stage-tag b { padding: 3px 9px; background: var(--ink); color: var(--bg); font-weight: 700; letter-spacing: 0.06em; }
+  h2 { font-weight: 700; font-size: clamp(2.1rem, 4.8vw, 4rem); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; max-width: 18ch; }
   h2 em { color: var(--accent); }
   .sec-head > p { max-width: 58ch; color: var(--muted); }
   .sec-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 2.6vw, 28px); }
+  .card { background: var(--surface); border: 1px solid var(--line); padding: clamp(20px, 2.6vw, 28px); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips li { font: 500 0.72rem/1.3 var(--mono); padding: 5px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 18px; border-radius: 999px; font-weight: 600; border: 1px solid var(--line-strong); transition: transform 0.25s var(--ease), border-color 0.2s ease, background-color 0.2s ease; }
+  .chips li { font: 500 0.72rem/1.3 var(--mono); padding: 5px 9px; background: var(--surface-2); color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 18px; font-weight: 600; border: 1px solid var(--line-strong); transition: transform 0.25s var(--ease), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
   .btn:hover { transform: translateY(-1px); border-color: var(--ink); }
   .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; }
-  .link::after { content: "↗"; font-family: var(--mono); transition: transform 0.25s var(--ease); }
+  .link::after { content: "\2197"; font-family: var(--mono); transition: transform 0.25s var(--ease); }
   .link:hover { color: var(--accent); }
   .link:hover::after { transform: translate(2px, -2px); }
   .bullets { display: grid; gap: 8px; color: var(--muted); }
   .bullets li { position: relative; padding-left: 18px; }
   .bullets li::before { content: ""; position: absolute; left: 2px; top: 0.75em; width: 7px; height: 1px; background: var(--line-strong); }
+  /* A thin rule with a label at its right end, between parts of a section. */
+  .rule { display: flex; align-items: center; gap: 18px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+  .rule::before { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
 
-  /* Statement: each word fills in as it crosses the screen (CSS only). */
-  .statement { padding: clamp(48px, 7vw, 88px) 0 0; }
-  .statement p { font-weight: 600; font-size: clamp(1.7rem, 4.6vw, 3.6rem); line-height: 1.08; letter-spacing: -0.04em; max-width: 22ch; }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .statement span { opacity: 0.18; animation: ink linear both; animation-timeline: view(); animation-range: cover calc(18% + var(--i) * 1.6%) cover calc(30% + var(--i) * 1.6%); }
-      @keyframes ink { to { opacity: 1; } }
-    }
-  }
-
-  /* ---------- Build: projects ---------- */
-  .work { display: grid; gap: 16px; }
-  .proj { display: flex; flex-direction: column; gap: 14px; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s ease; }
-  .proj:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
-  .proj-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+  /* ---------- Build: dark, the stage name stacked down the side, the projects on a curved stack ---------- */
+  #build { position: relative; padding: clamp(84px, 10vw, 150px) 0 0; }
+  .build-in { width: var(--shell); margin: 0 auto; display: grid; gap: 8px 48px; }
+  .vert { display: flex; font: 900 clamp(4.6rem, 15vw, 9rem)/0.82 var(--display); color: var(--ink); text-transform: uppercase; }
+  .vert span { display: block; }
+  .work { display: grid; gap: clamp(28px, 4vw, 60px); padding-bottom: clamp(60px, 8vw, 120px); }
+  .proj { position: relative; display: grid; gap: 24px; padding: clamp(22px, 3.4vw, 46px); background: var(--surface); border: 1px solid var(--line); transform-origin: 50% 50%; transition: border-color 0.25s ease, box-shadow 0.35s var(--ease); }
+  .proj-col, .f1-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .proj-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); padding-right: 64px; }
   .proj-tag i { width: 8px; height: 8px; border-radius: 2px; background: var(--c, var(--accent)); }
-  .proj h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
-  .proj > p { color: var(--muted); }
+  .proj-n { position: absolute; top: clamp(22px, 3.4vw, 46px); right: clamp(22px, 3.4vw, 46px); color: var(--muted); }
+  .proj h3 { font: 900 clamp(2.6rem, 6.4vw, 5.6rem)/0.88 var(--display); text-transform: uppercase; letter-spacing: 0; }
+  .proj-col > p, .f1-col > p { color: var(--muted); max-width: 62ch; }
   .metrics { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 14px 0; border-block: 1px solid var(--line); }
   .metrics dd { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .metrics dt { color: var(--muted); font-size: 0.85rem; }
   details.more { margin-top: auto; }
-  details.more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+  details.more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border: 1px solid var(--line-strong); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
   details.more summary::-webkit-details-marker { display: none; }
-  details.more summary::before { content: "+"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-strong); font: 500 0.9rem/1 var(--mono); }
+  details.more summary::after { content: "\2197"; font-family: var(--mono); transition: transform 0.25s var(--ease); }
+  details.more summary:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  details.more summary:hover::after { transform: translate(2px, -2px); }
   .proj-full { display: grid; gap: 14px; padding-top: 6px; }
   .proj-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  @media (min-width: 860px) { .work { grid-template-columns: repeat(2, 1fr); } .f1 { grid-column: 1 / -1; } }
+  /* The big number each project earned, set like a poster beside it. */
+  .proj-media { display: grid; place-content: center; gap: 10px; min-height: 240px; padding: 28px; text-align: center; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--c) 26%, #0a0b0e), #0a0b0e 72%); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); overflow: hidden; }
+  .proj-media b { font: 900 clamp(3.6rem, 9vw, 8.4rem)/0.84 var(--display); color: var(--c); letter-spacing: 0; text-transform: uppercase; }
+  .proj-media span { color: #b8bec8; text-transform: uppercase; letter-spacing: 0.16em; }
+  .proj.is-proof { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+  @media (min-width: 900px) {
+    .proj { min-height: min(76vh, 660px); }
+    .proj:not(.f1):not(.dume) { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: stretch; }
+  }
+  @media (min-width: 1100px) {
+    .build-in { grid-template-columns: 130px minmax(0, 1fr); }
+    .vert { flex-direction: column; position: sticky; top: 16vh; align-self: start; grid-row: 1 / span 2; font-size: clamp(6rem, 9vw, 8.6rem); text-align: center; }
+  }
+  /* The work fades back into paper underneath. */
+  #build::after { content: ""; display: block; height: 28vh; background: linear-gradient(#0a0b0e, var(--page)); }
 
   /* f1.h showpiece: live forecast + a start-lights reaction test */
-  .f1 { --c: #ff8000; display: grid; gap: 24px; background: #0b0c0f; color: #eef1f5; border-color: rgba(238, 241, 245, 0.14); --muted: #9aa3b0; --line: rgba(238, 241, 245, 0.14); --line-strong: rgba(238, 241, 245, 0.34); --surface-2: #1a1c22; --ink: #eef1f5; --bg: #0b0c0f; }
-  .f1:hover { transform: none; }
-  .f1-col, .proj-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .f1 { --c: #ff8000; background: #0b0c0f; border-color: rgba(238, 241, 245, 0.14); }
   #f1-odds { display: grid; gap: 8px; }
   #f1-odds li { display: grid; grid-template-columns: 44px 1fr 52px; align-items: center; gap: 10px; font: 500 0.8rem var(--mono); }
-  #f1-odds .bar { height: 8px; border-radius: 999px; background: rgba(238, 241, 245, 0.1); overflow: hidden; }
+  #f1-odds .bar { height: 8px; border-radius: 2px; background: rgba(238, 241, 245, 0.1); overflow: hidden; }
   #f1-odds .bar span { display: block; height: 100%; border-radius: inherit; transform-origin: left; transform: scaleX(0); transition: transform 0.9s var(--ease); }
   #f1-odds.is-in .bar span { transform: scaleX(var(--w)); }
-  .lights { align-self: start; display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: #07080a; }
-  .gantry { display: flex; justify-content: center; gap: clamp(8px, 2vw, 14px); padding: 14px; border-radius: 12px; background: #111318; }
+  .lights { align-self: center; display: grid; gap: 14px; padding: 20px; border: 1px solid var(--line); background: #07080a; }
+  .gantry { display: flex; justify-content: center; gap: clamp(8px, 2vw, 14px); padding: 14px; background: #111318; }
   .gantry span { width: clamp(30px, 7vw, 44px); aspect-ratio: 1; border-radius: 50%; background: #1d0707; border: 2px solid #2a2d35; transition: background-color 0.08s linear, box-shadow 0.08s linear; }
   .gantry span.is-on { background: #ff2a1f; box-shadow: 0 0 22px 4px rgba(255, 42, 31, 0.6); }
   #lights-msg { min-height: 3em; text-align: center; color: var(--muted); }
   #lights-msg b { display: block; font: 700 1.9rem/1.1 var(--sans); letter-spacing: -0.03em; color: #eef1f5; font-variant-numeric: tabular-nums; }
-  #lights-btn { min-height: 56px; border-radius: 14px; background: #ff8000; color: #120800; font-weight: 800; letter-spacing: -0.01em; touch-action: manipulation; user-select: none; }
+  #lights-btn { min-height: 56px; background: #ff8000; color: #120800; font-weight: 800; letter-spacing: -0.01em; touch-action: manipulation; user-select: none; }
   #lights-btn[data-phase="wait"] { background: #2a2d35; color: #eef1f5; }
   #lights-btn[data-phase="go"] { background: #48d7a4; color: #04130d; }
-  @media (min-width: 860px) { .f1 { grid-template-columns: 1.15fr 0.85fr; gap: 44px; } }
+  @media (min-width: 900px) { .f1 { grid-template-columns: 1.15fr 0.85fr; gap: 48px; } }
 
   /* DUM-E: drawn in the harness desk's own 1-bit look (black, white, one blue) with its story video beside it. */
-  .dume { --c: #3cc4ff; display: grid; gap: 24px; background: #000; color: #fff; border-color: rgba(255, 255, 255, 0.28); --muted: #b9c0c9; --line: rgba(255, 255, 255, 0.2); --line-strong: rgba(255, 255, 255, 0.45); --surface-2: #16181c; --ink: #fff; --bg: #000; }
-  .dume:hover { transform: none; }
-  .dume h3 { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1 "Silkscreen", var(--mono); letter-spacing: 0; }
+  .dume { --c: #3cc4ff; background: #000; color: #fff; border-color: rgba(255, 255, 255, 0.28); --muted: #b9c0c9; --line: rgba(255, 255, 255, 0.2); --line-strong: rgba(255, 255, 255, 0.45); --surface-2: #16181c; --ink: #fff; --bg: #000; }
+  .dume h3 { font: 400 clamp(2rem, 4.4vw, 3.4rem)/1 "Silkscreen", var(--mono); letter-spacing: 0; text-transform: none; }
   .dume .proj-tag i { border-radius: 0; }
   .dume-video { justify-self: center; width: min(100%, 280px); aspect-ratio: 9 / 16; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.22); background: #000; }
   .dume-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .dume .btn-desk { align-self: start; border-radius: 4px; border-color: #fff; background: #fff; color: #000; box-shadow: 3px 3px 0 #3cc4ff; }
   .dume .btn-desk:hover { background: #3cc4ff; border-color: #3cc4ff; color: #04121b; }
-  @media (min-width: 860px) { .dume { grid-column: 1 / -1; grid-template-columns: 1.3fr 0.7fr; gap: 44px; align-items: center; } }
+  .dume details.more summary { border-radius: 4px; }
+  @media (min-width: 900px) { .dume { grid-template-columns: 1.3fr 0.7fr; gap: 48px; align-items: center; } }
 
   /* Case file: a project card grows into a full sheet. */
   dialog { padding: 0; border: 0; background: none; color: var(--ink); max-width: none; max-height: none; }
-  dialog::backdrop { background: rgba(5, 7, 12, 0.55); backdrop-filter: blur(4px); }
+  dialog::backdrop { background: rgba(5, 7, 12, 0.6); backdrop-filter: blur(4px); }
   #sheet { width: min(760px, 100% - 24px); margin: auto; }
-  .sheet-panel { position: relative; max-height: min(86vh, 860px); overflow: auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 22px; padding: clamp(22px, 4vw, 40px); display: grid; gap: 16px; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.7); }
-  .sheet-panel h3 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; padding-right: 48px; }
+  .sheet-panel { position: relative; max-height: min(86vh, 860px); overflow: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line-strong); padding: clamp(22px, 4vw, 40px); display: grid; gap: 16px; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.7); }
+  .sheet-panel h3 { font: 900 clamp(2.2rem, 5vw, 3.4rem)/0.92 var(--display); text-transform: uppercase; padding-right: 48px; }
   .sheet-panel > p { color: var(--muted); }
   #sheet-close { position: sticky; top: 0; justify-self: end; margin-bottom: -56px; z-index: 2; }
   ::view-transition-group(sheet) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
   html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
-  /* ---------- Break ---------- */
-  .three { display: grid; gap: 16px; }
-  .three h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
-  .three .mono { color: var(--bad); display: block; margin-bottom: 14px; }
-  .three p { margin-top: 8px; color: var(--muted); }
-  @media (min-width: 860px) { .three { grid-template-columns: repeat(3, 1fr); } }
+  /* ---------- Break: one big sentence with small live pieces set into it, then the three ways ---------- */
+  #break { padding: clamp(40px, 6vw, 90px) 0 clamp(70px, 9vw, 130px); }
+  .kinetic { margin: clamp(30px, 5vw, 60px) 0 clamp(50px, 7vw, 100px); max-width: none; font-weight: 300; font-size: clamp(2.2rem, 6.2vw, 6.2rem); line-height: 1.02; letter-spacing: -0.045em; text-transform: uppercase; }
+  .kinetic .l { display: block; }
+  .kinetic .l2 { padding-left: 9vw; }
+  .kinetic .l4 { text-align: right; color: var(--muted); }
+  .kinetic b, .kinetic .b { font-weight: 800; }
+  .ki { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; height: 0.8em; margin: -0.1em 0.14em 0; padding: 0 0.22em; overflow: hidden; background: #0e0f12; color: #eceef2; box-shadow: inset 0 0 0 1px rgba(236, 238, 242, 0.16); position: relative; top: -0.04em; }
+  .ki-lights { gap: 0.07em; padding: 0 0.2em; }
+  .ki-lights i { width: 0.16em; height: 0.16em; border-radius: 50%; background: #3a1010; }
+  /* Sized in em of its own small font so the tile keeps the line's height. */
+  .ki-test { height: 3.6em; padding: 0 1.1em; font: 600 0.22em/1 var(--mono); letter-spacing: 0; text-transform: none; color: #48d7a4; white-space: nowrap; }
+  .ki-face { width: 0.86em; padding: 0; background: radial-gradient(circle at 50% 30%, #3cc4ff, #0b5fd4 70%); }
+  .ki-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ki-lights i { animation: ki-lamp 3.2s steps(1) infinite; }
+    .ki-lights i:nth-child(2) { animation-delay: 0.3s; } .ki-lights i:nth-child(3) { animation-delay: 0.6s; }
+    .ki-lights i:nth-child(4) { animation-delay: 0.9s; } .ki-lights i:nth-child(5) { animation-delay: 1.2s; }
+  }
+  @keyframes ki-lamp { 0% { background: #ff2a1f; box-shadow: 0 0 0.12em #ff2a1f; } 62% { background: #3a1010; box-shadow: none; } }
+  .scenes .kinetic .w { opacity: clamp(0.1, calc((var(--p, 0) * (var(--n, 14) + 3) - var(--i, 0)) / 3), 1); }
+  .three { display: grid; gap: 28px; }
+  .three > div { border-top: 1px solid var(--line-strong); padding-top: 18px; }
+  .three .mono { color: var(--bad); display: block; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.12em; }
+  .three h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; }
+  .three p { margin-top: 10px; color: var(--muted); }
+  @media (min-width: 900px) { .three { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
 
   /* ---------- Measure: the numbers as a test run ---------- */
-  .run { background: #07090e; color: #eaf1f7; border-color: rgba(234, 241, 247, 0.14); font-family: var(--mono); --muted: #98a3b3; --ok: #48d7a4; --run: #ffc457; }
+  #measure { padding: clamp(40px, 6vw, 90px) 0 clamp(70px, 9vw, 130px); }
+  .run { background: #07090e; color: #eaf1f7; border-color: rgba(234, 241, 247, 0.14); font-family: var(--mono); --muted: #98a3b3; --ok: #48d7a4; --run: #ffc457; padding: clamp(22px, 3.4vw, 44px); }
   .run-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid rgba(234, 241, 247, 0.14); color: var(--muted); font-size: 0.8rem; }
-  .run-bar button { min-height: 36px; padding: 0 12px; border: 1px solid rgba(234, 241, 247, 0.3); border-radius: 8px; color: #eaf1f7; font: 500 0.76rem var(--mono); }
+  .run-bar button { min-height: 36px; padding: 0 12px; border: 1px solid rgba(234, 241, 247, 0.3); color: #eaf1f7; font: 500 0.76rem var(--mono); }
   .tests { display: grid; }
-  .tests li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; padding: 14px 0; border-bottom: 1px dashed rgba(234, 241, 247, 0.12); }
+  .tests li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; padding: 16px 0; border-bottom: 1px dashed rgba(234, 241, 247, 0.12); }
   .tests .t-state { color: var(--ok); font-weight: 700; }
   .tests code { font: inherit; font-size: 0.84rem; color: #c9d4e0; word-break: break-all; }
-  .tests .t-val { grid-column: 2; font: 800 clamp(1.6rem, 4vw, 2.4rem)/1.1 var(--sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .tests .t-val { grid-column: 2; font: 900 clamp(2.2rem, 5vw, 3.6rem)/1 var(--display); letter-spacing: 0; font-variant-numeric: tabular-nums; }
   .tests .t-note { grid-column: 2; color: var(--muted); font-size: 0.8rem; }
   .tests li[data-s="idle"] .t-state, .tests li[data-s="idle"] .t-val { color: #46505e; }
   .tests li[data-s="run"] .t-state, .tests li[data-s="run"] .t-val { color: var(--run); }
   #tests-sum { padding-top: 14px; font-size: 0.84rem; color: var(--ok); }
-  .quote { margin-top: 28px; font: 400 clamp(1.4rem, 3vw, 2.2rem)/1.25 var(--serif); font-style: italic; max-width: 34ch; text-wrap: balance; }
+  .quote { margin-top: 32px; font: 400 clamp(1.5rem, 3.2vw, 2.4rem)/1.2 var(--serif); font-style: italic; max-width: 34ch; text-wrap: balance; }
   @media (min-width: 760px) {
     .tests li { grid-template-columns: 22px minmax(0, 1.1fr) auto; align-items: baseline; }
     .tests .t-val { grid-column: 3; grid-row: 1; text-align: right; }
     .tests .t-note { grid-column: 2 / 4; }
   }
 
-  /* ---------- Ship: experience ---------- */
+  /* ---------- Ship: a giant word held in place while the roles slide up over it, blurring it out ---------- */
+  #ship { position: relative; padding-bottom: clamp(70px, 9vw, 130px); }
+  .ship-word { display: grid; place-items: center; overflow: hidden; padding: clamp(20px, 4vw, 40px) 0 0; pointer-events: none; }
+  .ship-word span { display: block; font: 900 clamp(5rem, 24vw, 25rem)/0.8 var(--display); text-transform: uppercase; color: var(--ink); white-space: nowrap; transform: scale(var(--s, 1)); filter: blur(calc(var(--b, 0) * 1px)); opacity: var(--o, 1); will-change: filter, opacity; }
+  .ship-body { position: relative; z-index: 1; padding-top: clamp(30px, 5vw, 60px); }
+  .scenes .ship-word { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; padding: 0; }
+  .scenes .ship-body { padding-top: 72vh; }
   #strip { position: relative; margin-bottom: 26px; padding: 14px 0 26px; }
   #strip .lane-wrap { position: relative; }
-  #strip button { position: absolute; height: 12px; border-radius: 999px; background: var(--line-strong); transition: background-color 0.2s ease, transform 0.2s ease; }
+  #strip button { position: absolute; height: 12px; border-radius: 3px; background: var(--line-strong); transition: background-color 0.2s ease, transform 0.2s ease; }
   #strip button::after { content: ""; position: absolute; inset: -4px 0; }
   #strip button:hover, #strip button.is-hot { background: var(--accent); transform: scaleY(1.35); }
   #strip button.is-live { background: var(--ok); }
@@ -297,8 +414,7 @@
      brand. Brand cards keep their colours in light and dark mode; every text colour is at least 4.5:1 on its
      background, measured at the lightest point of any gradient. */
   .xp-list:has(.xp[data-brand]) { border-top: 0; display: grid; gap: 14px; }
-  .xp[data-brand] { position: relative; overflow: hidden; padding: 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--b-bg); color: var(--ink); }
-  @supports (corner-shape: squircle) { .xp[data-brand] { corner-shape: squircle; border-radius: 16px; } }
+  .xp[data-brand] { position: relative; overflow: hidden; padding: 0 18px; border: 1px solid var(--line); background: var(--b-bg); color: var(--ink); }
   .xp[data-brand]::before, .xp[data-brand]::after { pointer-events: none; }
   .xp[data-brand] summary:focus-visible { outline-offset: -3px; }
   .xp[data-brand] .xp-role { font-family: var(--b-display, inherit); }
@@ -404,8 +520,7 @@
   @keyframes av-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
   .xp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; padding: 18px 0; align-items: center; }
   /* Company logos keep their own colours, so the tile stays light in both themes. */
-  .xp-logo { grid-row: 2; display: flex; align-items: center; justify-content: center; width: 92px; height: 44px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; }
-  @supports (corner-shape: squircle) { .xp-logo { corner-shape: squircle; border-radius: 14px; } }
+  .xp-logo { grid-row: 2; display: flex; align-items: center; justify-content: center; width: 92px; height: 44px; padding: 7px 10px; border: 1px solid var(--line); background: #ffffff; }
   .xp-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .xp-logo-none { background: transparent; border-style: dashed; border-color: var(--line-strong); color: var(--muted); font-size: 0.72rem; letter-spacing: 0.04em; }
   .xp summary::-webkit-details-marker { display: none; }
@@ -418,9 +533,9 @@
   .xp-plus { grid-row: 2; grid-column: 3; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); font: 500 1rem/1 var(--mono); transition: transform 0.3s var(--ease); }
   .xp[open]:not(.is-closing) .xp-plus { transform: rotate(45deg); }
   .xp .bullets { padding: 0 0 22px; max-width: 72ch; }
-  .live { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font: 500 0.68rem var(--mono); vertical-align: middle; color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
-  .pill-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 0.88rem; }
-  .pill-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+  .live { display: inline-block; margin-left: 8px; padding: 2px 8px; font: 500 0.68rem var(--mono); vertical-align: middle; color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+  .pill-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); font-size: 0.88rem; }
+  .pill-btn:hover { color: var(--ink); border-color: var(--ink); }
   @media (min-width: 860px) {
     .xp summary { grid-template-columns: 170px 120px minmax(0, 1.3fr) minmax(0, 1fr) 32px; gap: 24px; }
     .xp-when, .xp-badge { grid-column: auto; }
@@ -428,77 +543,126 @@
     .xp-plus { grid-row: auto; grid-column: auto; }
     .xp .bullets { padding-left: 194px; }
   }
+  .ship-body .sec-head, #strip { padding: clamp(16px, 2.4vw, 26px); background: color-mix(in srgb, var(--page) 86%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .ship-body .sec-head { margin-bottom: 16px; }
   .two { display: grid; gap: 16px; margin-top: 40px; }
   .rows li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
   .rows li:last-child { border-bottom: 0; }
   .rows b { font-weight: 600; display: block; line-height: 1.3; }
   .rows span { color: var(--muted); font-size: 0.9rem; }
-  .card > h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .card > h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
   .goals { counter-reset: g; display: grid; gap: 10px; margin: 14px 0 10px; }
   .goals li { counter-increment: g; display: flex; gap: 12px; color: var(--muted); }
   .goals li::before { content: "0" counter(g); font: 500 0.75rem/1.9 var(--mono); color: var(--accent); }
   @media (min-width: 860px) { .two { grid-template-columns: repeat(2, 1fr); } }
 
-  /* ---------- Tools: skills with proof ---------- */
+  /* ---------- Tools: skill cards, numbered, drifting at slightly different speeds by column ---------- */
+  #tools { padding: clamp(60px, 8vw, 120px) 0 clamp(80px, 10vw, 150px); }
   .filter { position: relative; width: min(100%, 340px); }
-  .filter input { width: 100%; min-height: 46px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); }
+  .filter input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--line-strong); background: var(--surface); }
   .filter input::placeholder { color: var(--muted); }
-  .skill-groups { border-top: 1px solid var(--line); }
-  .skill-group { display: grid; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); transition: opacity 0.25s ease; }
-  .skill-group h3 { font-size: 1rem; font-weight: 600; }
+  .skill-groups { display: grid; gap: 16px; align-items: start; }
+  .skill-group { display: grid; gap: 14px; padding: clamp(20px, 2.4vw, 26px); background: var(--surface); border: 1px solid var(--line); transition: opacity 0.25s ease; transform: translateY(var(--py, 0px)); }
+  .skill-group header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .skill-group h3 { font: 900 1.9rem/0.95 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
+  .skill-group .n { color: var(--muted); white-space: nowrap; }
   .skill-group.is-empty { opacity: 0.35; }
   .chips li.is-hit { background: var(--accent); color: var(--accent-ink); }
   .chips li.is-miss { opacity: 0.35; }
   .chips li.has-proof { cursor: pointer; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
-  .chips li.has-proof::after { content: " ●"; color: var(--accent); font-size: 0.6em; vertical-align: middle; }
+  .chips li.has-proof::after { content: " \25CF"; color: var(--accent); font-size: 0.6em; vertical-align: middle; }
   .chips li.is-hit.has-proof::after { color: var(--accent-ink); }
-  #skill-status { min-height: 1.5em; margin-top: 14px; color: var(--muted); }
+  #skill-status { min-height: 1.5em; margin-top: 18px; color: var(--muted); }
   #skill-status a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .proj.is-proof { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
-  @media (min-width: 860px) { .skill-group { grid-template-columns: 240px 1fr; gap: 24px; } }
+  @media (min-width: 760px) { .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .skill-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  /* ---------- Contact ---------- */
-  .contact { border-top: 1px solid var(--line); }
-  .contact h2 { font-size: clamp(2.1rem, 6vw, 4.6rem); max-width: 16ch; }
+  /* ---------- Contact: LET'S [start lights] SHIP. The box fills the screen, lights out, then the details ---------- */
+  .finale-sticky { position: relative; display: grid; gap: 32px; padding: clamp(70px, 9vw, 120px) 0; }
+  .finale-words { display: flex; justify-content: center; align-items: center; gap: 4vw; font: 900 clamp(3.2rem, 10vw, 9.5rem)/0.8 var(--display); text-transform: uppercase; }
+  .finale-box { position: relative; justify-self: center; display: grid; place-items: center; width: min(78vw, 520px); height: clamp(160px, 30vh, 280px); background: #16181e; }
+  .finale-gantry { display: flex; gap: clamp(6px, 1.2vw, 12px); padding: clamp(8px, 1.4vw, 14px); border-radius: 10px; background: #0b0c0f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); transform: scale(calc(1 + var(--g, 0) * 0.5)); opacity: calc(1 - var(--f, 0)); filter: blur(calc(var(--f, 0) * 12px)); }
+  .finale-gantry .col { display: grid; gap: clamp(5px, 0.8vw, 8px); padding: clamp(5px, 0.8vw, 8px); border-radius: 6px; background: #050506; }
+  .finale-gantry .col i { width: clamp(16px, 2.8vw, 30px); aspect-ratio: 1; border-radius: 50%; background: #1d0707; box-shadow: inset 0 0 0 2px #2a2d35; transition: background-color 0.08s linear, box-shadow 0.08s linear; }
+  .finale-gantry .col.is-on i { background: #ff2a1f; box-shadow: 0 0 22px 3px rgba(255, 42, 31, 0.55), inset 0 0 0 2px #ff6a5f; }
+  .finale-content { width: var(--shell); margin: 0 auto; }
+  .finale-content h2 { font-size: clamp(2.3rem, 6vw, 5rem); max-width: 16ch; margin-top: 14px; }
   .mail { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
   .mail-addr { display: inline-flex; align-items: center; min-height: 44px; font: 500 clamp(1rem, 2.4vw, 1.35rem) var(--mono); word-break: break-all; }
   .mail-addr:hover { color: var(--accent); }
-  .socials { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 4px 24px; }
-  .facts { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .facts li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 0.9rem; }
-  footer { padding: 40px 0; border-top: 1px solid var(--line); color: var(--muted); }
-  footer .close { font: 400 clamp(1.5rem, 4vw, 2.6rem)/1.15 var(--serif); font-style: italic; color: var(--ink); margin-bottom: 22px; }
-  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .socials { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .facts { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .facts li { padding: 6px 12px; border: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  /* As a scroll scene (wide enough screens, with motion): everything is laid over one held screen. */
+  .scenes .finale.is-scene { height: 330vh; }
+  .scenes .finale.is-scene .finale-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: block; overflow: hidden; }
+  /* justify-self back to stretch: centred, an absolutely placed box would shrink to its contents instead of filling. */
+  .scenes .finale.is-scene .finale-box { position: absolute; inset: 0; width: auto; height: auto; justify-self: stretch; border-radius: 0; clip-path: inset(var(--iy, 0px) var(--ix, 0px) round var(--ir, 0px)); }
+  .scenes .finale.is-scene .finale-words { position: absolute; inset: 0; display: block; pointer-events: none; z-index: 1; }
+  .scenes .finale.is-scene .finale-words span { position: absolute; top: 50%; opacity: calc(1 - var(--w, 0)); }
+  .scenes .finale.is-scene .fw-l { right: calc(50% + var(--bw, 200px) + 2.4vw); transform: translate(calc(var(--w, 0) * -45vw), -50%); }
+  .scenes .finale.is-scene .fw-r { left: calc(50% + var(--bw, 200px) + 2.4vw); transform: translate(calc(var(--w, 0) * 45vw), -50%); }
+  .scenes .finale.is-scene .finale-content { position: absolute; inset: 0; z-index: 2; display: grid; align-content: center; opacity: var(--c, 0); transform: translateY(calc((1 - var(--c, 0)) * 48px)); pointer-events: none; }
+  .scenes .finale.is-scene.is-open .finale-content { pointer-events: auto; }
 
-  #toast { position: fixed; left: 50%; bottom: 24px; z-index: 80; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 0.92rem; max-width: calc(100% - 32px); transition: opacity 0.25s ease, transform 0.35s var(--ease); }
+  /* ---------- Footer: links, the closing line, and the name set huge, rising letter by letter ---------- */
+  footer { padding: clamp(60px, 8vw, 110px) 0 0; overflow: hidden; }
+  .foot-grid { display: grid; gap: 36px; }
+  footer .close { font: 400 clamp(1.7rem, 4.4vw, 3.2rem)/1.1 var(--serif); font-style: italic; max-width: 20ch; }
+  .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .foot-cols h3 { font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 8px; }
+  .foot-cols a, .foot-cols button { display: flex; align-items: center; min-height: 36px; color: var(--ink); text-align: left; }
+  .foot-cols a:hover, .foot-cols button:hover { color: var(--accent); }
+  @media (min-width: 860px) { .foot-grid { grid-template-columns: 1.1fr 1fr; align-items: end; } .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .foot-word { display: flex; justify-content: space-between; margin-top: clamp(40px, 6vw, 80px); font: 900 clamp(4rem, 19.5vw, 22rem)/0.78 var(--display); text-transform: uppercase; overflow: hidden; padding: 0 1vw; }
+  .foot-word span { display: block; }
+  .scenes .foot-word span { transform: translateY(102%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
+  .scenes .foot-word.is-in span { transform: none; }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 16px 0 22px; border-top: 1px solid var(--line); color: var(--muted); }
+
+  #toast { position: fixed; left: 50%; bottom: 24px; z-index: 80; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; padding: 10px 16px; background: var(--ink); color: var(--bg); font-size: 0.92rem; max-width: calc(100% - 32px); transition: opacity 0.25s ease, transform 0.35s var(--ease); }
   #toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
   /* ---------- Motion ---------- */
-  .js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+  .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease, transform 1s var(--ease); transition-delay: var(--d, 0s); }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .js .foot-word[data-reveal] { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js [data-reveal] { opacity: 1; transform: none; }
+    .frame-tilt { transform: rotate(-3deg); }
   }
   @media print {
-    :root, :root[data-theme="dark"], .stage, .run, .f1 { --bg: #fff; --surface: #fff; --surface-2: #f1f1f1; --ink: #000; --muted: #333; --line: #ccc; --line-strong: #999; --accent: #000; --ok: #000; --run: #000; background: #fff !important; color: #000 !important; }
+    :root, .night, .run, .f1, .dume, .pill { --bg: #fff; --page: #fff; --surface: #fff; --surface-2: #f1f1f1; --ink: #000; --muted: #333; --line: #ccc; --line-strong: #999; --accent: #000; --ok: #000; --run: #000; background: #fff !important; color: #000 !important; }
     .xp[data-brand] { --b-bg: #fff; --ink: #000; --muted: #333; --line: #ccc; --line-strong: #999; --accent: #000; --ok: #000; box-shadow: none; }
     .xp[data-brand]::before, .xp[data-brand]::after { display: none; }
-    .top, #rain, .term, .term-chips, #term-out, .portrait figcaption, .filter, #toast, dialog, .xp-plus, #strip, .lights, .run-bar button, .pill-btn { display: none !important; }
-    .stage::after { display: none; }
-    .stage-in { min-height: 0; }
-    section { padding: 18px 0; }
-    .js [data-reveal] { opacity: 1; transform: none; }
-    .statement span { opacity: 1 !important; }
+    .boot-screen, .top, #rain, .term, .term-chips, #term-out, .portrait figcaption, .filter, #toast, dialog, .xp-plus, #strip, .lights, .run-bar button, .pill-btn,
+    .hero-frame, .scroll-cue, .vert, .proj-media, .proj-n, .ship-word, .finale-words, .finale-box, .foot-word, .ki, #build::after, .pill::after { display: none !important; }
+    .hero-name { transform: none !important; font-size: 3rem; text-align: left; }
+    .reveal, .finale, .reveal-sticky, .finale-sticky { height: auto !important; position: static !important; }
+    .pill, .finale-content { position: static !important; clip-path: none !important; opacity: 1 !important; transform: none !important; }
+    .proj { transform: none !important; min-height: 0; }
+    section, .hero { padding: 18px 0; }
+    .js [data-reveal], .motion [data-in] { opacity: 1; transform: none; }
+    #statement span, .kinetic .w { opacity: 1 !important; }
+    .ship-body { padding-top: 0 !important; }
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Intro: five start lights come on one by one, then go out and the page lifts in. Once per tab; any key skips. -->
+<div class="boot-screen" id="boot" aria-hidden="true">
+  <div class="boot-gantry sq">
+    <span class="boot-col"><i></i><i></i></span><span class="boot-col"><i></i><i></i></span><span class="boot-col"><i></i><i></i></span><span class="boot-col"><i></i><i></i></span><span class="boot-col"><i></i><i></i></span>
+  </div>
+  <p class="boot-hint">click or press any key to skip</p>
+</div>
+
 <header class="top">
-  <div class="shell top-in">
+  <div class="top-in">
     <a class="brand" href="#top" aria-label="Manas Jha, back to top"><i aria-hidden="true"></i>MJ</a>
     <nav class="pipe" aria-label="Pipeline: sections of this page">
       <a href="#build" data-stage="build"><i aria-hidden="true"></i><span class="lbl">build</span></a><span class="wire" aria-hidden="true"></span>
@@ -507,8 +671,9 @@
       <a href="#ship" data-stage="ship"><i aria-hidden="true"></i><span class="lbl">ship</span></a>
     </nav>
     <div class="tools-nav">
-      <a href="#tools">Tools</a>
-      <a href="#contact">Contact</a>
+      <a class="nav-link" href="#build">Work</a>
+      <a class="nav-link" href="#tools">Tools</a>
+      <a class="nav-link" href="#contact">Contact</a>
       <a class="bucket-btn" href="/bucket-list/" aria-label="Bucket list"><svg viewBox="5 8 54 46" aria-hidden="true"><path d="M26 22 V10 L35 13.5 L26 17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 52 L26 22 L35 35 L41 27 L57 52 Z" fill="currentColor"/></svg><span>Bucket list</span></a>
       <button class="icon-btn js-grid js-only" id="theme" type="button" aria-label="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -519,201 +684,240 @@
 </header>
 
 <main id="main">
-  <!-- Stage: name, pitch, a command line, and a portrait made of code -->
-  <div class="stage" id="top">
-    <canvas id="rain" aria-hidden="true"></canvas>
-    <div class="shell stage-in">
-      <div>
-        <p class="status mono"><span class="dot" aria-hidden="true"></span><b>AI Engineer at DevHawk AI</b><span>Atlanta, GA <span id="clock"></span></span></p>
-        <h1 aria-label="Manas Jha"><span id="name" aria-hidden="true">Manas Jha</span></h1>
-        <p class="pitch">I build AI agents that <em>ship real software</em>, and the tests that prove they work.</p>
-        <p class="sub">Bachelors in Artificial Intelligence from Purdue (2026). 2+ years building cloud, data-heavy systems on Google Cloud. Founding a local-first operating system for AI agents on my own time.</p>
+  <!-- Hero: the name, the pitch, a command line, and a portrait made of code in a tilted frame -->
+  <section class="hero" id="top" aria-labelledby="name-h">
+    <div class="hero-in">
+      <h1 class="hero-name" id="name-h" aria-label="Manas Jha" data-in style="--d:.35"><span id="name" aria-hidden="true">Manas Jha</span></h1>
 
-        <form class="term js-flex js-only" id="term" autocomplete="off">
-          <label class="prompt mono" for="cmd">manas@site:~$</label>
-          <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="term-out" placeholder="help">
-          <button type="submit">run</button>
-        </form>
-        <div class="term-chips js-flex js-only" aria-label="Example commands">
-          <button type="button" data-cmd="work">work</button>
-          <button type="button" data-cmd="skills rag">skills rag</button>
-          <button type="button" data-cmd="f1">f1</button>
-          <button type="button" data-cmd="email">email</button>
-          <button type="button" data-cmd="decode">decode</button>
-          <button type="button" data-cmd="help">help</button>
+      <div class="hero-copy">
+        <p class="status mono" data-in style="--d:.05"><span class="dot" aria-hidden="true"></span><b>AI Engineer at DevHawk AI</b><span>Atlanta, GA <span id="clock"></span></span></p>
+        <p class="pitch" data-in style="--d:.12">I build AI agents that <em>ship real software</em>, and the tests that prove they work.</p>
+        <p class="sub" data-in style="--d:.18">Bachelors in Artificial Intelligence from Purdue (2026). 2+ years building cloud, data-heavy systems on Google Cloud. Founding a local-first operating system for AI agents on my own time.</p>
+
+        <div data-in style="--d:.24">
+          <form class="term js-flex js-only" id="term" autocomplete="off">
+            <label class="prompt mono" for="cmd">manas@site:~$</label>
+            <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="term-out" placeholder="help">
+            <button type="submit">run</button>
+          </form>
+          <div class="term-chips js-flex js-only" aria-label="Example commands">
+            <button type="button" data-cmd="work">work</button>
+            <button type="button" data-cmd="skills rag">skills rag</button>
+            <button type="button" data-cmd="f1">f1</button>
+            <button type="button" data-cmd="email">email</button>
+            <button type="button" data-cmd="decode">decode</button>
+            <button type="button" data-cmd="help">help</button>
+          </div>
+          <p id="term-out" class="mono js-only" role="status" aria-live="polite">A working command line. Try one of these, or press / to focus it from anywhere.</p>
         </div>
-        <p id="term-out" class="mono js-only" role="status" aria-live="polite">A working command line. Try one of these, or press / to focus it from anywhere.</p>
         <div class="nojs-links">
           <a class="btn btn-primary" href="#build">See the work</a>
           <a class="btn" href="#contact">Get in touch</a>
         </div>
       </div>
 
-      <figure class="portrait" id="portrait">
-        <img src="/src/assets/portrait/manas.webp" alt="Portrait of Manas Jha" width="840" height="1050" decoding="async">
-        <canvas aria-hidden="true"></canvas>
-        <figcaption class="mono js-flex js-only"><span id="portrait-hint">// move over the code</span><button type="button" id="portrait-toggle" aria-pressed="false">show photo</button></figcaption>
-      </figure>
+      <div class="hero-frame" data-in style="--d:.2">
+        <p class="scroll-cue" aria-hidden="true">Scroll to run the pipeline</p>
+        <div class="frame-tilt">
+          <span class="mk mk-tl" aria-hidden="true"></span><span class="mk mk-tr" aria-hidden="true"></span><span class="mk mk-bl" aria-hidden="true"></span><span class="mk mk-br" aria-hidden="true"></span>
+          <figure class="portrait" id="portrait">
+            <img src="/src/assets/portrait/manas.webp" alt="Portrait of Manas Jha" width="840" height="1050" decoding="async">
+            <canvas aria-hidden="true"></canvas>
+            <figcaption class="mono js-flex js-only"><span id="portrait-hint">// move over the code</span><button type="button" id="portrait-toggle" aria-pressed="false">show photo</button></figcaption>
+          </figure>
+        </div>
+        <p class="frame-index mono" aria-hidden="true">01 &mdash; 07</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reveal: a capsule grows until it fills the screen; inside, the rain of my own words and the one-line version -->
+  <div class="reveal" id="reveal">
+    <div class="reveal-sticky">
+      <div class="pill">
+        <canvas id="rain" aria-hidden="true"></canvas>
+        <div class="pill-in">
+          <p class="pill-tag mono" aria-hidden="true">// the short version</p>
+          <p id="statement">I build AI systems, then I build the tests that prove whether they actually work.</p>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="statement shell">
-    <p id="statement">I build AI systems, then I build the tests that prove whether they actually work.</p>
-  </div>
-
   <!-- BUILD -->
-  <section id="build" aria-labelledby="build-h">
-    <div class="shell">
-      <div class="sec-head" data-reveal>
-        <p class="stage-tag mono"><b>BUILD</b> stage 1 of 4 · design the system</p>
-        <h2 id="build-h">Things I built, with the <em>numbers</em> they earned.</h2>
-        <p>Open any case file. The first one is live: it pulls this week's forecast straight from the simulator.</p>
-      </div>
+  <section id="build" class="night" aria-labelledby="build-h">
+    <div class="build-in">
+      <p class="vert" aria-hidden="true"><span>B</span><span>U</span><span>I</span><span>L</span><span>D</span></p>
+      <div>
+        <div class="sec-head" data-reveal>
+          <p class="stage-tag mono"><b>BUILD</b> stage 1 of 4 · design the system</p>
+          <h2 id="build-h">Things I built, with the <em>numbers</em> they earned.</h2>
+          <p>Open any case file. The first one is live: it pulls this week's forecast straight from the simulator.</p>
+        </div>
 
-      <div class="work">
-        <article class="card proj f1" id="f1" data-name="Flat Out F1" data-reveal>
-          <div class="f1-col">
-            <p class="proj-tag mono"><i aria-hidden="true"></i>Race intelligence · personal project</p>
-            <h3>Flat Out F1</h3>
-            <p style="color:var(--muted)">A lap-by-lap F1 race simulator that runs every Grand Prix 4,000,000 times: tyre wear, pit strategy, safety cars, overtakes and reliability. Every prediction is scored against the result in a walk-forward backtest.</p>
-            <dl class="metrics">
-              <div><dd>4M</dd><dt>sims per race</dt></div>
-              <div><dd>60</dd><dt>Grands Prix audited</dt></div>
-              <div><dd>-12%</dd><dt>error vs grid baseline</dt></div>
-            </dl>
-            <div class="js-only">
-              <p class="mono" id="f1-event" style="color:var(--muted);margin-bottom:10px">Latest forecast loads when this card is on screen.</p>
-              <ol id="f1-odds" aria-label="Chance to win, top five"></ol>
-            </div>
-            <ul class="chips" data-stack aria-label="Built with"><li>Python</li><li>NumPy</li><li>LightGBM</li><li>FastF1</li><li>GSAP</li><li>Playwright</li></ul>
-            <details class="more">
-              <summary>Open case file</summary>
-              <div class="proj-full">
-                <ul class="bullets">
-                  <li>Pace model learns fuel- and tyre-corrected race pace from 60 audited Grands Prix (2024-2026), with calibrated uncertainty.</li>
-                  <li>Predicts tyre strategy and pit windows, plus car-adjusted driver and constructor ratings.</li>
-                  <li>Beats the "finish where you start" baseline by 12% on ranked probability score, retrained before every race.</li>
-                </ul>
-                <div class="proj-links">
-                  <a class="link" href="/f1/">Open f1.h</a>
-                  <a class="link" href="https://github.com/mjNotFound-19/Flat_Out_F1_V2" target="_blank" rel="noopener">Source on GitHub</a>
+        <div class="work">
+          <article class="proj f1" id="f1" data-name="Flat Out F1">
+            <span class="proj-n mono" aria-hidden="true">01 / 06</span>
+            <div class="f1-col">
+              <p class="proj-tag mono"><i aria-hidden="true"></i>Race intelligence · personal project</p>
+              <h3>Flat Out F1</h3>
+              <p>A lap-by-lap F1 race simulator that runs every Grand Prix 4,000,000 times: tyre wear, pit strategy, safety cars, overtakes and reliability. Every prediction is scored against the result in a walk-forward backtest.</p>
+              <dl class="metrics">
+                <div><dd>4M</dd><dt>sims per race</dt></div>
+                <div><dd>60</dd><dt>Grands Prix audited</dt></div>
+                <div><dd>-12%</dd><dt>error vs grid baseline</dt></div>
+              </dl>
+              <div class="js-only">
+                <p class="mono" id="f1-event" style="color:var(--muted);margin-bottom:10px">Latest forecast loads when this card is on screen.</p>
+                <ol id="f1-odds" aria-label="Chance to win, top five"></ol>
+              </div>
+              <ul class="chips" data-stack aria-label="Built with"><li>Python</li><li>NumPy</li><li>LightGBM</li><li>FastF1</li><li>GSAP</li><li>Playwright</li></ul>
+              <details class="more">
+                <summary>Open case file</summary>
+                <div class="proj-full">
+                  <ul class="bullets">
+                    <li>Pace model learns fuel- and tyre-corrected race pace from 60 audited Grands Prix (2024-2026), with calibrated uncertainty.</li>
+                    <li>Predicts tyre strategy and pit windows, plus car-adjusted driver and constructor ratings.</li>
+                    <li>Beats the "finish where you start" baseline by 12% on ranked probability score, retrained before every race.</li>
+                  </ul>
+                  <div class="proj-links">
+                    <a class="link" href="/f1/">Open f1.h</a>
+                    <a class="link" href="https://github.com/mjNotFound-19/Flat_Out_F1_V2" target="_blank" rel="noopener">Source on GitHub</a>
+                  </div>
                 </div>
-              </div>
-            </details>
-          </div>
-          <div class="lights js-grid js-only" aria-label="Start-lights reaction test">
-            <div class="gantry" id="gantry" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-            <p id="lights-msg" class="mono" role="status" aria-live="polite">Five lights, then lights out. How quick are you off the line?</p>
-            <button type="button" id="lights-btn" data-phase="idle">Start the lights</button>
-            <a class="link" href="/f1/" style="justify-self:center">Skip the test, open f1.h</a>
-          </div>
-        </article>
-
-        <article class="card proj dume" id="dume" data-name="DUM-E" data-reveal>
-          <div class="proj-col">
-            <p class="proj-tag mono"><i aria-hidden="true"></i>Agent harness · personal project</p>
-            <h3>DUM-E</h3>
-            <p style="color:var(--muted)">My Claude Code agent harness: six agent sessions take a card from a frozen spec through a capped build-and-repair loop to an independent verifier. A miss means a new plan instead of a blind retry, and every miss becomes a lesson.</p>
-            <dl class="metrics">
-              <div><dd>6</dd><dt>agent sessions</dt></div>
-              <div><dd>3</dd><dt>tries per sub-task</dt></div>
-              <div><dd>2</dd><dt>replans, then a person</dt></div>
-            </dl>
-            <a class="btn btn-desk" href="/dum-e/">Open the desk</a>
-            <ul class="chips" data-stack aria-label="Built with"><li>Claude Code</li><li>Multi-agent</li><li>Agent pipelines</li><li>Lifecycle hooks</li><li>Node.js</li><li>Canvas 2D</li></ul>
-            <details class="more">
-              <summary>Open case file</summary>
-              <div class="proj-full">
-                <ul class="bullets">
-                  <li>A coordinator freezes the spec, a builder works each sub-task with at most 3 tries, and a separate verifier checks the result against the spec.</li>
-                  <li>A failed check goes back for a new plan; after 2 replans a person decides. Every run is written to a ledger with its model, time and token cost.</li>
-                  <li>The desk shows it all as a 1-bit workstation: cards moving through the pipeline, handoffs travelling between sessions, and the ledger filling in.</li>
-                </ul>
-                <div class="proj-links"><a class="link" href="/dum-e/">Open the DUM-E desk and replay a card</a></div>
-              </div>
-            </details>
-          </div>
-          <figure class="dume-video">
-            <video src="/src/assets/dum-e/brag.mp4" poster="/src/assets/dum-e/brag.jpg" width="1080" height="1920" controls muted loop playsinline preload="none" aria-label="14-second video: DUM-E's desk takes a card from spec to a verified pass"></video>
-          </figure>
-          <script src="/dume-video.js" defer></script>
-        </article>
-
-        <article class="card proj" style="--c:#00aeef" data-name="Local-first OS for AI agents" data-reveal>
-          <p class="proj-tag mono"><i aria-hidden="true"></i>Founder · in stealth</p>
-          <h3>A local-first OS for AI agents</h3>
-          <p>An operating system for AI agents that puts your own machine first. Agent workloads run on-device by default, and when local resources run short it bursts to rented cloud GPU compute.</p>
-          <ul class="chips" data-stack aria-label="Built with"><li>AI agents</li><li>Local-first</li><li>On-device compute</li><li>Cloud GPU bursting</li></ul>
-          <details class="more">
-            <summary>Open case file</summary>
-            <div class="proj-full">
-              <ul class="bullets">
-                <li>Local-first: agent workloads run on-device by default.</li>
-                <li>Bursts seamlessly to rented cloud GPU compute when local resources are constrained.</li>
-                <li>I own the system architecture and implementation.</li>
-              </ul>
-              <div class="proj-links"><a class="link" href="#contact">Ask about it</a></div>
+              </details>
             </div>
-          </details>
-        </article>
-
-        <article class="card proj" style="--c:#34d399" data-name="Supply chain forecasting" data-reveal>
-          <p class="proj-tag mono"><i aria-hidden="true"></i>Production forecasting · Caterpillar</p>
-          <h3>Supply chain forecasting</h3>
-          <p>Temporal Fusion Transformer and TimesFM models forecasting supplier demand across 1,500+ suppliers, built under production schema and data-quality constraints.</p>
-          <dl class="metrics">
-            <div><dd>13.4%</dd><dt>WAPE on held-out data</dt></div>
-            <div><dd>1,500+</dd><dt>suppliers</dt></div>
-          </dl>
-          <ul class="chips" data-stack aria-label="Built with"><li>PyTorch Forecasting</li><li>Temporal Fusion Transformer</li><li>TimesFM</li><li>Python</li><li>pandas</li></ul>
-          <details class="more">
-            <summary>Open case file</summary>
-            <div class="proj-full">
-              <ul class="bullets">
-                <li>Owned the pipeline end to end: ingestion, feature construction, training, held-out validation and error analysis.</li>
-                <li>Integrated procurement and shipment data with strict no-future-leakage evaluation.</li>
-                <li>Reached 13.4% WAPE on held-out data.</li>
-              </ul>
-              <div class="proj-links"><a class="link" href="/assets/docs/supply_chain_poster.jpeg" target="_blank" rel="noopener">View research poster</a></div>
+            <div class="lights js-grid js-only" aria-label="Start-lights reaction test">
+              <div class="gantry" id="gantry" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <p id="lights-msg" class="mono" role="status" aria-live="polite">Five lights, then lights out. How quick are you off the line?</p>
+              <button type="button" id="lights-btn" data-phase="idle">Start the lights</button>
+              <a class="link" href="/f1/" style="justify-self:center">Skip the test, open f1.h</a>
             </div>
-          </details>
-        </article>
+          </article>
 
-        <article class="card proj" style="--c:#a78bfa" data-name="Network security analytics" data-reveal>
-          <p class="proj-tag mono"><i aria-hidden="true"></i>Network analytics · Caterpillar</p>
-          <h3>Network security analytics</h3>
-          <p>A high-throughput network traffic analysis platform with ML-based flow classification, supporting WAN capacity planning and anomaly detection for Caterpillar's IT org.</p>
-          <dl class="metrics"><div><dd>15M+</dd><dt>flow records per minute</dt></div></dl>
-          <ul class="chips" data-stack aria-label="Built with"><li>Cloud Datastore</li><li>Python</li><li>Grafana</li><li>LDAP</li></ul>
-          <details class="more">
-            <summary>Open case file</summary>
-            <div class="proj-full">
-              <ul class="bullets">
-                <li>Built on Google Cloud Datastore with ML-based flow classification.</li>
-                <li>Grafana dashboards monitoring 15M+ network flow records per minute in real time.</li>
-                <li>LDAP-based authentication for role-aware access to analytics and WAN planning tools.</li>
-              </ul>
-              <div class="proj-links"><a class="link" href="/assets/docs/Caterpillar_poster1.pdf" target="_blank" rel="noopener">View research poster (PDF)</a></div>
+          <article class="proj dume" id="dume" data-name="DUM-E">
+            <span class="proj-n mono" aria-hidden="true">02 / 06</span>
+            <div class="proj-col">
+              <p class="proj-tag mono"><i aria-hidden="true"></i>Agent harness · personal project</p>
+              <h3>DUM-E</h3>
+              <p>My Claude Code agent harness: six agent sessions take a card from a frozen spec through a capped build-and-repair loop to an independent verifier. A miss means a new plan instead of a blind retry, and every miss becomes a lesson.</p>
+              <dl class="metrics">
+                <div><dd>6</dd><dt>agent sessions</dt></div>
+                <div><dd>3</dd><dt>tries per sub-task</dt></div>
+                <div><dd>2</dd><dt>replans, then a person</dt></div>
+              </dl>
+              <a class="btn btn-desk" href="/dum-e/">Open the desk</a>
+              <ul class="chips" data-stack aria-label="Built with"><li>Claude Code</li><li>Multi-agent</li><li>Agent pipelines</li><li>Lifecycle hooks</li><li>Node.js</li><li>Canvas 2D</li></ul>
+              <details class="more">
+                <summary>Open case file</summary>
+                <div class="proj-full">
+                  <ul class="bullets">
+                    <li>A coordinator freezes the spec, a builder works each sub-task with at most 3 tries, and a separate verifier checks the result against the spec.</li>
+                    <li>A failed check goes back for a new plan; after 2 replans a person decides. Every run is written to a ledger with its model, time and token cost.</li>
+                    <li>The desk shows it all as a 1-bit workstation: cards moving through the pipeline, handoffs travelling between sessions, and the ledger filling in.</li>
+                  </ul>
+                  <div class="proj-links"><a class="link" href="/dum-e/">Open the DUM-E desk and replay a card</a></div>
+                </div>
+              </details>
             </div>
-          </details>
-        </article>
+            <figure class="dume-video">
+              <video src="/src/assets/dum-e/brag.mp4" poster="/src/assets/dum-e/brag.jpg" width="1080" height="1920" controls muted loop playsinline preload="none" aria-label="14-second video: DUM-E's desk takes a card from spec to a verified pass"></video>
+            </figure>
+            <script src="/dume-video.js" defer></script>
+          </article>
 
-        <article class="card proj" style="--c:#f43f5e" data-name="Automotive intrusion detection" data-reveal>
-          <p class="proj-tag mono"><i aria-hidden="true"></i>Security + embedded ML · Avolta</p>
-          <h3>Automotive intrusion detection</h3>
-          <p>Python software, ML models and intrusion detection systems running on Raspberry Pi hardware for automotive security.</p>
-          <ul class="chips" data-stack aria-label="Built with"><li>Python</li><li>IDS</li><li>SIEM</li><li>Raspberry Pi</li><li>Linux</li></ul>
-          <details class="more">
-            <summary>Open case file</summary>
-            <div class="proj-full">
-              <ul class="bullets">
-                <li>IDS with SIEM tooling for security event triage.</li>
-                <li>Lightweight models deployed on Raspbian for on-device inference.</li>
-              </ul>
-              <div class="proj-links"><a class="link" href="#contact">Discuss security work</a></div>
+          <article class="proj" style="--c:#00aeef" data-name="Local-first OS for AI agents">
+            <span class="proj-n mono" aria-hidden="true">03 / 06</span>
+            <div class="proj-col">
+              <p class="proj-tag mono"><i aria-hidden="true"></i>Founder · in stealth</p>
+              <h3>A local-first OS for AI agents</h3>
+              <p>An operating system for AI agents that puts your own machine first. Agent workloads run on-device by default, and when local resources run short it bursts to rented cloud GPU compute.</p>
+              <ul class="chips" data-stack aria-label="Built with"><li>AI agents</li><li>Local-first</li><li>On-device compute</li><li>Cloud GPU bursting</li></ul>
+              <details class="more">
+                <summary>Open case file</summary>
+                <div class="proj-full">
+                  <ul class="bullets">
+                    <li>Local-first: agent workloads run on-device by default.</li>
+                    <li>Bursts seamlessly to rented cloud GPU compute when local resources are constrained.</li>
+                    <li>I own the system architecture and implementation.</li>
+                  </ul>
+                  <div class="proj-links"><a class="link" href="#contact">Ask about it</a></div>
+                </div>
+              </details>
             </div>
-          </details>
-        </article>
+            <div class="proj-media" aria-hidden="true"><b>Local-first</b><span class="mono">cloud GPU burst</span></div>
+          </article>
+
+          <article class="proj" style="--c:#34d399" data-name="Supply chain forecasting">
+            <span class="proj-n mono" aria-hidden="true">04 / 06</span>
+            <div class="proj-col">
+              <p class="proj-tag mono"><i aria-hidden="true"></i>Production forecasting · Caterpillar</p>
+              <h3>Supply chain forecasting</h3>
+              <p>Temporal Fusion Transformer and TimesFM models forecasting supplier demand across 1,500+ suppliers, built under production schema and data-quality constraints.</p>
+              <dl class="metrics">
+                <div><dd>13.4%</dd><dt>WAPE on held-out data</dt></div>
+                <div><dd>1,500+</dd><dt>suppliers</dt></div>
+              </dl>
+              <ul class="chips" data-stack aria-label="Built with"><li>PyTorch Forecasting</li><li>Temporal Fusion Transformer</li><li>TimesFM</li><li>Python</li><li>pandas</li></ul>
+              <details class="more">
+                <summary>Open case file</summary>
+                <div class="proj-full">
+                  <ul class="bullets">
+                    <li>Owned the pipeline end to end: ingestion, feature construction, training, held-out validation and error analysis.</li>
+                    <li>Integrated procurement and shipment data with strict no-future-leakage evaluation.</li>
+                    <li>Reached 13.4% WAPE on held-out data.</li>
+                  </ul>
+                  <div class="proj-links"><a class="link" href="/assets/docs/supply_chain_poster.jpeg" target="_blank" rel="noopener">View research poster</a></div>
+                </div>
+              </details>
+            </div>
+            <div class="proj-media" aria-hidden="true"><b>13.4%</b><span class="mono">WAPE on held-out data</span></div>
+          </article>
+
+          <article class="proj" style="--c:#a78bfa" data-name="Network security analytics">
+            <span class="proj-n mono" aria-hidden="true">05 / 06</span>
+            <div class="proj-col">
+              <p class="proj-tag mono"><i aria-hidden="true"></i>Network analytics · Caterpillar</p>
+              <h3>Network security analytics</h3>
+              <p>A high-throughput network traffic analysis platform with ML-based flow classification, supporting WAN capacity planning and anomaly detection for Caterpillar's IT org.</p>
+              <dl class="metrics"><div><dd>15M+</dd><dt>flow records per minute</dt></div></dl>
+              <ul class="chips" data-stack aria-label="Built with"><li>Cloud Datastore</li><li>Python</li><li>Grafana</li><li>LDAP</li></ul>
+              <details class="more">
+                <summary>Open case file</summary>
+                <div class="proj-full">
+                  <ul class="bullets">
+                    <li>Built on Google Cloud Datastore with ML-based flow classification.</li>
+                    <li>Grafana dashboards monitoring 15M+ network flow records per minute in real time.</li>
+                    <li>LDAP-based authentication for role-aware access to analytics and WAN planning tools.</li>
+                  </ul>
+                  <div class="proj-links"><a class="link" href="/assets/docs/Caterpillar_poster1.pdf" target="_blank" rel="noopener">View research poster (PDF)</a></div>
+                </div>
+              </details>
+            </div>
+            <div class="proj-media" aria-hidden="true"><b>15M+</b><span class="mono">flow records per minute</span></div>
+          </article>
+
+          <article class="proj" style="--c:#f43f5e" data-name="Automotive intrusion detection">
+            <span class="proj-n mono" aria-hidden="true">06 / 06</span>
+            <div class="proj-col">
+              <p class="proj-tag mono"><i aria-hidden="true"></i>Security + embedded ML · Avolta</p>
+              <h3>Automotive intrusion detection</h3>
+              <p>Python software, ML models and intrusion detection systems running on Raspberry Pi hardware for automotive security.</p>
+              <ul class="chips" data-stack aria-label="Built with"><li>Python</li><li>IDS</li><li>SIEM</li><li>Raspberry Pi</li><li>Linux</li></ul>
+              <details class="more">
+                <summary>Open case file</summary>
+                <div class="proj-full">
+                  <ul class="bullets">
+                    <li>IDS with SIEM tooling for security event triage.</li>
+                    <li>Lightweight models deployed on Raspbian for on-device inference.</li>
+                  </ul>
+                  <div class="proj-links"><a class="link" href="#contact">Discuss security work</a></div>
+                </div>
+              </details>
+            </div>
+            <div class="proj-media" aria-hidden="true"><b>IDS + SIEM</b><span class="mono">automotive intrusion detection</span></div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -721,22 +925,28 @@
   <!-- BREAK -->
   <section id="break" aria-labelledby="break-h">
     <div class="shell">
-      <div class="sec-head" data-reveal>
-        <p class="stage-tag mono"><b>BREAK</b> stage 2 of 4 · attack it before anyone else does</p>
-        <h2 id="break-h">Then I try to <em>break</em> what I built.</h2>
-      </div>
+      <p class="rule mono" data-reveal><span><b>BREAK</b> stage 2 of 4 · attack it before anyone else does</span></p>
+      <h2 id="break-h" class="kinetic">
+        <span class="sr-only">Then I try to break what I built, before anyone else does.</span>
+        <span aria-hidden="true">
+          <span class="l">Then I try to <span class="ki ki-lights"><i></i><i></i><i></i><i></i><i></i></span></span>
+          <span class="l l2"><b>Break</b> what I <b>built,</b></span>
+          <span class="l"><span class="ki ki-test">✓ 6 passed</span> before <b>anyone</b></span>
+          <span class="l l4"><b>else</b> <span class="ki ki-face"><img src="/src/assets/portrait/manas.webp" alt="" width="840" height="1050" loading="lazy" decoding="async"></span> does.</span>
+        </span>
+      </h2>
       <div class="three">
-        <div class="card" data-reveal>
+        <div data-reveal>
           <span class="mono">benchmarks</span>
           <h3>Tests for frontier models</h3>
           <p>At Handshake I wrote software-engineering benchmark problems, reference solutions and automated judge tests that measure how well frontier models code, and scored model output for correctness, instruction-following, factuality and safety.</p>
         </div>
-        <div class="card" data-reveal style="--d:.08s">
+        <div data-reveal style="--d:.08s">
           <span class="mono">no future leakage</span>
           <h3>Forecasts that can't cheat</h3>
           <p>Supplier forecasts were evaluated on held-out data with strict no-future-leakage rules. The F1 simulator is scored against every real result in a walk-forward backtest, retrained before each race.</p>
         </div>
-        <div class="card" data-reveal style="--d:.16s">
+        <div data-reveal style="--d:.16s">
           <span class="mono">attack surface</span>
           <h3>Security from the inside</h3>
           <p>Intrusion detection with SIEM tooling on embedded hardware at Avolta, anomaly detection on Caterpillar's network traffic, and the Google Cybersecurity Professional Certificate.</p>
@@ -770,8 +980,9 @@
 
   <!-- SHIP -->
   <section id="ship" aria-labelledby="ship-h">
-    <div class="shell">
-      <div class="sec-head" data-reveal>
+    <div class="ship-word" aria-hidden="true"><span>Shipped</span></div>
+    <div class="shell ship-body">
+      <div class="sec-head sq" data-reveal>
         <p class="stage-tag mono"><b>SHIP</b> stage 4 of 4 · put it in front of people</p>
         <div class="sec-row">
           <h2 id="ship-h">Where it shipped: nine roles, often <em>two at once</em>.</h2>
@@ -779,7 +990,7 @@
         </div>
       </div>
 
-      <div id="strip" class="js-only" data-reveal>
+      <div id="strip" class="js-only sq" data-reveal>
         <p id="strip-label" class="mono">Each bar is a role. Overlapping bars ran at the same time.</p>
         <div class="lane-wrap"></div>
       </div>
@@ -895,46 +1106,58 @@
         <p class="js-only">Skills with a dot were used in a project above. Tap one to see where.</p>
       </div>
       <div class="skill-groups" data-reveal>
-        <div class="skill-group"><h3>AI coding &amp; evaluation</h3><ul class="chips"><li>AI coding agents</li><li>Frontier-model benchmarks</li><li>Automated judge tests</li><li>Adversarial test design</li><li>Rubric-based evaluation</li><li>LLM orchestration</li><li>RAG</li><li>LLM benchmarking against baselines</li><li>Persona-based agent simulation</li><li>Replay evaluation on past runs</li><li>Synthetic evaluation sets</li></ul></div>
-        <div class="skill-group"><h3>AI agents &amp; automation</h3><ul class="chips"><li>Multi-agent design with Claude</li><li>Scheduled autonomous workflows</li><li>Human-in-the-loop approval gates</li><li>Agent guardrails (test gates, run locking)</li><li>Official-source verification</li><li>Prompt &amp; tool design</li><li>Agent connectors (email, phone alerts)</li><li>Monitoring &amp; observability</li><li>Alerting with acknowledgement</li><li>Spec, build, review agent pipelines</li><li>Headless coding agents (Claude Code)</li><li>Agent skills &amp; lifecycle hooks</li><li>Prompt-injection guardrails</li><li>LLM output safety checks</li><li>Local LLM serving (Ollama)</li><li>Context persistence across sessions</li><li>Meeting-transcript-to-task automation</li></ul></div>
-        <div class="skill-group"><h3>Languages &amp; cloud</h3><ul class="chips"><li>Python</li><li>JavaScript / TypeScript</li><li>SQL</li><li>C</li><li>Bash</li><li>Node.js</li><li>Google Cloud Platform</li><li>Cloud Datastore</li><li>LDAP</li><li>Grafana</li><li>Linux</li><li>Git</li><li>DigitalOcean App Platform</li><li>Twilio SMS</li><li>AWS SMS (10DLC registration)</li><li>EHR integration (FHIR)</li><li>Insurance eligibility APIs (X12 270/271)</li></ul></div>
-        <div class="skill-group"><h3>ML &amp; statistics</h3><ul class="chips"><li>PyTorch</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>Ridge regression</li><li>Monte Carlo simulation</li><li>Probabilistic forecasting &amp; calibration</li><li>RPS, log loss, Brier score</li><li>Walk-forward backtesting</li><li>Leakage testing</li><li>Bootstrap confidence intervals</li><li>Multiple-comparison correction</li><li>Champion/challenger experiments</li><li>Radar nowcasting (optical flow)</li><li>IDS</li><li>SIEM</li><li>Network traffic analysis</li><li>Text classification (logistic regression)</li><li>N-gram feature engineering</li><li>K-means clustering</li><li>PII redaction</li></ul></div>
-        <div class="skill-group"><h3>Data engineering</h3><ul class="chips"><li>pandas</li><li>NumPy</li><li>SciPy</li><li>ETL pipelines</li><li>API data pipelines (FastF1, Open-Meteo, RainViewer, OpenStreetMap)</li><li>Parquet</li><li>Immutable versioned outputs</li><li>Schema &amp; contract validation</li><li>Web scraping with cross-source validation</li><li>Multiprocessing</li></ul></div>
-        <div class="skill-group"><h3>Frontend, UI/UX &amp; motion</h3><ul class="chips"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Vanilla JavaScript (ES modules)</li><li>Framer Motion</li><li>GSAP (ScrollTrigger)</li><li>Lenis smooth scroll</li><li>Three.js</li><li>WebGL / GLSL shaders</li><li>Canvas 2D</li><li>SVG animation &amp; data viz</li><li>Interactive maps</li><li>3D asset pipeline (Blender scripting, glTF)</li><li>Web Audio API</li><li>Responsive design</li><li>Accessibility &amp; reduced motion</li><li>Design systems</li><li>Web performance</li><li>Rapid clickable prototyping</li><li>Colour-contrast checks</li></ul></div>
-        <div class="skill-group"><h3>Software engineering</h3><ul class="chips"><li>Automated testing (unit, contract, reproducibility)</li><li>Playwright browser automation</li><li>FFmpeg</li><li>Command-line tooling</li><li>GitHub Pages deployment</li><li>Technical writing (experiment logs, runbooks)</li><li>TypeScript monorepos (pnpm workspaces)</li><li>Vitest, node:test &amp; jsdom</li><li>Fail-first regression tests</li><li>Merge quality gates</li><li>Git worktrees</li><li>Code review &amp; convention audits</li><li>Stacked pull requests</li><li>Headless Chrome end-to-end testing</li><li>Secrets management (Infisical, least privilege)</li><li>Privacy-aware design for regulated data</li><li>HIPAA security checklist reviews</li><li>Prototype review rounds with clients</li><li>Agile delivery (Linear, Asana)</li></ul></div>
+        <div class="skill-group"><header><h3>AI coding &amp; evaluation</h3><span class="n mono" aria-hidden="true">( 01 &mdash; 07 )</span></header><ul class="chips"><li>AI coding agents</li><li>Frontier-model benchmarks</li><li>Automated judge tests</li><li>Adversarial test design</li><li>Rubric-based evaluation</li><li>LLM orchestration</li><li>RAG</li><li>LLM benchmarking against baselines</li><li>Persona-based agent simulation</li><li>Replay evaluation on past runs</li><li>Synthetic evaluation sets</li></ul></div>
+        <div class="skill-group"><header><h3>AI agents &amp; automation</h3><span class="n mono" aria-hidden="true">( 02 &mdash; 07 )</span></header><ul class="chips"><li>Multi-agent design with Claude</li><li>Scheduled autonomous workflows</li><li>Human-in-the-loop approval gates</li><li>Agent guardrails (test gates, run locking)</li><li>Official-source verification</li><li>Prompt &amp; tool design</li><li>Agent connectors (email, phone alerts)</li><li>Monitoring &amp; observability</li><li>Alerting with acknowledgement</li><li>Spec, build, review agent pipelines</li><li>Headless coding agents (Claude Code)</li><li>Agent skills &amp; lifecycle hooks</li><li>Prompt-injection guardrails</li><li>LLM output safety checks</li><li>Local LLM serving (Ollama)</li><li>Context persistence across sessions</li><li>Meeting-transcript-to-task automation</li></ul></div>
+        <div class="skill-group"><header><h3>Languages &amp; cloud</h3><span class="n mono" aria-hidden="true">( 03 &mdash; 07 )</span></header><ul class="chips"><li>Python</li><li>JavaScript / TypeScript</li><li>SQL</li><li>C</li><li>Bash</li><li>Node.js</li><li>Google Cloud Platform</li><li>Cloud Datastore</li><li>LDAP</li><li>Grafana</li><li>Linux</li><li>Git</li><li>DigitalOcean App Platform</li><li>Twilio SMS</li><li>AWS SMS (10DLC registration)</li><li>EHR integration (FHIR)</li><li>Insurance eligibility APIs (X12 270/271)</li></ul></div>
+        <div class="skill-group"><header><h3>ML &amp; statistics</h3><span class="n mono" aria-hidden="true">( 04 &mdash; 07 )</span></header><ul class="chips"><li>PyTorch</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>Ridge regression</li><li>Monte Carlo simulation</li><li>Probabilistic forecasting &amp; calibration</li><li>RPS, log loss, Brier score</li><li>Walk-forward backtesting</li><li>Leakage testing</li><li>Bootstrap confidence intervals</li><li>Multiple-comparison correction</li><li>Champion/challenger experiments</li><li>Radar nowcasting (optical flow)</li><li>IDS</li><li>SIEM</li><li>Network traffic analysis</li><li>Text classification (logistic regression)</li><li>N-gram feature engineering</li><li>K-means clustering</li><li>PII redaction</li></ul></div>
+        <div class="skill-group"><header><h3>Data engineering</h3><span class="n mono" aria-hidden="true">( 05 &mdash; 07 )</span></header><ul class="chips"><li>pandas</li><li>NumPy</li><li>SciPy</li><li>ETL pipelines</li><li>API data pipelines (FastF1, Open-Meteo, RainViewer, OpenStreetMap)</li><li>Parquet</li><li>Immutable versioned outputs</li><li>Schema &amp; contract validation</li><li>Web scraping with cross-source validation</li><li>Multiprocessing</li></ul></div>
+        <div class="skill-group"><header><h3>Frontend, UI/UX &amp; motion</h3><span class="n mono" aria-hidden="true">( 06 &mdash; 07 )</span></header><ul class="chips"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Vanilla JavaScript (ES modules)</li><li>Framer Motion</li><li>GSAP (ScrollTrigger)</li><li>Lenis smooth scroll</li><li>Three.js</li><li>WebGL / GLSL shaders</li><li>Canvas 2D</li><li>SVG animation &amp; data viz</li><li>Interactive maps</li><li>3D asset pipeline (Blender scripting, glTF)</li><li>Web Audio API</li><li>Responsive design</li><li>Accessibility &amp; reduced motion</li><li>Design systems</li><li>Web performance</li><li>Rapid clickable prototyping</li><li>Colour-contrast checks</li></ul></div>
+        <div class="skill-group"><header><h3>Software engineering</h3><span class="n mono" aria-hidden="true">( 07 &mdash; 07 )</span></header><ul class="chips"><li>Automated testing (unit, contract, reproducibility)</li><li>Playwright browser automation</li><li>FFmpeg</li><li>Command-line tooling</li><li>GitHub Pages deployment</li><li>Technical writing (experiment logs, runbooks)</li><li>TypeScript monorepos (pnpm workspaces)</li><li>Vitest, node:test &amp; jsdom</li><li>Fail-first regression tests</li><li>Merge quality gates</li><li>Git worktrees</li><li>Code review &amp; convention audits</li><li>Stacked pull requests</li><li>Headless Chrome end-to-end testing</li><li>Secrets management (Infisical, least privilege)</li><li>Privacy-aware design for regulated data</li><li>HIPAA security checklist reviews</li><li>Prototype review rounds with clients</li><li>Agile delivery (Linear, Asana)</li></ul></div>
       </div>
       <p id="skill-status" class="mono" role="status" aria-live="polite"></p>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="contact" aria-labelledby="ct-h">
-    <div class="shell" data-reveal>
-      <p class="stage-tag mono"><b>NEXT</b> your move</p>
-      <h2 id="ct-h" style="margin-top:14px">Building something with <em>AI agents</em>? I'd like to hear about it.</h2>
-      <p class="muted" style="margin-top:18px;max-width:52ch">Reach out about software engineering roles, AI coding-agent tooling, model evaluation, or what I'm building in stealth.</p>
-      <div class="mail">
-        <a class="mail-addr" href="mailto:manasjha.015@gmail.com">manasjha.015@gmail.com</a>
-        <button class="btn btn-primary js-flex js-only" type="button" data-copy-email>Copy email</button>
-        <a class="btn" href="mailto:manasjha.015@gmail.com">Open in mail app</a>
+  <!-- CONTACT: LET'S [start lights] SHIP -->
+  <section id="contact" class="finale night" aria-labelledby="ct-h">
+    <div class="finale-sticky">
+      <p class="finale-words" aria-hidden="true"><span class="fw-l">Let's</span><span class="fw-r">Ship</span></p>
+      <div class="finale-box sq" aria-hidden="true">
+        <div class="finale-gantry"><span class="col"><i></i><i></i></span><span class="col"><i></i><i></i></span><span class="col"><i></i><i></i></span><span class="col"><i></i><i></i></span><span class="col"><i></i><i></i></span></div>
       </div>
-      <div class="socials">
-        <a class="link" href="https://github.com/mjNotFound-19" target="_blank" rel="noopener">GitHub</a>
-        <a class="link" href="https://linkedin.com/in/mjNotFound19" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="finale-content">
+        <p class="stage-tag mono"><b>NEXT</b> your move</p>
+        <h2 id="ct-h">Building something with <em>AI agents</em>? I'd like to hear about it.</h2>
+        <p class="muted" style="margin-top:18px;max-width:52ch">Reach out about software engineering roles, AI coding-agent tooling, model evaluation, or what I'm building in stealth.</p>
+        <div class="mail">
+          <a class="mail-addr" href="mailto:manasjha.015@gmail.com">manasjha.015@gmail.com</a>
+          <button class="btn btn-primary js-flex js-only" type="button" data-copy-email>Copy email</button>
+          <a class="btn" href="mailto:manasjha.015@gmail.com">Open in mail app</a>
+        </div>
+        <div class="socials">
+          <a class="link" href="https://github.com/mjNotFound-19" target="_blank" rel="noopener">GitHub</a>
+          <a class="link" href="https://linkedin.com/in/mjNotFound19" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <ul class="facts" aria-label="Quick facts"><li>Atlanta, GA</li><li>US citizen</li><li>Open to hybrid on-site</li></ul>
       </div>
-      <ul class="facts" aria-label="Quick facts"><li>Atlanta, GA</li><li>US citizen</li><li>Open to hybrid on-site</li></ul>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="shell">
+  <div class="shell foot-grid">
     <p class="close">Shipping isn't the finish line. Measuring it is.</p>
-    <div class="row mono"><span>© <span id="year">2026</span> Manas Jha</span><span>No frameworks on this page, no trackers.</span></div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><h3>Explore</h3><a href="#build">Work</a><a href="#measure">Results</a><a href="#ship">Experience</a><a href="#tools">Skills</a></div>
+      <div><h3>Elsewhere</h3><a href="/f1/">f1.h</a><a href="/dum-e/">DUM-E desk</a><a href="/bucket-list/">Bucket list</a></div>
+      <div><h3>Say hello</h3><a href="https://github.com/mjNotFound-19" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/mjNotFound19" target="_blank" rel="noopener">LinkedIn</a><button class="js-flex js-only" type="button" data-copy-email>Copy email</button></div>
+    </nav>
   </div>
+  <p class="foot-word" aria-hidden="true" data-reveal><span>M</span><span>A</span><span>N</span><span>A</span><span>S</span><span>&nbsp;</span><span>J</span><span>H</span><span>A</span></p>
+  <div class="shell row mono"><span>© <span id="year">2026</span> Manas Jha</span><span>No frameworks on this page, no trackers.</span></div>
 </footer>
 
-<dialog id="sheet" aria-labelledby="sheet-title">
+<dialog id="sheet" aria-labelledby="sheet-title" data-lenis-prevent>
   <div class="sheet-panel">
     <button type="button" class="icon-btn" id="sheet-close" aria-label="Close case file">✕</button>
     <div id="sheet-body" style="display:contents"></div>

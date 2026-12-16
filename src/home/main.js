@@ -1,5 +1,10 @@
 // The portfolio home page: plain JavaScript over a static page (index.html).
 // Everything here is an enhancement: the page reads fine without it.
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import { setLenis, scrollToId, registerScrollTarget, expoOut } from "../lib/scroll.js";
+import { clamp, range, stickyProgress, growInset, drumTilt, finalePhase } from "./scenes.js";
+
 (() => {
   "use strict";
   const $ = (sel, el = document) => el.querySelector(sel);
@@ -38,7 +43,77 @@
     }
   };
   $$("[data-copy-email]").forEach((btn) => btn.addEventListener("click", api.copyEmail));
-  api.goTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+
+  // ----- Smooth scrolling: Lenis eases wheel and trackpad scrolling; touch keeps the phone's own scroll -----
+  // Same settings as the React pages' useSmoothScroll, and the same shared handle (src/lib/scroll.js), so jumps
+  // to a section and the scroll scenes below all move the one scroll. Off for reduced motion.
+  let smooth = null;
+  feature("smooth", () => {
+    if (reduce) return;
+    smooth = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true });
+    setLenis(smooth);
+    const raf = (time) => { smooth.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    // In-page links (#build, #contact, ...) glide through Lenis instead of jumping.
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented) return;
+      const link = event.target.closest?.('a[href^="#"]');
+      if (!link || link.classList.contains("skip")) return;
+      const id = link.getAttribute("href").slice(1);
+      if (!id || !document.getElementById(id)) return;
+      event.preventDefault();
+      api.goTo(id);
+    });
+  });
+  api.goTo = (id) => {
+    // A link inside a case file closes the sheet first; the page scroll only resumes once no dialog is open.
+    if (smooth && !document.querySelector("dialog[open]")) smooth.start();
+    if (smooth && id === "top") return smooth.scrollTo(0, { duration: 1.6, easing: expoOut });
+    scrollToId(id, { immediate: reduce });
+  };
+
+  // ----- Intro: five start lights, then lights out and the page lifts in -----
+  // theme-init.js marks the first visit in a tab with html.boot before first paint. Any key, click or scroll
+  // skips it; a CSS fail-safe hides the overlay after 6 s in case this script never runs.
+  feature("boot", () => {
+    const boot = $("#boot");
+    const enter = () => requestAnimationFrame(() => root.classList.add("is-in"));
+    if (!root.classList.contains("boot") || !boot) return enter();
+    const columns = $$(".boot-col", boot);
+    const FIRST = 240, STEP = 260, HOLD = 420;
+    const SKIP_EVENTS = ["pointerdown", "keydown", "wheel", "touchstart"];
+    const timers = [];
+    let finished = false;
+    smooth?.stop();
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      timers.forEach(clearTimeout);
+      SKIP_EVENTS.forEach((type) => removeEventListener(type, finish));
+      columns.forEach((column) => column.classList.remove("is-on"));
+      boot.classList.add("is-out");
+      enter();
+      try { sessionStorage.setItem("lights-out", "1"); } catch { /* private mode: the intro plays again next load */ }
+      setTimeout(() => { root.classList.remove("boot"); boot.remove(); smooth?.start(); }, 900);
+    };
+    columns.forEach((column, i) => timers.push(setTimeout(() => column.classList.add("is-on"), FIRST + i * STEP)));
+    timers.push(setTimeout(finish, FIRST + columns.length * STEP + HOLD));
+    SKIP_EVENTS.forEach((type) => addEventListener(type, finish, { passive: true }));
+  });
+
+  // ----- Header: an open bar at the very top, a floating pipeline dock as soon as the page moves -----
+  feature("dock", () => {
+    const top = $(".top");
+    let docked = null;
+    const update = () => {
+      const next = scrollY > 40;
+      if (next === docked) return;
+      docked = next;
+      top.classList.toggle("is-docked", next);
+    };
+    addEventListener("scroll", update, { passive: true });
+    update();
+  });
 
   // ----- Atlanta's clock, so "is he awake?" has an answer -----
   feature("clock", () => {
@@ -99,9 +174,10 @@
   });
 
   // ----- Rain: made of my own words, brighter near the pointer, hides a secret -----
+  // It falls inside the capsule that grows to fill the screen after the hero (the held screen of #reveal).
   feature("rain", () => {
     if (reduce) return;
-    const stage = $(".stage");
+    const stage = $(".reveal-sticky");
     const canvas = $("#rain");
     const ctx = canvas.getContext("2d");
     const WORDS = ["AGENTS", "EVALS", "PYTORCH", "RAG", "GCP", "TIMESFM", "13.4%", "15M/MIN", "4M", "LIGHTGBM", "PYTHON", "SQL", "GRAFANA", "TFT", "BENCHMARK", "BUILD", "BREAK", "MEASURE", "SHIP"];
@@ -383,9 +459,10 @@
       }).observe(wrap);
 
       const aim = (event) => {
-        const box = canvas.getBoundingClientRect();
-        lens.tx = event.clientX - box.left;
-        lens.ty = event.clientY - box.top;
+        // offsetX/offsetY are in the canvas's own, untilted coordinates, so the lens stays under the pointer
+        // while the frame is rotated (a bounding box would be off by the tilt).
+        lens.tx = event.offsetX;
+        lens.ty = event.offsetY;
         if (lens.r < 1) { lens.x = lens.tx; lens.y = lens.ty; }
         lens.tr = Math.min(120, width * 0.3);
         request();
@@ -399,9 +476,9 @@
       canvas.addEventListener("pointerup", (event) => { if (event.pointerType !== "mouse") release(); });
 
       toggle.addEventListener("click", () => {
-        const box = canvas.getBoundingClientRect();
-        const from = toggle.getBoundingClientRect();
-        flipAll(!shown, from.left + from.width / 2 - box.left, from.top + from.height / 2 - box.top);
+        // The wave starts at the button, measured in the frame's own coordinates (layout offsets ignore the tilt).
+        const caption = toggle.parentElement;
+        flipAll(!shown, caption.offsetLeft + toggle.offsetLeft + toggle.offsetWidth / 2, caption.offsetTop + toggle.offsetTop + toggle.offsetHeight / 2);
         toggle.setAttribute("aria-pressed", String(shown));
         toggle.textContent = shown ? "show code" : "show photo";
         hint.textContent = shown ? "// decoded" : finePointer ? "// move over the code" : "// touch the code";
@@ -412,11 +489,12 @@
     else img.addEventListener("load", () => feature("portrait", start), { once: true });
   });
 
-  // ----- Statement: split into words for the CSS fill -----
+  // ----- Statement: split into words for the CSS fill (--i is each word's place, --n the count) -----
   feature("statement", () => {
     const el = $("#statement");
     const words = el.textContent.trim().split(/\s+/);
     el.setAttribute("aria-label", words.join(" "));
+    el.style.setProperty("--n", words.length);
     el.replaceChildren(...words.flatMap((word, i) => {
       const span = document.createElement("span");
       span.textContent = word;
@@ -424,6 +502,38 @@
       span.setAttribute("aria-hidden", "true");
       return [span, " "];
     }));
+  });
+
+  // ----- Break: the big sentence, split into words (and its small inset pieces) for the same fill -----
+  // Bold words stay bold: a <b> becomes one span per word, marked .b. The inset pieces count as words.
+  feature("kinetic", () => {
+    const el = $(".kinetic");
+    let index = 0;
+    const word = (text, bold) => {
+      const span = document.createElement("span");
+      span.className = bold ? "w b" : "w";
+      span.textContent = text;
+      span.style.setProperty("--i", index++);
+      return span;
+    };
+    $$(".l", el).forEach((line) => {
+      const parts = [];
+      [...line.childNodes].forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE || node.nodeName === "B") {
+          const bold = node.nodeName === "B";
+          node.textContent.split(/(\s+)/).forEach((piece) => {
+            if (!piece) return;
+            parts.push(/^\s+$/.test(piece) ? " " : word(piece, bold));
+          });
+        } else {
+          node.classList.add("w");
+          node.style.setProperty("--i", index++);
+          parts.push(node);
+        }
+      });
+      line.replaceChildren(...parts);
+    });
+    el.style.setProperty("--n", index);
   });
 
   // ----- Reveal + pipeline status -----
@@ -459,6 +569,140 @@
     update();
   });
 
+  // ----- Scroll scenes: effects scrubbed by the scroll position -----
+  // Each scene reads its element's box, then writes CSS variables or a transform; all boxes are read before any
+  // write, so one frame never forces a second layout. The maths lives in scenes.js. Off for reduced motion, and
+  // nothing here is needed to read the page: without the .scenes class every part sits in its finished state.
+  feature("scenes", () => {
+    if (reduce) return;
+    root.classList.add("scenes");
+    const scenes = [];
+    const add = (el, write) => { if (el) scenes.push({ el, write }); };
+    const run = () => {
+      const vh = innerHeight, vw = innerWidth;
+      const boxes = scenes.map(({ el }) => el.getBoundingClientRect());
+      scenes.forEach(({ write }, i) => write(boxes[i], vh, vw));
+    };
+    const px = (value) => `${value.toFixed(1)}px`;
+
+    // Hero: the portrait frame straightens and the name slides left as the hero scrolls away.
+    const frame = $(".frame-tilt");
+    const name = $(".hero-name");
+    add($("#top"), (box) => {
+      const p = clamp(-box.top / (box.height * 0.6));
+      frame.style.setProperty("--tilt", `${(-5 + 5 * p).toFixed(2)}deg`);
+      name.style.setProperty("--nx", `${(-p * 8).toFixed(2)}vw`);
+    });
+
+    // Reveal: a capsule rises in, grows until it fills the screen, then the statement fills in word by word.
+    const reveal = $("#reveal");
+    const pill = $(".pill");
+    const statement = $("#statement");
+    add(reveal, (box, vh, vw) => {
+      const startW = vw < 700 ? vw * 0.56 : Math.min(vw * 0.3, 380);
+      const startH = vh * 0.62;
+      const grow = range(vh * 0.7 - box.top, 0, vh * 1.2);
+      const inset = growInset(grow, vw, vh, { startW, startH, startRadius: Math.min(startW, startH) / 2 });
+      pill.style.setProperty("--ix", px(inset.x));
+      pill.style.setProperty("--iy", px(inset.y));
+      pill.style.setProperty("--ir", px(inset.radius));
+      statement.style.setProperty("--p", range(stickyProgress(box.top, box.height, vh), 0.3, 0.85).toFixed(3));
+    });
+    // `decode` lands where the capsule has filled the screen, so the secret in the rain is in full view.
+    registerScrollTarget("reveal", () => reveal.getBoundingClientRect().top + scrollY + innerHeight * 0.6);
+
+    // Build: the project frames bend like the inside of a drum as they pass through the screen.
+    $$(".proj").forEach((card) => add(card, (box, vh, vw) => {
+      if (box.bottom < -vh || box.top > vh * 2) return; // far off screen: leave it as it was
+      const { rotate, scale } = drumTilt(box.top + box.height / 2, vh, vw < 700 ? 9 : 14);
+      card.style.transform = `perspective(1600px) rotateX(${rotate.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+    }));
+
+    // Break: the big sentence fills in as it rises up the screen.
+    const kinetic = $(".kinetic");
+    add(kinetic, (box, vh) => kinetic.style.setProperty("--p", range(vh * 0.85 - box.top, 0, vh * 0.55 + box.height * 0.5).toFixed(3)));
+
+    // Ship: the giant word blurs, fades and shrinks a little as the roles slide up over it.
+    const shipWord = $(".ship-word span");
+    add($("#ship"), (box, vh) => {
+      const p = range(-box.top, vh * 0.05, vh * 0.75);
+      shipWord.style.setProperty("--b", (p * 14).toFixed(2));
+      shipWord.style.setProperty("--o", (1 - p * 0.86).toFixed(3));
+      shipWord.style.setProperty("--s", (1 - p * 0.08).toFixed(4));
+    });
+
+    // Tools: the skill cards drift at slightly different speeds by column. Columns are worked out on resize, not
+    // per frame, from where each card starts.
+    const skillGrid = $(".skill-groups");
+    const skillCards = $$(".skill-group", skillGrid);
+    const DRIFT = [0, 48, 24];
+    let columnOf = [];
+    const measureColumns = () => {
+      const lefts = [...new Set(skillCards.map((card) => card.offsetLeft))].sort((a, b) => a - b);
+      columnOf = skillCards.map((card) => lefts.indexOf(card.offsetLeft));
+    };
+    measureColumns();
+    add(skillGrid, (box, vh) => {
+      const q = clamp((vh - box.top) / (vh + box.height));
+      skillCards.forEach((card, i) => card.style.setProperty("--py", px((0.5 - q) * 2 * (DRIFT[columnOf[i]] || 0))));
+    });
+
+    // Contact: LET'S [lights] SHIP. Lamps come on, the box grows to the full screen, lights out, then the details.
+    // Only as a scene where the details fit on one held screen; phones get the plain stacked layout.
+    const finale = $("#contact");
+    const box = $(".finale-box", finale);
+    const lamps = $$(".finale-gantry .col", finale);
+    const content = $(".finale-content", finale);
+    const fits = matchMedia("(min-width: 700px) and (min-height: 600px)");
+    let lit = -1;
+    const setFinale = () => {
+      finale.classList.toggle("is-scene", fits.matches);
+      if (!fits.matches) lamps.forEach((lamp) => lamp.classList.add("is-on"));
+      lit = -1;
+    };
+    setFinale();
+    fits.addEventListener("change", () => { setFinale(); run(); });
+    add(finale, (rect, vh, vw) => {
+      if (!fits.matches) return;
+      const phase = finalePhase(stickyProgress(rect.top, rect.height, vh));
+      const startW = Math.min(vw * 0.34, 520), startH = vh * 0.34;
+      const inset = growInset(phase.grow, vw, vh, { startW, startH, startRadius: 18 });
+      box.style.setProperty("--ix", px(inset.x));
+      box.style.setProperty("--iy", px(inset.y));
+      box.style.setProperty("--ir", px(inset.radius));
+      finale.style.setProperty("--bw", px(startW / 2));
+      finale.style.setProperty("--w", phase.words.toFixed(3));
+      finale.style.setProperty("--g", phase.grow.toFixed(3));
+      finale.style.setProperty("--f", phase.fade.toFixed(3));
+      finale.style.setProperty("--c", phase.content.toFixed(3));
+      finale.classList.toggle("is-open", phase.content > 0.5);
+      if (phase.lit !== lit) {
+        lit = phase.lit;
+        lamps.forEach((lamp, i) => lamp.classList.toggle("is-on", i < lit));
+      }
+    });
+    // Jumps to #contact (the nav, the terminal) land at the end of the scene, with the details showing.
+    registerScrollTarget("contact", () => (fits.matches ? finale.getBoundingClientRect().top + scrollY + finale.offsetHeight - innerHeight : finale.getBoundingClientRect().top + scrollY - 88));
+    // Tabbing into the details before the scene has played jumps to its end, so focus never lands on hidden links.
+    content.addEventListener("focusin", () => {
+      if (fits.matches && !finale.classList.contains("is-open")) scrollToId("contact", { immediate: true });
+    });
+
+    let queued = false;
+    const schedule = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; run(); });
+    };
+    // Lenis reports every frame of its own smoothing; without it, native scroll events drive the scenes.
+    if (smooth) smooth.on("scroll", run);
+    else addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", () => { measureColumns(); schedule(); });
+    // Opening a role card or a font arriving changes heights under the scenes.
+    new ResizeObserver(schedule).observe(document.body);
+    run();
+  });
+
   // ----- Case files: a card grows into a sheet -----
   feature("sheet", () => {
     const dialog = $("#sheet");
@@ -481,6 +725,8 @@
     const open = (card) => {
       source = card;
       fill(card);
+      // The page behind holds still while a sheet is open (its own panel still scrolls: data-lenis-prevent).
+      smooth?.stop();
       if (!canMorph) return dialog.showModal();
       card.style.viewTransitionName = "sheet";
       const transition = document.startViewTransition(() => {
@@ -509,6 +755,7 @@
       });
     });
     $("#sheet-close").addEventListener("click", close);
+    dialog.addEventListener("close", () => smooth?.start());
     dialog.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
     dialog.addEventListener("click", (event) => { if (event.target === dialog) close(); });
     // Links inside a sheet that point at a section should close it first.
@@ -744,7 +991,12 @@
       bar.addEventListener("pointerleave", () => hot(false));
       bar.addEventListener("focus", () => hot(true));
       bar.addEventListener("blur", () => hot(false));
-      bar.addEventListener("click", () => { setOpen(role.el, true); role.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); });
+      bar.addEventListener("click", () => {
+        setOpen(role.el, true);
+        // Through Lenis when it runs the scroll: a native smooth scroll would fight it.
+        if (smooth) smooth.scrollTo(role.el, { offset: -innerHeight * 0.3, duration: 1.2, easing: expoOut });
+        else role.el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      });
       role.el.addEventListener("pointerenter", () => bar.classList.add("is-hot"));
       role.el.addEventListener("pointerleave", () => bar.classList.remove("is-hot"));
       strip.append(bar);
@@ -855,7 +1107,12 @@
       print: () => COMMANDS.resume(),
       bucket: () => { setTimeout(() => (window.location.href = "/bucket-list/"), 500); return "Opening the bucket list…"; },
       theme: () => { api.toggleTheme?.(); return "Theme switched. It's remembered next visit."; },
-      decode: () => { api.decode ? api.decode() : null; return reduce ? "The rain is off (reduced motion). The secret: MJ · May 2004 · Leo Messi · Max Verstappen." : "Decoding the rain… watch the columns."; },
+      decode: () => {
+        if (reduce) return "The rain is off (reduced motion). The secret: MJ · May 2004 · Leo Messi · Max Verstappen.";
+        api.goTo("reveal");
+        api.decode?.();
+        return "Decoding the rain… watch the columns.";
+      },
       clear: () => "",
       sudo: () => "Nice try. Permission denied.",
     };
