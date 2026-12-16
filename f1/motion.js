@@ -16,13 +16,14 @@ if (g && !REDUCED) {
   let ctx = null;
   let last = "";
   let introDone = false;
-  // request the display font explicitly; fonts.ready alone can resolve before Tektur is even requested
-  const settled = () => new Promise((res) => {   // other faces (Fira Code) can re-enter "loading"; wait until the set is idle, max 2s
+  // request the site's faces explicitly (they come from the shared frame's stylesheet); fonts.ready alone can resolve
+  // before the display face is even requested
+  const settled = () => new Promise((res) => {   // other faces (the mono) can re-enter "loading"; wait until the set is idle, max 2s
     const t0 = performance.now();
     (function poll() { if (document.fonts.status === "loaded" || performance.now() - t0 > 2000) res(); else setTimeout(poll, 50); })();
   });
   const fontsReady = document.fonts
-    ? Promise.all([document.fonts.load("800 40px Tektur"), document.fonts.load("400 40px Tektur"), document.fonts.load("500 14px 'Fira Code'")]).catch(() => {}).then(settled)
+    ? Promise.all([document.fonts.load("900 40px 'Big Shoulders Display'"), document.fonts.load("800 40px 'Big Shoulders Display'"), document.fonts.load("400 16px 'Inter Tight'"), document.fonts.load("500 14px 'JetBrains Mono'")]).catch(() => {}).then(settled)
     : Promise.resolve();
   const pending = [];
 
@@ -93,7 +94,8 @@ if (g && !REDUCED) {
   function lightsIntro() {
     let seen = false;
     try { seen = sessionStorage.getItem("f1h-lights") === "1"; sessionStorage.setItem("f1h-lights", "1"); } catch { /* storage unavailable */ }
-    if (seen) { introDone = true; return; }
+    // arriving through the site's own start lights (shared frame): the lamps just went out, so no second sequence
+    if (seen || document.documentElement.dataset.mjArrived === "1") { introDone = true; return; }
     const ov = document.createElement("div");
     ov.className = "lights-intro";
     ov.setAttribute("aria-hidden", "true");

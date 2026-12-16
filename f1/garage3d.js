@@ -258,7 +258,7 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
       for (const s of car.entry.slots) {
         const [[a, c], [b, d]] = s.m;            // uv per mm: columns = (reading, up)
         g.setTransform(a * W, b * H, -c * W, -d * H, s.uv[0] * W, s.uv[1] * H);
-        g.font = `700 ${s.h_mm}px Tektur, "Arial Narrow", sans-serif`;
+        g.font = `800 ${s.h_mm}px "Big Shoulders Display", "Arial Narrow", sans-serif`;
         g.textAlign = "center"; g.textBaseline = "middle";
         g.fillStyle = s.color;
         g.fillText(String(number), 0, 0);

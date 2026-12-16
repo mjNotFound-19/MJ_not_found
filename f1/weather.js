@@ -2,8 +2,8 @@
 // current conditions + the next hours (Open-Meteo). Plain image and JSON requests only: no third-party
 // scripts, cookies or trackers. getWeather() also classifies the situation (dry / showers nearby / wet) for
 // the strategy notes.
-import * as nowcastMain from "./nowcast.js?v=d37fd55ff6";
-import { origin, coverAhead } from "./nowcast.js?v=d37fd55ff6";
+import * as nowcastMain from "./nowcast.js?v=a1f50ecbde";
+import { origin, coverAhead } from "./nowcast.js?v=a1f50ecbde";
 
 // the heavy nowcast steps (motion search, motion field, hindcast verification) run in a worker; where workers are
 // unavailable they run here as before
@@ -12,7 +12,7 @@ const waiting = new Map();
 function offThread(op, ...args) {
   if (worker === undefined) {
     try {
-      worker = new Worker(new URL("./nowcast-worker.js?v=d37fd55ff6", import.meta.url), { type: "module" });
+      worker = new Worker(new URL("./nowcast-worker.js?v=a1f50ecbde", import.meta.url), { type: "module" });
       worker.onmessage = ({ data: { id, ok, v, e } }) => { const p = waiting.get(id); waiting.delete(id); ok ? p?.res(v) : p?.rej(new Error(e)); };
       worker.onerror = () => { worker = null; waiting.forEach((p, id) => { waiting.delete(id); p.retry(); }); };
     } catch { worker = null; }
