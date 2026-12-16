@@ -323,8 +323,13 @@
   .dume { --c: #3cc4ff; background: #000; color: #fff; border-color: rgba(255, 255, 255, 0.28); --muted: #b9c0c9; --line: rgba(255, 255, 255, 0.2); --line-strong: rgba(255, 255, 255, 0.45); --surface-2: #16181c; --ink: #fff; --bg: #000; }
   .dume h3 { font: 400 clamp(2rem, 4.4vw, 3.4rem)/1 "Silkscreen", var(--mono); letter-spacing: 0; text-transform: none; }
   .dume .proj-tag i { border-radius: 0; }
-  .dume-video { justify-self: center; width: min(100%, 280px); aspect-ratio: 9 / 16; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.22); background: #000; }
+  .dume-video { position: relative; justify-self: center; width: min(100%, 280px); aspect-ratio: 9 / 16; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.22); background: #000; }
   .dume-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Until the clip is playing, a play button in the desk's 1-bit style sits in the middle of the poster (clear of
+     the browser's controls at the bottom); dume-video.js adds it and hides it once frames are moving. */
+  .dume-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #fff; border-radius: 4px; background: #000; color: #fff; box-shadow: 3px 3px 0 #3cc4ff; font: 400 0.78rem/1 "Silkscreen", var(--mono); white-space: nowrap; }
+  .dume-play:hover, .dume-play:focus-visible { background: #3cc4ff; border-color: #3cc4ff; color: #04121b; }
+  .dume-video.is-playing .dume-play { display: none; }
   .dume .btn-desk { align-self: start; border-radius: 4px; border-color: #fff; background: #fff; color: #000; box-shadow: 3px 3px 0 #3cc4ff; }
   .dume .btn-desk:hover { background: #3cc4ff; border-color: #3cc4ff; color: #04121b; }
   .dume details.more summary { border-radius: 4px; }
@@ -644,7 +649,7 @@
     .xp[data-brand] { --b-bg: #fff; --ink: #000; --muted: #333; --line: #ccc; --line-strong: #999; --accent: #000; --ok: #000; box-shadow: none; }
     .xp[data-brand]::before, .xp[data-brand]::after { display: none; }
     .boot-screen, .top, #rain, .term, .term-chips, #term-out, .portrait figcaption, .filter, #toast, dialog, .xp-plus, #strip, .lights, .run-bar button, .pill-btn,
-    .hero-frame, .scroll-cue, .vert, .proj-media, .proj-n, .ship-word, .finale-words, .finale-box, .foot-word, .ki, #build::after, .pill::after { display: none !important; }
+    .hero-frame, .scroll-cue, .vert, .proj-media, .proj-n, .ship-word, .finale-words, .finale-box, .foot-word, .ki, .dume-play, #build::after, .pill::after { display: none !important; }
     .hero-name { transform: none !important; font-size: 3rem; text-align: left; }
     .reveal, .finale, .reveal-sticky, .finale-sticky { height: auto !important; position: static !important; }
     .pill, .finale-content { position: static !important; clip-path: none !important; opacity: 1 !important; transform: none !important; }
