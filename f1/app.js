@@ -1,4 +1,5 @@
 // f1.h · race intelligence. Reads web/data/v3/site.json (written by `python -m flatout export`).
+import { arcPose, easeInOut, ringOffset, shortestStep, turnTime, wrap } from "./showcase.js?v=1bdad8e374";
 
 /* ------------------------------------------------------------------ reference data */
 let TEAM = {   // replaced by official colours from the data bundle
@@ -511,9 +512,9 @@ function heroCarEl(fav) {
   const S = state.data.standings?.drivers || [], ds = S.filter((d) => d.Team === fav.Team).slice(0, 2);
   const drivers = ds.map((d) => ({ code: d.Driver, name: name(d.Driver), number: person(d.Driver).number ?? "" }));
   const el = h("div", { class: "c3 hero-car", "aria-hidden": "true" });
-  const start = () => import("./garage3d.js?v=a1f50ecbde").then((mod) => mod.mount(el, {
+  const start = () => import("./garage3d.js?v=1bdad8e374").then((mod) => mod.mount(el, {
     teams: [{ team: fav.Team, label: SHORT[fav.Team] || fav.Team, color: teamColor(fav.Team), drivers, driver: Math.max(0, drivers.findIndex((d) => d.code === fav.Driver)) }],
-    manifestUrl: "assets/cars/manifest.json?v=a1f50ecbde", start: 0, auto: false, quality: "mobile", view: { az: 0.74, tilt: 0.17, zoom: 0.93, sway: 0.14 } }))
+    manifestUrl: "assets/cars/manifest.json?v=1bdad8e374", start: 0, auto: false, quality: "mobile", view: { az: 0.74, tilt: 0.17, zoom: 0.93, sway: 0.14 } }))
     .then((c) => { if (!el.isConnected) { c.dispose(); return; } state.heroCar = c; el.classList.add("live"); })
     .catch((err) => { el.remove(); console.info("hero car unavailable:", err.message); });
   (window.requestIdleCallback || ((f) => setTimeout(f, 600)))(start);      // after the first paint
@@ -626,7 +627,7 @@ function circuit3dEl(nx, fav) {
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    import("./circuit3d.js?v=a1f50ecbde").then((mod) => mod.mount(el, t, {
+    import("./circuit3d.js?v=1bdad8e374").then((mod) => mod.mount(el, t, {
       accent: teamColor(fav.Team),
       onSpeed: (v, k) => { speedV.textContent = v; speedBar.style.transform = `scaleX(${Math.max(0.04, k)})`; const [r, g, b] = mod.speedColor(k); speedBar.style.background = `rgb(${r * 255 | 0},${g * 255 | 0},${b * 255 | 0})`; },
     })).then((dispose) => { el.classList.add("live"); state.c3dispose = dispose; })
@@ -1175,7 +1176,7 @@ function weatherEl(nx) {
   const el = h("div", { class: "mt" }, panel("Live weather at the circuit", "rain radar: last two hours, now and a one-hour forecast, minute by minute · drag to move, pinch or ctrl + scroll to zoom",
     h("div", { class: "wx" }, map, stats),
     h("p", { class: "sub" }, "Radar: RainViewer · Map: © OpenStreetMap contributors · Conditions and forecast: Open-Meteo · Circuit outline: OpenStreetMap or f1-circuits (MIT). The timeline runs minute by minute: radar scans arrive every 10 minutes, the minutes between them are filled by moving the rain along its tracked motion, and the amber part is a one-hour forecast (block-correlation motion field, semi-Lagrangian advection, blurred as the lead time grows). It cannot predict showers growing or dying. Small showers can sit between radar pixels (about 1 km).")));
-  import("./weather.js?v=a1f50ecbde").then((mod) => {
+  import("./weather.js?v=1bdad8e374").then((mod) => {
     let tz = null, timer = null;
     // live clocks: the circuit's local time and this device's time
     const clock = h("div", { class: "wx-clock" }), tick = () => {
@@ -1300,7 +1301,7 @@ function weatherStrategyEl(nx, fpView) {
   const body = h("div", {}, h("p", { class: "sub" }, "Checking live weather…"));
   const el = panel("Weather and strategy", "live conditions at the circuit · what rain has changed in past races", body);
   if (state.wxStop) { state.wxStop(); state.wxStop = null; }
-  import("./weather.js?v=a1f50ecbde").then((mod) => { state.wxStop = mod.watchWeather(G, (w) => {
+  import("./weather.js?v=1bdad8e374").then((mod) => { state.wxStop = mod.watchWeather(G, (w) => {
     if (!w.ok) { body.replaceChildren(h("p", { class: "sub" }, "Live weather unavailable right now. The plans below assume a dry race.")); return; }
     const ref = c.base_lap * 0.985;         // a good dry race lap here (the model's base lap is the field median)
     const toS = R.to_slicks, toI = R.to_inters;
@@ -1546,22 +1547,44 @@ const CAR_ICON = {
   pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>',
 };
-function garageEl(T) {
-  if (state.car3) { state.car3.dispose(); state.car3 = null; }
+// the garage's teams: each car with its two drivers. Drivers come from the standings (current team, points order),
+// numbers from the project's driver data.
+function garageTeams(T) {
   const S = state.data.standings?.drivers || [];
-  // drivers come from the standings (current team, points order); numbers from the project's driver data
-  const teams = T.map((t) => {
+  return T.map((t) => {
     const ds = S.filter((d) => d.Team === t.Team).slice(0, 2);
     return { team: t.Team, label: SHORT[t.Team] || t.Team, color: teamColor(t.Team), t, ds,
              drivers: ds.map((d) => ({ code: d.Driver, name: name(d.Driver), number: person(d.Driver).number ?? "" })), driver: 0 };
   });
+}
+// what the 3D cars are, said once for both the garage and the Teams showcase
+const carNote = () => (nerd()
+  ? "Community 3D models (CC BY, credited below), split into components for the transition. Four cars carry their author's livery textures; the rest share the FIA 2026 show-car body with liveries painted by this site's pipeline (plain-text sponsor names). Not team CAD."
+  : "A 3D model in each team's colours, built from community models credited below, not the teams' own designs. Watch it come apart and rebuild as the next team's car.");
+const WIP_TIP = "This team has no dedicated 3D model yet: it shares the generic 2026 body, with a livery painted by this site";
+// CC BY attribution for every source model, from the asset manifest (filled once the 3D viewer has loaded it)
+function carCredit() {
+  const el = h("p", { class: "car3-credit" });
+  const show = (list) => {
+    if (!list?.length) return;
+    const items = list.flatMap((c, k) => [k ? (k === list.length - 1 ? " and " : ", ") : "",
+      h("a", { href: c.url, target: "_blank", rel: "noopener" }, `“${c.title}”`), ` by ${c.author}`]);
+    el.replaceChildren("3D models: ", ...items, ", ", h("a", { href: list[0].licence_url, target: "_blank", rel: "noopener" }, "CC BY 4.0"),
+      ". Split into parts and adapted for this site (", h("a", { href: "https://github.com/mjNotFound-19/Flat_Out_F1_V2/blob/main/tools/cars/SOURCES.md", target: "_blank", rel: "noopener" }, "list of changes"),
+      "); not endorsed by the authors. Logos shown are trademarks of their owners.");
+  };
+  return { el, show };
+}
+function garageEl(T) {
+  if (state.car3) { state.car3.dispose(); state.car3 = null; }
+  const teams = garageTeams(T);
   let i = Math.max(0, teams.findIndex((x) => x.team === state.garageTeam));
   // autoplay off until asked for: every new car is a ~3 MB model to parse and upload, a visible freeze mid-scroll
   let ctrl = null, playing = false;
   const idxV = h("span", { "data-scramble": "" }), nameV = h("h2", { id: "car3-title" }), dl = h("dl", { class: "c3-tr" }), drv = h("div", { class: "car3-drivers", role: "group", "aria-label": "Car shown" });
   const logoBox = h("div", { class: "c3-fallback car3-logo" });
   const status = h("span", { class: "car3-status", role: "status" });
-  const wip = h("span", { class: "chip warn car3-wip", hidden: true, "data-tip": "This team has no dedicated 3D model yet: it shares the generic 2026 body, with a livery painted by this site" }, "Model in progress");
+  const wip = h("span", { class: "chip warn car3-wip", hidden: true, "data-tip": WIP_TIP }, "Model in progress");
   const playBtn = h("button", { type: "button", class: "car3-btn", onclick: () => { playing = !playing; ctrl?.setAuto(playing); syncPlay(); } });
   const syncPlay = () => { playBtn.innerHTML = playing ? CAR_ICON.pause : CAR_ICON.play; playBtn.setAttribute("aria-label", playing ? "Pause the car rotation" : "Cycle through the cars"); };
   syncPlay();
@@ -1575,9 +1598,7 @@ function garageEl(T) {
     h("div", { class: "c3-hud" },
       h("div", { class: "c3-tl" }, idxV, nameV, wip),
       dl,
-      h("div", { class: "c3-bl" }, drv, h("p", {}, nerd()
-        ? "Community 3D models (CC BY, credited below), split into components for the transition. Four cars carry their author's livery textures; the rest share the FIA 2026 show-car body with liveries painted by this site's pipeline (plain-text sponsor names). Not team CAD."
-        : "A 3D model in each team's colours, built from community models credited below, not the teams' own designs. Watch it come apart and rebuild as the next team's car.")),
+      h("div", { class: "c3-bl" }, drv, h("p", {}, carNote())),
       h("div", { class: "c3-br car3-ctl" },
         status,
         h("div", { class: "car3-btns" },
@@ -1613,26 +1634,173 @@ function garageEl(T) {
     if (!e.isIntersecting) return;
     io.disconnect();
     el.classList.add("loading");
-    import("./garage3d.js?v=a1f50ecbde").then((mod) => mod.mount(el, {
+    import("./garage3d.js?v=1bdad8e374").then((mod) => mod.mount(el, {
       teams: teams.map((x) => ({ team: x.team, label: x.label, color: x.color, drivers: x.drivers, driver: x.driver })),
-      manifestUrl: "assets/cars/manifest.json?v=a1f50ecbde", start: i, auto: playing, onChange: update,
+      manifestUrl: "assets/cars/manifest.json?v=1bdad8e374", start: i, auto: playing, onChange: update,
       onState: (st) => { el.classList.toggle("loading", !!st.loading); status.textContent = st.error ? "Could not load that car" : st.loading ? "Loading car…" : ""; if (st.error) setTimeout(() => { if (status.textContent.startsWith("Could")) status.textContent = ""; }, 4000); },
     }))
-      .then((c) => { ctrl = c; state.car3 = c; el.classList.remove("loading"); el.classList.add("live"); update(c.index); if (want != null && want !== c.index) c.go(want); showCredits(c.credits); })   // a car picked while loading is kept
+      .then((c) => { ctrl = c; state.car3 = c; el.classList.remove("loading"); el.classList.add("live"); update(c.index); if (want != null && want !== c.index) c.go(want); credit.show(c.credits); })   // a car picked while loading is kept
       .catch((err) => { el.classList.remove("loading"); el.classList.add("flat"); console.info("3D car unavailable, showing the team badge:", err.message); });
   }, { rootMargin: "300px 0px" });
   io.observe(el);
-  // CC BY attribution for every source model, from the asset manifest (filled once the garage loads)
-  const credit = h("p", { class: "car3-credit" });
-  const showCredits = (list) => {
-    if (!list?.length) return;
-    const items = list.flatMap((c, k) => [k ? (k === list.length - 1 ? " and " : ", ") : "",
-      h("a", { href: c.url, target: "_blank", rel: "noopener" }, `“${c.title}”`), ` by ${c.author}`]);
-    credit.replaceChildren("3D models: ", ...items, ", ", h("a", { href: list[0].licence_url, target: "_blank", rel: "noopener" }, "CC BY 4.0"),
-      ". Split into parts and adapted for this site (", h("a", { href: "https://github.com/mjNotFound-19/Flat_Out_F1_V2/blob/main/tools/cars/SOURCES.md", target: "_blank", rel: "noopener" }, "list of changes"),
-      "); not endorsed by the authors. Logos shown are trademarks of their owners.");
-  };
-  return h("div", { class: "car3-wrap" }, el, strip, credit);
+  const credit = carCredit();
+  return h("div", { class: "car3-wrap" }, el, strip, credit.el);
+}
+
+/* showcase (Teams tab): the cars on a curved arc, the chosen team's car live in 3D in the middle on a pedestal in its
+   colour, and a rail of team badges to pick from. Only the chosen car is a 3D model (2-10 MB each); the others are
+   pictures of the same models (assets/cars/stills, made by scripts/make-car-stills.mjs). The arrows, the badges, the
+   arrow keys or a click on a car turn the arc; the 3D car follows once the picking stops. */
+function showcaseEl(T) {
+  if (state.car3) { state.car3.dispose(); state.car3 = null; }
+  const teams = garageTeams(T), n = teams.length, still = reduced();
+  let cur = Math.max(0, teams.findIndex((x) => x.team === state.garageTeam));      // the chosen team
+  // the arc's ring position: it eases from `from` to `aim`, and neither wraps, so a turn always goes the short way
+  let pos = cur, from = cur, aim = cur, t0 = 0, dur = 1, raf = 0;
+  let ctrl = null, shown = null, settle = 0, W = 0, H = 0, said = false;           // shown: the team the 3D car shows
+  let cars3d = {};                                                                  // manifest entries, by team
+  const live = h("div", { class: "sc-live" });                                      // the 3D viewer draws in here
+  const pics = teams.map((x, i) => h("img", { class: "sc-car", alt: "", draggable: "false", decoding: "async", onclick: () => pick(i) }));
+  const badges = teams.map((x, i) => h("button", {
+    type: "button", class: "sc-badge", style: `--team:${x.color}`, "aria-label": x.team, "aria-pressed": "false", tabindex: "-1", onclick: () => pick(i),
+  }, teamLogo(x.team, 20) || h("b", {}, x.label.slice(0, 3))));
+  const idxV = h("span", { class: "sc-idx" }), nameV = h("h2", { class: "sc-name", id: "sc-title" });
+  const wip = h("span", { class: "chip warn sc-wip", hidden: true, "data-tip": WIP_TIP }, "Model in progress");
+  const status = h("span", { class: "sc-status", role: "status" });
+  const drv = h("div", { class: "sc-drivers", role: "group", "aria-label": "Car shown" }), dl = h("dl", { class: "sc-stats" });
+  const say = h("p", { class: "sr-only", "aria-live": "polite" });
+  const fallback = h("div", { class: "sc-fallback", "aria-hidden": "true" });
+  const stage = h("div", { class: "sc-stage" },
+    h("div", { class: "sc-ring", "aria-hidden": "true" }),
+    h("div", { class: "sc-arc", "aria-hidden": "true" }, pics), fallback, live,
+    h("div", { class: "sc-rail", role: "toolbar", "aria-label": "Choose a team", "aria-orientation": "vertical", onkeydown: railKeys }, badges),
+    h("div", { class: "sc-top" }, idxV, wip, status),
+    // the arrows sit either side of the team name, clear of the car whichever way it faces
+    h("div", { class: "sc-info" },
+      h("div", { class: "sc-title" },
+        h("button", { type: "button", class: "sc-nav prev", "aria-label": "Previous team", html: CAR_ICON.prev, onclick: () => pick(cur - 1) }),
+        nameV,
+        h("button", { type: "button", class: "sc-nav next", "aria-label": "Next team", html: CAR_ICON.next, onclick: () => pick(cur + 1) })),
+      drv, dl),
+    h("span", { class: "sc-hint" }, "Drag the car to turn it"),
+    say);
+  const credit = carCredit();
+  const el = h("section", { class: "sc", "aria-labelledby": "sc-title" }, stage, h("p", { class: "sc-note" }, carNote()), credit.el);
+
+  // where every picture sits for the current ring position: transform and opacity only, no layout work
+  function layout() {
+    const opts = W < 700 ? { spread: 0.6, focus: 1.25 } : { spread: 0.5, focus: 1.6 };
+    const on = el.classList.contains("live");
+    pics.forEach((img, i) => {
+      const d = ringOffset(i, pos, n), p = arcPose(d, opts);
+      // once the 3D car is up, it is the car in the middle: that picture fades out as it arrives there
+      const o = on ? p.opacity * Math.min(1, Math.abs(d) / 0.6) : p.opacity;
+      img.style.transform = `translate(-50%, -50%) translate(${(p.x * W).toFixed(1)}px, ${(p.y * H).toFixed(1)}px) rotate(${p.tilt.toFixed(2)}deg) scale(${p.scale.toFixed(3)})`;
+      img.style.opacity = o.toFixed(3);
+      img.style.zIndex = String(p.z);
+      img.style.pointerEvents = o > 0.05 && Math.abs(d) > 0.5 ? "auto" : "none";
+    });
+  }
+  function tick(now) {
+    raf = 0;
+    if (!el.isConnected) return;
+    const u = Math.min(1, (now - t0) / dur);
+    pos = from + (aim - from) * easeInOut(u);
+    layout();
+    if (u < 1) raf = requestAnimationFrame(tick);
+  }
+  // pick team j: the arc turns to it the short way round (at once with reduced motion), and the labels follow at once
+  function pick(j, focus = false) {
+    j = wrap(j, n);
+    if (j !== cur) {
+      aim += shortestStep(cur, j, n); cur = j;
+      if (still) { pos = from = aim; layout(); }
+      else { from = pos; t0 = performance.now(); dur = turnTime(aim - from) * 1000; if (!raf) raf = requestAnimationFrame(tick); }
+      update(); queue();
+    }
+    if (focus) badges[j].focus();
+  }
+  // the 3D car follows once the picking stops, so the teams flicked past are never downloaded
+  function queue() {
+    clearTimeout(settle);
+    el.classList.toggle("swap", shown != null && shown !== cur);
+    settle = setTimeout(() => { if (el.isConnected && ctrl && ctrl.index !== cur) ctrl.go(cur); }, still ? 0 : 380);
+  }
+  function update() {
+    const x = teams[cur], t = x.t, c = cars3d[x.team];
+    state.garageTeam = x.team;
+    el.style.setProperty("--sc-team", x.color);
+    idxV.textContent = `${String(cur + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+    nameV.textContent = x.team;
+    wip.hidden = c?.source !== "fia_repaint";      // cars without their own model yet
+    dl.replaceChildren(...[["Rating", fx(t.overall, 0)], ["Wins", t.wins], ["Podiums", t.podiums], ["Finish rate", pct(t.reliability)]]
+      .map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, String(v)))));
+    drivers();
+    badges.forEach((b, k) => { b.setAttribute("aria-pressed", String(k === cur)); b.tabIndex = k === cur ? 0 : -1; });
+    fallback.replaceChildren(teamLogo(x.team, 96) || h("b", {}, x.label));
+    if (said) say.textContent = `${x.team}, ${cur + 1} of ${n}`;
+    said = true;                                   // announced from the first pick on, not when the page draws
+  }
+  function drivers() {
+    const x = teams[cur], fixed = cars3d[x.team]?.fixed_number;
+    // a team with one source model uses it for both drivers (its livery carries one number)
+    drv.replaceChildren(...x.drivers.map((d, k) => h("button", {
+      type: "button", class: "sc-drv", "aria-pressed": String(k === x.driver),
+      title: fixed && String(d.number) !== String(fixed) ? `${d.name}'s car: this team has one model, which carries #${fixed}` : `Show ${d.name}'s car (#${d.number})`,
+      onclick: () => { x.driver = k; ctrl?.setDriver(cur, d.number); drivers(); },
+    }, avatar(d.code, 26, x.team), h("b", {}, `#${d.number}`), " ", firstAndRest(d.name))));
+  }
+  // a driver's first name in its own span, which phones hide (two chips then fit on one line)
+  function firstAndRest(full) {
+    const k = full.indexOf(" ");
+    return k < 0 ? full : [h("span", { class: "sc-first" }, full.slice(0, k + 1)), full.slice(k + 1)];
+  }
+  // the badge rail is one tab stop: the arrow keys move along it (and round from the last team to the first)
+  function railKeys(e) {
+    const k = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
+    if (k) { e.preventDefault(); pick(cur + k, true); }
+    else if (e.key === "Home" || e.key === "End") { e.preventDefault(); pick(e.key === "Home" ? 0 : n - 1, true); }
+  }
+  function onState(st) {
+    if (st.loading) { el.classList.add("busy"); status.textContent = "Loading car…"; return; }
+    el.classList.remove("busy");
+    if (st.error) {
+      // the viewer keeps the last car it had: show the chosen team's picture in the middle instead
+      el.classList.remove("live"); layout();
+      status.textContent = "Couldn't load that car";
+      setTimeout(() => { if (status.textContent.startsWith("Couldn't")) status.textContent = ""; }, 4000);
+      return;
+    }
+    shown = st.index; status.textContent = "";
+    el.classList.add("live"); el.classList.toggle("swap", shown !== cur);
+    layout();
+  }
+
+  // pictures and per-team facts come from the car manifest (the same file the 3D viewer reads, so it is cached)
+  fetch("assets/cars/manifest.json?v=1bdad8e374").then((r) => (r.ok ? r.json() : Promise.reject(new Error(`manifest: HTTP ${r.status}`)))).then((m) => {
+    if (!el.isConnected) return;
+    cars3d = m.cars || {};
+    teams.forEach((x, i) => { const c = cars3d[x.team]; if (c) pics[i].src = `assets/cars/stills/${c.slug}.webp`; });
+    said = false; update();
+  }).catch((err) => { el.classList.add("nopics"); console.info("car pictures unavailable:", err.message); });
+  // the stage's size, kept for layout() (read here, never during a turn); let go once the section is replaced
+  const ro = new ResizeObserver(() => { if (!el.isConnected) { ro.disconnect(); return; } W = stage.clientWidth; H = stage.clientHeight; layout(); });
+  ro.observe(stage);
+  update();
+  // the 3D viewer loads once the showcase is near the screen
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    el.classList.add("busy");
+    import("./garage3d.js?v=1bdad8e374").then((mod) => mod.mount(live, {
+      teams: teams.map((x) => ({ team: x.team, label: x.label, color: x.color, drivers: x.drivers, driver: x.driver })),
+      manifestUrl: "assets/cars/manifest.json?v=1bdad8e374", start: cur, auto: false, transparent: true, pedestal: true, onState,
+    }))
+      .then((c) => { if (!el.isConnected) { c.dispose(); return; } ctrl = c; state.car3 = c; credit.show(c.credits); queue(); })
+      .catch((err) => { el.classList.remove("busy", "live"); el.classList.add("flat"); layout(); console.info("3D car unavailable, showing the pictures:", err.message); });
+  }, { rootMargin: "300px 0px" });
+  io.observe(el);
+  return el;
 }
 
 function renderTeams(root) {
@@ -1641,7 +1809,7 @@ function renderTeams(root) {
   const drivers = (team) => (state.data.standings.drivers || []).filter((d) => d.Team === team).slice(0, 2);
   put(root, sectionHead(["Rating ", em("the cars")], "Each car's pace with the drivers taken out, plus reliability, conversion of pace into results, pit work and in-season development. 50 is an average team."));
   // the 3D garage is a work in progress: published builds switch it off (web/scripts/publish-portfolio.sh)
-  if (garageOn()) put(root, garageEl(T));
+  if (garageOn()) put(root, showcaseEl(T));
   const cards = stagger(h("div", { class: "stack" }, T.map((t, i) => h("div", { class: "teamcard", style: `--team:${teamColor(t.Team)}` },
     h("div", { class: "rank" }, i + 1),
     h("div", {}, h("div", { class: "tname" }, teamLogo(t.Team, 26), t.Team), h("div", { class: "tdrivers" }, drivers(t.Team).map((d) => h("button", { type: "button", class: "chipbtn", onclick: () => openDriver(d.Driver) }, avatar(d.Driver, 26, t.Team), d.Driver)),
@@ -2096,7 +2264,7 @@ function circuit3dLayout(nx, fav) {
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    import("./circuit3d.js?v=a1f50ecbde").then((mod) => mod.mount(el, t, { accent: teamColor(fav.Team) }))
+    import("./circuit3d.js?v=1bdad8e374").then((mod) => mod.mount(el, t, { accent: teamColor(fav.Team) }))
       .then((dispose) => { el.classList.add("live"); state.c3dispose = dispose; })
       .catch((err) => { el.classList.add("flat"); console.info("3D circuit unavailable, showing the flat map:", err.message); });
   }, { rootMargin: "400px 0px" });

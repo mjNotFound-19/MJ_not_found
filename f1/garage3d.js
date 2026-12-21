@@ -86,7 +86,9 @@ function radialTexture(stops, size = 256) {
 // ---------------------------------------------------------------------------------- mount
 // view: optional fixed camera { az, tilt, zoom, sway } - the car holds that angle and sways gently by `sway` radians
 // instead of turning all the way round (used by the hero).
-export async function mount(host, { manifestUrl, teams, start = 0, auto = true, quality, onChange, onState, debug = false, view = null } = {}) {
+// transparent: no AO pass even on desktop, so the canvas stays see-through and the page's own backdrop shows behind
+// the car (the Teams showcase). pedestal: the car stands on a lit disc in its team's colour, framed with the car.
+export async function mount(host, { manifestUrl, teams, start = 0, auto = true, quality, onChange, onState, debug = false, view = null, transparent = false, pedestal = false } = {}) {
   const probe = document.createElement("canvas");
   if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) throw new Error("no webgl");
   const manifest = await (await fetch(manifestUrl)).json();
@@ -114,7 +116,7 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
   // screen-space ambient occlusion (desktop): contact darkening in undercuts, wheel wells and panel joints,
   // computed per frame so it stays correct while parts separate
   let composer = null, gtao = null;
-  if (!small && !film) {
+  if (!small && !film && !transparent) {
     const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
@@ -130,6 +132,7 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
   const bgCanvas = document.createElement("canvas"); bgCanvas.width = 512; bgCanvas.height = 288;
   const bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.colorSpace = THREE.SRGBColorSpace;
   function paintBackdrop(hex) {
+    tintPedestal(hex);
     if (!composer) return;
     const g2 = bgCanvas.getContext("2d"), W = bgCanvas.width, H = bgCanvas.height;
     const tint = new THREE.Color(hex || "#1a2030").lerp(new THREE.Color("#141924"), 0.78);
@@ -158,6 +161,25 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, toneMapped: false }));
   glow.rotation.x = -Math.PI / 2; glow.position.y = 0.001; scene.add(glow);
   if (view) glow.visible = false;      // fixed, low view over a page background: a lit floor would end in a hard edge at the canvas
+  // the pedestal: a disc lit in the team's colour with a brighter rim, in place of the plain floor glow. It is a little
+  // longer than the car, and its rim joins the framing (carPoints), so the camera never cuts it off.
+  const PED_R = 2.2;
+  let disc = null, rim = null;
+  if (pedestal) {
+    glow.visible = false;
+    const discTex = radialTexture([[0, "rgba(255,255,255,0.5)"], [0.62, "rgba(255,255,255,0.3)"], [0.95, "rgba(255,255,255,0.2)"], [1, "rgba(255,255,255,0)"]]);
+    disc = new THREE.Mesh(new THREE.CircleGeometry(PED_R, 96), new THREE.MeshBasicMaterial({ map: discTex, transparent: true, depthWrite: false, toneMapped: false }));
+    rim = new THREE.Mesh(new THREE.RingGeometry(PED_R - 0.05, PED_R, 160), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }));
+    disc.rotation.x = rim.rotation.x = -Math.PI / 2;
+    disc.position.y = 0.0015; rim.position.y = 0.0025;
+    scene.add(disc, rim);
+  }
+  function tintPedestal(hex) {
+    if (!disc) return;
+    const c = new THREE.Color(hex || "#ffffff");
+    disc.material.color.copy(c);
+    rim.material.color.copy(c).lerp(new THREE.Color(0xffffff), 0.35).multiplyScalar(1.6);
+  }
 
   // guide lines (rest anchor -> displaced part), one buffer for every part of the visible car(s)
   const GUIDE_MAX = 256;
@@ -242,7 +264,8 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
       car.bbox.set(id, lb);
       car.anchors.set(id, lb.getCenter(new THREE.Vector3()).applyMatrix4(n.matrixWorld));
     }
-    paintNumbers(car, teams[i].drivers?.[teams[i].driver || 0]?.number);
+    // the number picked with setDriver, else the team's chosen driver's (a car reloaded after leaving the cache keeps it)
+    paintNumbers(car, teams[i].number ?? teams[i].drivers?.[teams[i].driver || 0]?.number);
     return car;
   }
 
@@ -353,6 +376,7 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
       const n = car.nodes.get(id);
       for (const x of [lb.min.x, lb.max.x]) for (const y of [lb.min.y, lb.max.y]) for (const z of [lb.min.z, lb.max.z]) out.push(x, y, z), applyLast(out, n.matrixWorld);
     }
+    if (pedestal) for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2; out.push(Math.cos(a) * PED_R, 0, Math.sin(a) * PED_R); }   // the pedestal's rim
     return out;
   }
   const _v = new THREE.Vector3();
@@ -588,15 +612,19 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
     });
   }
 
+  // where the viewer is heading: the car asked for, else the one a transition is bringing in, else the one shown. Until
+  // a transition's midpoint the shown car is still the outgoing one, so a pick made then must not be read as done.
+  const heading = () => pending ?? (trans ? trans.idx : curIdx);
+
   await begin(curIdx);
   kick(800);
   const api = {
     dispose, go,
-    next: () => go((pending ?? curIdx) + 1),
-    prev: () => go((pending ?? curIdx) - 1),
+    next: () => go(heading() + 1),
+    prev: () => go(heading() - 1),
     setAuto: (on) => { autoOn = on && !REDUCED; holdT = 0; if (autoOn) prefetch(); },
-    setDriver: (i, number) => { teams[i].driver = number; if (i === curIdx && cur) { paintNumbers(cur, number); kick(); } },
-    get index() { return pending ?? curIdx; },
+    setDriver: (i, number) => { teams[i].number = number; if (i === curIdx && cur) { paintNumbers(cur, number); kick(); } },
+    get index() { return heading(); },
     credits: manifest.credits || [],
     fixedNumber: (i) => manifest.cars[teams[i]?.team]?.fixed_number ?? null,   // livery baked into a source model
     source: (i) => manifest.cars[teams[i]?.team]?.source ?? null,                // which model the car is built from
