@@ -1,5 +1,5 @@
 // f1.h · race intelligence. Reads web/data/v3/site.json (written by `python -m flatout export`).
-import { arcPose, easeInOut, ringOffset, shortestStep, turnTime, wrap } from "./showcase.js?v=1bdad8e374";
+import { arcPose, easeInOut, ringOffset, shortestStep, turnTime, wrap } from "./showcase.js?v=e7fe0a39c6";
 
 /* ------------------------------------------------------------------ reference data */
 let TEAM = {   // replaced by official colours from the data bundle
@@ -512,9 +512,9 @@ function heroCarEl(fav) {
   const S = state.data.standings?.drivers || [], ds = S.filter((d) => d.Team === fav.Team).slice(0, 2);
   const drivers = ds.map((d) => ({ code: d.Driver, name: name(d.Driver), number: person(d.Driver).number ?? "" }));
   const el = h("div", { class: "c3 hero-car", "aria-hidden": "true" });
-  const start = () => import("./garage3d.js?v=1bdad8e374").then((mod) => mod.mount(el, {
+  const start = () => import("./garage3d.js?v=e7fe0a39c6").then((mod) => mod.mount(el, {
     teams: [{ team: fav.Team, label: SHORT[fav.Team] || fav.Team, color: teamColor(fav.Team), drivers, driver: Math.max(0, drivers.findIndex((d) => d.code === fav.Driver)) }],
-    manifestUrl: "assets/cars/manifest.json?v=1bdad8e374", start: 0, auto: false, quality: "mobile", view: { az: 0.74, tilt: 0.17, zoom: 0.93, sway: 0.14 } }))
+    manifestUrl: "assets/cars/manifest.json?v=e7fe0a39c6", start: 0, auto: false, quality: "mobile", view: { az: 0.74, tilt: 0.17, zoom: 0.93, sway: 0.14 } }))
     .then((c) => { if (!el.isConnected) { c.dispose(); return; } state.heroCar = c; el.classList.add("live"); })
     .catch((err) => { el.remove(); console.info("hero car unavailable:", err.message); });
   (window.requestIdleCallback || ((f) => setTimeout(f, 600)))(start);      // after the first paint
@@ -627,7 +627,7 @@ function circuit3dEl(nx, fav) {
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    import("./circuit3d.js?v=1bdad8e374").then((mod) => mod.mount(el, t, {
+    import("./circuit3d.js?v=e7fe0a39c6").then((mod) => mod.mount(el, t, {
       accent: teamColor(fav.Team),
       onSpeed: (v, k) => { speedV.textContent = v; speedBar.style.transform = `scaleX(${Math.max(0.04, k)})`; const [r, g, b] = mod.speedColor(k); speedBar.style.background = `rgb(${r * 255 | 0},${g * 255 | 0},${b * 255 | 0})`; },
     })).then((dispose) => { el.classList.add("live"); state.c3dispose = dispose; })
@@ -1176,7 +1176,7 @@ function weatherEl(nx) {
   const el = h("div", { class: "mt" }, panel("Live weather at the circuit", "rain radar: last two hours, now and a one-hour forecast, minute by minute · drag to move, pinch or ctrl + scroll to zoom",
     h("div", { class: "wx" }, map, stats),
     h("p", { class: "sub" }, "Radar: RainViewer · Map: © OpenStreetMap contributors · Conditions and forecast: Open-Meteo · Circuit outline: OpenStreetMap or f1-circuits (MIT). The timeline runs minute by minute: radar scans arrive every 10 minutes, the minutes between them are filled by moving the rain along its tracked motion, and the amber part is a one-hour forecast (block-correlation motion field, semi-Lagrangian advection, blurred as the lead time grows). It cannot predict showers growing or dying. Small showers can sit between radar pixels (about 1 km).")));
-  import("./weather.js?v=1bdad8e374").then((mod) => {
+  import("./weather.js?v=e7fe0a39c6").then((mod) => {
     let tz = null, timer = null;
     // live clocks: the circuit's local time and this device's time
     const clock = h("div", { class: "wx-clock" }), tick = () => {
@@ -1301,7 +1301,7 @@ function weatherStrategyEl(nx, fpView) {
   const body = h("div", {}, h("p", { class: "sub" }, "Checking live weather…"));
   const el = panel("Weather and strategy", "live conditions at the circuit · what rain has changed in past races", body);
   if (state.wxStop) { state.wxStop(); state.wxStop = null; }
-  import("./weather.js?v=1bdad8e374").then((mod) => { state.wxStop = mod.watchWeather(G, (w) => {
+  import("./weather.js?v=e7fe0a39c6").then((mod) => { state.wxStop = mod.watchWeather(G, (w) => {
     if (!w.ok) { body.replaceChildren(h("p", { class: "sub" }, "Live weather unavailable right now. The plans below assume a dry race.")); return; }
     const ref = c.base_lap * 0.985;         // a good dry race lap here (the model's base lap is the field median)
     const toS = R.to_slicks, toI = R.to_inters;
@@ -1575,6 +1575,8 @@ function carCredit() {
   };
   return { el, show };
 }
+// a driver picked while the 3D viewer was still loading: their number goes on the car now
+const syncDrivers = (viewer, teams) => teams.forEach((x, i) => { if (x.driver) viewer.setDriver(i, x.drivers[x.driver].number); });
 function garageEl(T) {
   if (state.car3) { state.car3.dispose(); state.car3 = null; }
   const teams = garageTeams(T);
@@ -1634,12 +1636,12 @@ function garageEl(T) {
     if (!e.isIntersecting) return;
     io.disconnect();
     el.classList.add("loading");
-    import("./garage3d.js?v=1bdad8e374").then((mod) => mod.mount(el, {
+    import("./garage3d.js?v=e7fe0a39c6").then((mod) => mod.mount(el, {
       teams: teams.map((x) => ({ team: x.team, label: x.label, color: x.color, drivers: x.drivers, driver: x.driver })),
-      manifestUrl: "assets/cars/manifest.json?v=1bdad8e374", start: i, auto: playing, onChange: update,
+      manifestUrl: "assets/cars/manifest.json?v=e7fe0a39c6", start: i, auto: playing, onChange: update,
       onState: (st) => { el.classList.toggle("loading", !!st.loading); status.textContent = st.error ? "Could not load that car" : st.loading ? "Loading car…" : ""; if (st.error) setTimeout(() => { if (status.textContent.startsWith("Could")) status.textContent = ""; }, 4000); },
     }))
-      .then((c) => { ctrl = c; state.car3 = c; el.classList.remove("loading"); el.classList.add("live"); update(c.index); if (want != null && want !== c.index) c.go(want); credit.show(c.credits); })   // a car picked while loading is kept
+      .then((c) => { ctrl = c; state.car3 = c; syncDrivers(c, teams); el.classList.remove("loading"); el.classList.add("live"); update(c.index); if (want != null && want !== c.index) c.go(want); credit.show(c.credits); })   // a car picked while loading is kept
       .catch((err) => { el.classList.remove("loading"); el.classList.add("flat"); console.info("3D car unavailable, showing the team badge:", err.message); });
   }, { rootMargin: "300px 0px" });
   io.observe(el);
@@ -1777,7 +1779,7 @@ function showcaseEl(T) {
   }
 
   // pictures and per-team facts come from the car manifest (the same file the 3D viewer reads, so it is cached)
-  fetch("assets/cars/manifest.json?v=1bdad8e374").then((r) => (r.ok ? r.json() : Promise.reject(new Error(`manifest: HTTP ${r.status}`)))).then((m) => {
+  fetch("assets/cars/manifest.json?v=e7fe0a39c6").then((r) => (r.ok ? r.json() : Promise.reject(new Error(`manifest: HTTP ${r.status}`)))).then((m) => {
     if (!el.isConnected) return;
     cars3d = m.cars || {};
     teams.forEach((x, i) => { const c = cars3d[x.team]; if (c) pics[i].src = `assets/cars/stills/${c.slug}.webp`; });
@@ -1792,11 +1794,11 @@ function showcaseEl(T) {
     if (!e.isIntersecting) return;
     io.disconnect();
     el.classList.add("busy");
-    import("./garage3d.js?v=1bdad8e374").then((mod) => mod.mount(live, {
+    import("./garage3d.js?v=e7fe0a39c6").then((mod) => mod.mount(live, {
       teams: teams.map((x) => ({ team: x.team, label: x.label, color: x.color, drivers: x.drivers, driver: x.driver })),
-      manifestUrl: "assets/cars/manifest.json?v=1bdad8e374", start: cur, auto: false, transparent: true, pedestal: true, onState,
+      manifestUrl: "assets/cars/manifest.json?v=e7fe0a39c6", start: cur, auto: false, transparent: true, pedestal: true, onState,
     }))
-      .then((c) => { if (!el.isConnected) { c.dispose(); return; } ctrl = c; state.car3 = c; credit.show(c.credits); queue(); })
+      .then((c) => { if (!el.isConnected) { c.dispose(); return; } ctrl = c; state.car3 = c; syncDrivers(c, teams); credit.show(c.credits); queue(); })
       .catch((err) => { el.classList.remove("busy", "live"); el.classList.add("flat"); layout(); console.info("3D car unavailable, showing the pictures:", err.message); });
   }, { rootMargin: "300px 0px" });
   io.observe(el);
@@ -2264,7 +2266,7 @@ function circuit3dLayout(nx, fav) {
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    import("./circuit3d.js?v=1bdad8e374").then((mod) => mod.mount(el, t, { accent: teamColor(fav.Team) }))
+    import("./circuit3d.js?v=e7fe0a39c6").then((mod) => mod.mount(el, t, { accent: teamColor(fav.Team) }))
       .then((dispose) => { el.classList.add("live"); state.c3dispose = dispose; })
       .catch((err) => { el.classList.add("flat"); console.info("3D circuit unavailable, showing the flat map:", err.message); });
   }, { rootMargin: "400px 0px" });

@@ -202,7 +202,7 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
     const entry = teamEntry(i);
     const slug = entry.slug;
     if (cache.has(slug)) { lru.splice(lru.indexOf(slug), 1); lru.push(slug); return cache.get(slug); }
-    const p = loader.loadAsync(base + entry.files[variant].url).then((g) => prepare(g, entry, i)).then(warm);
+    const p = Promise.all([loader.loadAsync(base + entry.files[variant].url), numberFont]).then(([g]) => prepare(g, entry, i)).then(warm);
     cache.set(slug, p); lru.push(slug);
     p.catch(() => { cache.delete(slug); lru.splice(lru.indexOf(slug), 1); });
     while (lru.length > CACHE) {
@@ -243,9 +243,7 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
         mats.forEach((m) => { patchDissolve(m, U); if (m.map) m.map.anisotropy = renderer.capabilities.getMaxAnisotropy(); });
       }
     });
-    let livery = null;
-    root.traverse((o) => { if (o.isMesh && o.material?.name === "livery") livery = o.material; });
-    const car = { slug: entry.slug, entry, root, nodes, rest, U, livery, liveryImg: livery?.map?.image, anchors: new Map(), bbox: new Map() };
+    const car = { slug: entry.slug, entry, root, nodes, rest, U, anchors: new Map(), bbox: new Map() };
     // rest anchors (car space) and component boxes in component-local space, measured from the decoded
     // meshes (the optimiser may fold dequantisation transforms into nodes, so stored extents can't be trusted)
     root.updateMatrixWorld(true);
@@ -264,36 +262,84 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
       car.bbox.set(id, lb);
       car.anchors.set(id, lb.getCenter(new THREE.Vector3()).applyMatrix4(n.matrixWorld));
     }
-    // the number picked with setDriver, else the team's chosen driver's (a car reloaded after leaving the cache keeps it)
-    paintNumbers(car, teams[i].number ?? teams[i].drivers?.[teams[i].driver || 0]?.number);
+    fitPlates(car);
+    paintNumbers(car, numberOf(i));
     return car;
   }
 
-  function paintNumbers(car, number) {
-    if (!car.livery || !car.liveryImg) return;
-    const img = car.liveryImg, W = img.width, H = img.height;
-    let cv = car.canvas;
-    if (!cv) { cv = car.canvas = document.createElement("canvas"); cv.width = W; cv.height = H; }
-    const g = cv.getContext("2d");
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.drawImage(img, 0, 0);
-    if (number != null && number !== "") {
-      for (const s of car.entry.slots) {
-        const [[a, c], [b, d]] = s.m;            // uv per mm: columns = (reading, up)
-        g.setTransform(a * W, b * H, -c * W, -d * H, s.uv[0] * W, s.uv[1] * H);
-        g.font = `800 ${s.h_mm}px "Big Shoulders Display", "Arial Narrow", sans-serif`;
-        g.textAlign = "center"; g.textBaseline = "middle";
-        g.fillStyle = s.color;
-        g.fillText(String(number), 0, 0);
+  // Driver numbers. Each number spot in the manifest (a point on the bodywork, the reading and up directions, the
+  // digits' height and colour) gets a see-through plate cut from the car's own surface there. It follows the curves,
+  // whatever the seams in the paint map, and rides on its part when the car comes apart. A new number redraws one
+  // small canvas.
+  const PLATE = 1.5;                    // a plate's side against the digits' height: room for two digits
+  const NUMBER_FONT = '"Big Shoulders Display", "Arial Narrow", sans-serif';
+  // the site's number font, waited for alongside the first model, and never for long: a fallback is still readable
+  const numberFont = Promise.race([document.fonts?.load(`800 100px ${NUMBER_FONT}`), new Promise((r) => setTimeout(r, 1500))]).catch(() => {});
+  function fitPlates(car) {
+    if (!car.entry.slots?.length) return;          // a number of its own is part of this car's livery
+    // one small canvas per colour: a team's number can be light where its paint is dark
+    const faces = new Map();
+    const faceIn = (color) => {
+      if (!faces.has(color)) {
+        const canvas = document.createElement("canvas"); canvas.width = canvas.height = 256;
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: 0.6, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+        patchDissolve(mat, car.U);
+        faces.set(color, { canvas, tex, mat, light: new THREE.Color(color).getHSL({}).l > 0.5 });
       }
+      return faces.get(color).mat;
+    };
+    const v = [0, 1, 2].map(() => new THREE.Vector3()), n = new THREE.Vector3(), e = new THREE.Vector3();
+    for (const s of car.entry.slots) {
+      const node = car.nodes.get(s.part);
+      if (!node) continue;
+      const at = new THREE.Vector3(...s.at), read = new THREE.Vector3(...s.read), up = new THREE.Vector3(...s.up), out = read.clone().cross(up);
+      const side = (s.h_mm / 1000) * PLATE, toNode = node.matrixWorld.clone().invert(), turn = new THREE.Matrix3().getNormalMatrix(toNode);
+      const pos = [], nrm = [], uv = [];
+      node.traverse((m) => {
+        if (!m.isMesh || m.material.name !== "livery") return;
+        const { index, attributes: { position: P, normal: N } } = m.geometry, toCar = new THREE.Matrix3().getNormalMatrix(m.matrixWorld);
+        for (let k = 0; k < index.count; k += 3) {
+          v.forEach((q, j) => q.fromBufferAttribute(P, index.getX(k + j)).applyMatrix4(m.matrixWorld).sub(at));
+          n.subVectors(v[1], v[0]).cross(e.subVectors(v[2], v[0])).normalize();
+          if (n.dot(out) < 0.3 || Math.abs(v[0].dot(out)) > side / 2) continue;       // turned away, or a surface further in
+          const a = v.map((q) => q.dot(read) / side + 0.5), b = v.map((q) => q.dot(up) / side + 0.5);
+          if (Math.max(...a) < 0 || Math.min(...a) > 1 || Math.max(...b) < 0 || Math.min(...b) > 1) continue;
+          v.forEach((q, j) => {
+            n.fromBufferAttribute(N, index.getX(k + j)).applyMatrix3(toCar).normalize();
+            q.add(at).addScaledVector(n, 0.0015).applyMatrix4(toNode);                // just clear of the paint
+            n.applyMatrix3(turn).normalize();
+            pos.push(q.x, q.y, q.z); nrm.push(n.x, n.y, n.z); uv.push(a[j], b[j]);
+          });
+        }
+      });
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute("normal", new THREE.Float32BufferAttribute(nrm, 3));
+      geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      const plate = new THREE.Mesh(geo, faceIn(s.color)); plate.receiveShadow = true;
+      node.add(plate);
     }
-    if (!car.tex) {
-      car.tex = new THREE.CanvasTexture(cv);
-      car.tex.flipY = false; car.tex.colorSpace = THREE.SRGBColorSpace;
-      car.tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      car.livery.map = car.tex; car.livery.needsUpdate = true;
-    } else car.tex.needsUpdate = true;
+    car.faces = faces;
   }
+  function paintNumbers(car, number) {
+    const text = String(number ?? "");
+    for (const [color, { canvas, tex, light }] of car.faces ?? []) {
+      const g = canvas.getContext("2d"), S = canvas.width;
+      g.clearRect(0, 0, S, S);
+      if (text) {
+        g.font = `800 100px ${NUMBER_FONT}`; g.textAlign = "center";
+        const m = g.measureText(text), tall = m.actualBoundingBoxAscent, k = Math.min(S / PLATE / tall, (S * 0.88) / m.width), y = S / 2 + (tall * k) / 2;
+        g.font = `800 ${100 * k}px ${NUMBER_FONT}`;
+        // light digits get a dark edge: the studio lights turn glossy paint white at some angles, and they'd vanish in it
+        if (light) { g.lineWidth = S * 0.085; g.lineJoin = "round"; g.strokeStyle = "#0b0d11"; g.strokeText(text, S / 2, y); }
+        g.fillStyle = color; g.fillText(text, S / 2, y);
+      }
+      tex.needsUpdate = true;
+    }
+  }
+  const numberOf = (i) => teams[i].number ?? teams[i].drivers?.[teams[i].driver || 0]?.number;   // picked with setDriver, else the lead driver's
 
   function disposeCar(car) {
     car.root.removeFromParent();
@@ -305,7 +351,6 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
         m.dispose();
       });
     });
-    car.tex?.dispose();
   }
 
   // ------------------------------------------------------------------------------ pose (pure)
@@ -623,7 +668,8 @@ export async function mount(host, { manifestUrl, teams, start = 0, auto = true, 
     next: () => go(heading() + 1),
     prev: () => go(heading() - 1),
     setAuto: (on) => { autoOn = on && !REDUCED; holdT = 0; if (autoOn) prefetch(); },
-    setDriver: (i, number) => { teams[i].number = number; if (i === curIdx && cur) { paintNumbers(cur, number); kick(); } },
+    // painted on the team's car wherever it is: shown, on its way in, or still loading
+    setDriver: (i, number) => { teams[i].number = number; cache.get(teamEntry(i).slug)?.then((car) => { if (!gone) { paintNumbers(car, numberOf(i)); kick(); } }, () => {}); },
     get index() { return heading(); },
     credits: manifest.credits || [],
     fixedNumber: (i) => manifest.cars[teams[i]?.team]?.fixed_number ?? null,   // livery baked into a source model
