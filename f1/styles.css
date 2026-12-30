@@ -26,7 +26,7 @@
   --body: var(--mj-sans, "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif);
   --mono: var(--mj-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace);
   /* Room at the top for the site's floating dock (10px gap + 56px dock + 10px gap); the top bar sits below it. */
-  --mj-band: 76px;
+  --mj-band: 0px;       /* the strip above the tab bar that holds the site's dock: only where it can't share the bar's line */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --radius: 12px; --radius-sm: 8px; --radius-ctl: 8px;
   --z-header: 40; --z-scrim: 55; --z-drawer: 60; --z-tip: 80;
@@ -54,7 +54,7 @@ img { display: block; }
 .bg-glow::after { content: ""; position: absolute; inset: 0; opacity: .08; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* ---------------------------------------------------------------- header */
-.topbar { position: sticky; top: 0; z-index: var(--z-header); display: flex; align-items: center; gap: var(--s5); padding: var(--mj-band) clamp(16px, 3vw, 40px) 0; height: calc(64px + var(--mj-band)); background: rgba(10, 11, 14, .88); backdrop-filter: blur(12px) saturate(140%); border-bottom: 1px solid var(--border); }
+.topbar { position: sticky; top: 0; z-index: var(--z-header); display: flex; align-items: center; gap: var(--s5); padding: var(--mj-band) clamp(16px, 3vw, 40px) 0; height: calc(60px + var(--mj-band)); background: rgba(10, 11, 14, .88); backdrop-filter: blur(12px) saturate(140%); border-bottom: 1px solid var(--border); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; min-height: 44px; }
 .logo { font: 500 23px/1 var(--mono); letter-spacing: -.02em; color: #fff; white-space: nowrap; }
 .logo b { color: var(--logo-red); font-weight: 600; }
@@ -335,7 +335,7 @@ td.best { color: var(--good); font-weight: 600; }
 #race-explorer .rx { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; }
 
 @media (max-width: 900px) {
-  .topbar { flex-wrap: wrap; height: auto; padding-top: calc(var(--mj-band) + 8px); gap: 8px var(--s4); }
+  .topbar { flex-wrap: wrap; height: auto; padding-top: calc(var(--mj-band) + 6px); gap: 4px var(--s4); }
   .tabs { order: 3; flex-basis: 100%; }
   .dstats { grid-template-columns: repeat(2, 1fr); }
   #race-explorer .rx { grid-template-columns: 1fr; }
@@ -742,16 +742,31 @@ table.repro th, table.repro td { white-space: normal; }
 .seg-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .note.bench-verdict { margin: 0 0 var(--s4); max-width: 80ch; }
 
-/* The way back to the portfolio is the site's dock now (shared frame). While the driver drawer is open or f1.h's own
-   start-lights intro is up, the dock steps aside so it never sits over them. */
-body:has(.drawer.open) .mj-dock, body:has(.lights-intro) .mj-dock { opacity: 0; visibility: hidden; transition: opacity var(--t-fast), visibility 0s var(--t-fast); }
 @media (max-width: 1240px) and (min-width: 701px) { .tabs a { padding: 0 9px; font-size: 14px; letter-spacing: .04em; } .topbar { column-gap: 12px; } }
 @media (max-width: 700px) {
   .topbar { column-gap: 6px; }
   .mode-switch button { padding: 0 12px; }
 }
 /* narrow windows: tabs on their own row so every tab (incl. Lab) stays visible */
-@media (max-width: 1080px) { .topbar { flex-wrap: wrap; height: auto; padding-top: calc(var(--mj-band) + 8px); row-gap: 8px; } .tabs { order: 3; flex-basis: 100%; } }
+@media (max-width: 1080px) { .topbar { flex-wrap: wrap; height: auto; padding-top: calc(var(--mj-band) + 6px); row-gap: 4px; } .tabs { order: 3; flex-basis: 100%; } }
+
+/* the site's dock in the tab bar. Wide screens: one line, the dock as a box like the Fan/Nerd switch. Narrower: the dock
+   sits in a strip above the bar, and that strip (on phones and tablets the logo row too) scrolls away with the page, so
+   only the tabs stay on screen. */
+.topbar .mj-dock { position: static; z-index: auto; flex: none; }
+.topbar .mj-dock-in { width: auto; min-height: 44px; padding: 0 4px 0 12px; gap: 6px; background: var(--surface); border-color: var(--border-strong); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.topbar .mj-dock-title { display: none; }
+.topbar .mj-sites a { min-height: 36px; }
+@media (max-width: 1379px) {           /* narrower than this, Nerd mode's eight tabs and the dock don't fit on one line */
+  :root { --mj-band: 62px; }
+  .topbar { top: calc(-1 * var(--mj-band)); }
+  .topbar .mj-dock { position: absolute; inset: 8px 0 auto 0; }
+  .topbar .mj-dock-in { width: min(860px, 100% - 20px); min-height: 48px; padding: 0 6px 0 14px; }
+  .topbar .mj-dock-title { display: block; }
+  main, .hud-frame { --mj-band: 0px; }     /* what sticks or jumps below the bar only has the bar itself to clear */
+}
+@media (max-width: 1080px) { .topbar { top: calc(-1 * (var(--mj-band) + 54px)); } }
+@media (max-width: 560px) { .topbar .mj-dock-title { display: none; } }
 
 /* ================================================================ garage: exploding 3D car (Teams page) */
 .car3-wrap { margin: var(--s5) 0 var(--s6); }
